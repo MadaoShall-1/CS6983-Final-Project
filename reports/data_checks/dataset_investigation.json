@@ -1,0 +1,824 @@
+{
+  "snapshot": "data\\raw\\snapshot_2026-11-18\\building_permits_full.csv.gz",
+  "rows": 194330,
+  "columns": 41,
+  "target": {
+    "rows_with_applied_date": 148147,
+    "issued_valid_rows": 139178,
+    "negative_wait_rows": 15,
+    "applied_before_1950": 21,
+    "issued_before_1950": 4,
+    "wait_quantiles": {
+      "0.25": 0.0,
+      "0.5": 33.0,
+      "0.75": 116.0,
+      "0.9": 254.0,
+      "0.95": 384.0,
+      "0.99": 887.0
+    },
+    "wait_mean": 96.79,
+    "wait_max": 6226,
+    "same_day_share": 0.3142,
+    "skew_raw": 6.95,
+    "skew_log1p": -0.13,
+    "same_day_share_by_year": {
+      "2010.0": 0.4568,
+      "2011.0": 0.4353,
+      "2012.0": 0.4202,
+      "2013.0": 0.3611,
+      "2014.0": 0.36,
+      "2015.0": 0.3431,
+      "2016.0": 0.3634,
+      "2017.0": 0.3828,
+      "2018.0": 0.3866,
+      "2019.0": 0.3676,
+      "2020.0": 0.1969,
+      "2021.0": 0.1077,
+      "2022.0": 0.1028,
+      "2023.0": 0.0872,
+      "2024.0": 0.0947,
+      "2025.0": 0.0965,
+      "2026.0": 0.1253
+    },
+    "median_by_year": {
+      "2010.0": 13.0,
+      "2011.0": 15.0,
+      "2012.0": 20.0,
+      "2013.0": 29.0,
+      "2014.0": 34.0,
+      "2015.0": 39.0,
+      "2016.0": 40.0,
+      "2017.0": 39.0,
+      "2018.0": 39.0,
+      "2019.0": 34.0,
+      "2020.0": 48.0,
+      "2021.0": 56.5,
+      "2022.0": 61.0,
+      "2023.0": 55.0,
+      "2024.0": 55.0,
+      "2025.0": 55.0,
+      "2026.0": 28.0
+    },
+    "issued_share_by_applied_year": {
+      "2015.0": 0.9753,
+      "2016.0": 0.9651,
+      "2017.0": 0.96,
+      "2018.0": 0.947,
+      "2019.0": 0.9381,
+      "2020.0": 0.9292,
+      "2021.0": 0.934,
+      "2022.0": 0.9069,
+      "2023.0": 0.9113,
+      "2024.0": 0.9141,
+      "2025.0": 0.8896,
+      "2026.0": 0.6701
+    },
+    "cohort_2018_2022_share_issued_within_days": {
+      "90": 0.6232,
+      "180": 0.7696,
+      "365": 0.9109,
+      "540": 0.9542,
+      "730": 0.9737,
+      "1095": 0.9892
+    }
+  },
+  "no_issue_date": {
+    "rows": 8951,
+    "by_status": {
+      "Canceled": 3379,
+      "Corrections Required": 1942,
+      "Withdrawn": 895,
+      "Application Completed": 689,
+      "Ready for Issuance": 688,
+      "Awaiting Information": 522,
+      "Reviews In Process": 494,
+      "Reviews Completed": 253,
+      "Additional Info Requested": 23,
+      "Completed": 20,
+      "Closed": 17,
+      "Corrections Submitted": 17,
+      "Expired": 7,
+      "Ready for Intake": 2,
+      "Scheduled": 1,
+      "Denied": 1,
+      "Initiated": 1
+    },
+    "not_issued_share_2015_2024_by_type": {
+      "(blank)": 0.0996,
+      "Addition/Alteration": 0.0445,
+      "Change of Use Only - No Construction": 0.1302,
+      "Curb Cut": 0.0,
+      "Deconstruction": 0.2222,
+      "Demolition": 0.054,
+      "NONE": 0.0667,
+      "New": 0.1071,
+      "Relocation": 0.05,
+      "Temporary": 0.183,
+      "Tenant Improvment": 0.0656
+    }
+  },
+  "est_project_cost": {
+    "missing_share": 0.0828,
+    "zero_share": 0.0141,
+    "quantiles": {
+      "0.01": 0.0,
+      "0.5": 65106.0,
+      "0.9": 595712.0,
+      "0.99": 11669973.919999734,
+      "0.999": 90487650.44800489
+    },
+    "max": 458767965.0,
+    "missing_share_by_era": {
+      "<=2014": 0.1338,
+      "2015-18": 0.1142,
+      "2019-20": 0.0001,
+      "2021-26": 0.0
+    },
+    "zero_share_by_era": {
+      "<=2014": 0.0003,
+      "2015-18": 0.0252,
+      "2019-20": 0.0485,
+      "2021-26": 0.0144
+    },
+    "missing_share_all_years_by_type": {
+      "(blank)": 0.605,
+      "Addition/Alteration": 0.0029,
+      "Change of Use Only - No Construction": 0.0,
+      "Curb Cut": 0.9,
+      "Deconstruction": 0.4667,
+      "Demolition": 0.5351,
+      "NONE": 0.5882,
+      "New": 0.0004,
+      "Relocation": 0.6296,
+      "Temporary": 0.2748,
+      "Tenant Improvment": 0.6568
+    },
+    "state_share_by_type_and_era_2015plus": {
+      "(blank) | 2015-18": {
+        "missing": 0.2028,
+        "positive": 0.2917,
+        "zero": 0.5056,
+        "n": 360.0
+      },
+      "(blank) | 2019+": {
+        "missing": 0.0,
+        "positive": 0.8205,
+        "zero": 0.1795,
+        "n": 1393.0
+      },
+      "Addition/Alteration | 2015-18": {
+        "missing": 0.0089,
+        "positive": 0.9905,
+        "zero": 0.0007,
+        "n": 22749.0
+      },
+      "Addition/Alteration | 2019+": {
+        "missing": 0.0,
+        "positive": 0.998,
+        "zero": 0.002,
+        "n": 34703.0
+      },
+      "Change of Use Only - No Construction | 2015-18": {
+        "missing": 0.0,
+        "positive": 0.6316,
+        "zero": 0.3684,
+        "n": 19.0
+      },
+      "Change of Use Only - No Construction | 2019+": {
+        "missing": 0.0,
+        "positive": 0.8876,
+        "zero": 0.1124,
+        "n": 258.0
+      },
+      "Curb Cut | 2015-18": {
+        "missing": 0.6951,
+        "positive": 0.1829,
+        "zero": 0.122,
+        "n": 82.0
+      },
+      "Curb Cut | 2019+": {
+        "missing": 0.0,
+        "positive": 0.8049,
+        "zero": 0.1951,
+        "n": 41.0
+      },
+      "Deconstruction | 2015-18": {
+        "missing": 0.8,
+        "positive": 0.2,
+        "zero": 0.0,
+        "n": 5.0
+      },
+      "Deconstruction | 2019+": {
+        "missing": 0.0,
+        "positive": 0.8261,
+        "zero": 0.1739,
+        "n": 23.0
+      },
+      "Demolition | 2015-18": {
+        "missing": 0.7977,
+        "positive": 0.0184,
+        "zero": 0.1839,
+        "n": 3050.0
+      },
+      "Demolition | 2019+": {
+        "missing": 0.0003,
+        "positive": 0.7919,
+        "zero": 0.2078,
+        "n": 3609.0
+      },
+      "NONE | 2015-18": {
+        "missing": 0.7333,
+        "positive": 0.2222,
+        "zero": 0.0444,
+        "n": 90.0
+      },
+      "New | 2015-18": {
+        "missing": 0.0005,
+        "positive": 0.999,
+        "zero": 0.0005,
+        "n": 5851.0
+      },
+      "New | 2019+": {
+        "missing": 0.0,
+        "positive": 0.9994,
+        "zero": 0.0006,
+        "n": 9685.0
+      },
+      "Relocation | 2015-18": {
+        "missing": 0.8,
+        "positive": 0.1333,
+        "zero": 0.0667,
+        "n": 15.0
+      },
+      "Relocation | 2019+": {
+        "missing": 0.0,
+        "positive": 1.0,
+        "zero": 0.0,
+        "n": 6.0
+      },
+      "Temporary | 2015-18": {
+        "missing": 0.3699,
+        "positive": 0.4335,
+        "zero": 0.1965,
+        "n": 173.0
+      },
+      "Temporary | 2019+": {
+        "missing": 0.0,
+        "positive": 0.741,
+        "zero": 0.259,
+        "n": 390.0
+      },
+      "Tenant Improvment | 2015-18": {
+        "missing": 0.795,
+        "positive": 0.1817,
+        "zero": 0.0234,
+        "n": 1156.0
+      },
+      "Tenant Improvment | 2019+": {
+        "missing": 0.0,
+        "positive": 0.9951,
+        "zero": 0.0049,
+        "n": 1425.0
+      }
+    },
+    "issued_wait_by_type_era_state": {
+      "(blank) | 2015-18 | missing": {
+        "n": 63,
+        "median": 103.0
+      },
+      "(blank) | 2015-18 | positive": {
+        "n": 96,
+        "median": 117.5
+      },
+      "(blank) | 2015-18 | zero": {
+        "n": 163,
+        "median": 237.0
+      },
+      "(blank) | 2019+ | positive": {
+        "n": 821,
+        "median": 64.0
+      },
+      "(blank) | 2019+ | zero": {
+        "n": 219,
+        "median": 115.0
+      },
+      "Addition/Alteration | 2015-18 | missing": {
+        "n": 195,
+        "median": 0.0
+      },
+      "Addition/Alteration | 2015-18 | positive": {
+        "n": 21898,
+        "median": 0.0
+      },
+      "Addition/Alteration | 2015-18 | zero": {
+        "n": 15,
+        "median": 4.0
+      },
+      "Addition/Alteration | 2019+ | positive": {
+        "n": 26992,
+        "median": 29.0
+      },
+      "Addition/Alteration | 2019+ | zero": {
+        "n": 53,
+        "median": 35.0
+      },
+      "Change of Use Only - No Construction | 2015-18 | positive": {
+        "n": 11,
+        "median": 109.0
+      },
+      "Change of Use Only - No Construction | 2015-18 | zero": {
+        "n": 7,
+        "median": 29.0
+      },
+      "Change of Use Only - No Construction | 2019+ | positive": {
+        "n": 160,
+        "median": 51.0
+      },
+      "Change of Use Only - No Construction | 2019+ | zero": {
+        "n": 16,
+        "median": 126.5
+      },
+      "Curb Cut | 2015-18 | missing": {
+        "n": 57,
+        "median": 0.0
+      },
+      "Curb Cut | 2015-18 | positive": {
+        "n": 15,
+        "median": 0.0
+      },
+      "Curb Cut | 2015-18 | zero": {
+        "n": 10,
+        "median": 0.0
+      },
+      "Curb Cut | 2019+ | positive": {
+        "n": 33,
+        "median": 0.0
+      },
+      "Curb Cut | 2019+ | zero": {
+        "n": 8,
+        "median": 0.0
+      },
+      "Deconstruction | 2015-18 | missing": {
+        "n": 3,
+        "median": 0.0
+      },
+      "Deconstruction | 2015-18 | positive": {
+        "n": 1,
+        "median": 0.0
+      },
+      "Deconstruction | 2019+ | positive": {
+        "n": 14,
+        "median": 30.0
+      },
+      "Deconstruction | 2019+ | zero": {
+        "n": 1,
+        "median": 199.0
+      },
+      "Demolition | 2015-18 | missing": {
+        "n": 2321,
+        "median": 112.0
+      },
+      "Demolition | 2015-18 | positive": {
+        "n": 49,
+        "median": 282.0
+      },
+      "Demolition | 2015-18 | zero": {
+        "n": 512,
+        "median": 300.0
+      },
+      "Demolition | 2019+ | missing": {
+        "n": 1,
+        "median": 3.0
+      },
+      "Demolition | 2019+ | positive": {
+        "n": 2248,
+        "median": 56.0
+      },
+      "Demolition | 2019+ | zero": {
+        "n": 632,
+        "median": 104.5
+      },
+      "NONE | 2015-18 | missing": {
+        "n": 62,
+        "median": 23.0
+      },
+      "NONE | 2015-18 | positive": {
+        "n": 18,
+        "median": 15.5
+      },
+      "NONE | 2015-18 | zero": {
+        "n": 4,
+        "median": 311.5
+      },
+      "New | 2015-18 | positive": {
+        "n": 5504,
+        "median": 214.5
+      },
+      "New | 2015-18 | zero": {
+        "n": 2,
+        "median": 210.0
+      },
+      "New | 2019+ | positive": {
+        "n": 6383,
+        "median": 237.0
+      },
+      "New | 2019+ | zero": {
+        "n": 4,
+        "median": 275.0
+      },
+      "Relocation | 2015-18 | missing": {
+        "n": 11,
+        "median": 35.0
+      },
+      "Relocation | 2015-18 | positive": {
+        "n": 2,
+        "median": 144.0
+      },
+      "Relocation | 2015-18 | zero": {
+        "n": 1,
+        "median": 564.0
+      },
+      "Relocation | 2019+ | positive": {
+        "n": 5,
+        "median": 21.0
+      },
+      "Temporary | 2015-18 | missing": {
+        "n": 50,
+        "median": 10.5
+      },
+      "Temporary | 2015-18 | positive": {
+        "n": 62,
+        "median": 7.0
+      },
+      "Temporary | 2015-18 | zero": {
+        "n": 32,
+        "median": 10.0
+      },
+      "Temporary | 2019+ | positive": {
+        "n": 176,
+        "median": 24.5
+      },
+      "Temporary | 2019+ | zero": {
+        "n": 74,
+        "median": 14.0
+      },
+      "Tenant Improvment | 2015-18 | missing": {
+        "n": 907,
+        "median": 25.0
+      },
+      "Tenant Improvment | 2015-18 | positive": {
+        "n": 191,
+        "median": 30.0
+      },
+      "Tenant Improvment | 2015-18 | zero": {
+        "n": 2,
+        "median": 72.0
+      },
+      "Tenant Improvment | 2019+ | positive": {
+        "n": 1087,
+        "median": 30.0
+      },
+      "Tenant Improvment | 2019+ | zero": {
+        "n": 5,
+        "median": 38.0
+      }
+    },
+    "spearman_cost_wait_2015plus_cost_gt0": 0.564,
+    "equal_depth_quintile_edges_2015_2023_issued_cost_gt0": {
+      "0.2": 15000.0,
+      "0.4": 46000.0,
+      "0.6": 125000.0,
+      "0.8": 372500.0
+    }
+  },
+  "categoricals": {
+    "permittypedesc_counts": {
+      "Addition/Alteration": 100305,
+      "New": 26971,
+      "Demolition": 9116,
+      "Tenant Improvment": 4889,
+      "(blank)": 4542,
+      "Temporary": 917,
+      "Curb Cut": 700,
+      "NONE": 357,
+      "Change of Use Only - No Construction": 278,
+      "Deconstruction": 45,
+      "Relocation": 27
+    },
+    "permittypedesc_by_era": {
+      "(blank)": {
+        "<=2014": 2773,
+        "2015-18": 360,
+        "2019-20": 529,
+        "2021-26": 864
+      },
+      "Addition/Alteration": {
+        "<=2014": 42853,
+        "2015-18": 22749,
+        "2019-20": 9743,
+        "2021-26": 24960
+      },
+      "Change of Use Only - No Construction": {
+        "<=2014": 1,
+        "2015-18": 19,
+        "2019-20": 75,
+        "2021-26": 183
+      },
+      "Curb Cut": {
+        "<=2014": 577,
+        "2015-18": 82,
+        "2019-20": 39,
+        "2021-26": 2
+      },
+      "Deconstruction": {
+        "<=2014": 17,
+        "2015-18": 5,
+        "2019-20": 5,
+        "2021-26": 18
+      },
+      "Demolition": {
+        "<=2014": 2453,
+        "2015-18": 3050,
+        "2019-20": 887,
+        "2021-26": 2722
+      },
+      "NONE": {
+        "<=2014": 267,
+        "2015-18": 90,
+        "2019-20": 0,
+        "2021-26": 0
+      },
+      "New": {
+        "<=2014": 11435,
+        "2015-18": 5851,
+        "2019-20": 2376,
+        "2021-26": 7309
+      },
+      "Relocation": {
+        "<=2014": 5,
+        "2015-18": 15,
+        "2019-20": 0,
+        "2021-26": 6
+      },
+      "Temporary": {
+        "<=2014": 354,
+        "2015-18": 173,
+        "2019-20": 123,
+        "2021-26": 267
+      },
+      "Tenant Improvment": {
+        "<=2014": 2308,
+        "2015-18": 1156,
+        "2019-20": 419,
+        "2021-26": 1006
+      }
+    },
+    "permitclass_counts": {
+      "Single Family/Duplex": 88860,
+      "Commercial": 33884,
+      "Multifamily": 16171,
+      "Institutional": 4167,
+      "(blank)": 3395,
+      "Industrial": 1469,
+      "Vacant Land": 201
+    },
+    "permitclass_by_era": {
+      "(blank)": {
+        "<=2014": 2467,
+        "2015-18": 928,
+        "2019-20": 0,
+        "2021-26": 0
+      },
+      "Commercial": {
+        "<=2014": 15838,
+        "2015-18": 8044,
+        "2019-20": 3145,
+        "2021-26": 6853
+      },
+      "Industrial": {
+        "<=2014": 533,
+        "2015-18": 261,
+        "2019-20": 179,
+        "2021-26": 496
+      },
+      "Institutional": {
+        "<=2014": 1592,
+        "2015-18": 889,
+        "2019-20": 445,
+        "2021-26": 1241
+      },
+      "Multifamily": {
+        "<=2014": 6265,
+        "2015-18": 4198,
+        "2019-20": 1998,
+        "2021-26": 3700
+      },
+      "Single Family/Duplex": {
+        "<=2014": 36348,
+        "2015-18": 19211,
+        "2019-20": 8373,
+        "2021-26": 24921
+      },
+      "Vacant Land": {
+        "<=2014": 0,
+        "2015-18": 19,
+        "2019-20": 56,
+        "2021-26": 126
+      }
+    },
+    "permitclassmapped_counts": {
+      "Residential": 105031,
+      "Non-Residential": 39721,
+      "(blank)": 3395
+    },
+    "permittypemapped_counts": {
+      "Building": 134445,
+      "Demolition": 13034,
+      "Grading": 591,
+      "Roof": 77
+    },
+    "housingcategory_counts": {
+      "Single-Family Add/Alt": 57359,
+      "(blank)": 42219,
+      "Commercial Add/Alt": 27135,
+      "Middle Housing": 19019,
+      "Large Multifamily": 1644,
+      "Multifamily - Other": 456,
+      "Pre-Approved DADU Plans": 315
+    },
+    "housingcategory_by_era": {
+      "(blank)": {
+        "<=2014": 17008,
+        "2015-18": 8860,
+        "2019-20": 4048,
+        "2021-26": 12282
+      },
+      "Commercial Add/Alt": {
+        "<=2014": 13175,
+        "2015-18": 6622,
+        "2019-20": 2278,
+        "2021-26": 5060
+      },
+      "Large Multifamily": {
+        "<=2014": 804,
+        "2015-18": 489,
+        "2019-20": 182,
+        "2021-26": 169
+      },
+      "Middle Housing": {
+        "<=2014": 7773,
+        "2015-18": 4814,
+        "2019-20": 2128,
+        "2021-26": 4304
+      },
+      "Multifamily - Other": {
+        "<=2014": 192,
+        "2015-18": 169,
+        "2019-20": 44,
+        "2021-26": 51
+      },
+      "Pre-Approved DADU Plans": {
+        "<=2014": 0,
+        "2015-18": 1,
+        "2019-20": 39,
+        "2021-26": 275
+      },
+      "Single-Family Add/Alt": {
+        "<=2014": 24091,
+        "2015-18": 12595,
+        "2019-20": 5477,
+        "2021-26": 15196
+      }
+    },
+    "dependentbuilding_counts": {
+      "0": 144636,
+      "1": 3511
+    },
+    "dependentbuilding_by_era": {
+      "0": {
+        "<=2014": 60898,
+        "2015-18": 32493,
+        "2019-20": 13995,
+        "2021-26": 37229
+      },
+      "1": {
+        "<=2014": 2145,
+        "2015-18": 1057,
+        "2019-20": 201,
+        "2021-26": 108
+      }
+    },
+    "permitclassmapped_is_function_of_permitclass": true,
+    "blank_permittypedesc_by_permittypemapped": {
+      "Demolition": 3845,
+      "Grading": 590,
+      "Roof": 77,
+      "Building": 30
+    },
+    "zip": {
+      "valid_share": 0.9597,
+      "blank_rows": 5950,
+      "malformed_rows": 17,
+      "valid_levels": 35,
+      "levels_under_30": 6,
+      "blank_share_by_era": {
+        "<=2014": 0.0022,
+        "2015-18": 0.0216,
+        "2019-20": 0.125,
+        "2021-26": 0.0886
+      }
+    }
+  },
+  "coordinates": {
+    "missing_share": 0.0015,
+    "outside_seattle_box": 0,
+    "km_to_zip_median_centre": {
+      "0.5": 1.11,
+      "0.9": 2.18,
+      "0.99": 3.37,
+      "0.999": 4.1,
+      "1.0": 14.14
+    },
+    "rows_over_5km": 11
+  },
+  "multi_permit_projects": {
+    "address_applied_groups_size_ge2": 5657,
+    "rows_in_those_groups": 12484,
+    "largest_group": 35,
+    "issued_rows_sharing_address_applied_issued": 8243,
+    "rows_whose_address_repeats_any_date": 94958,
+    "rows_identical_except_permitnum_link": 155,
+    "duplicate_permitnum": 0
+  },
+  "description": {
+    "missing_share": 0.0,
+    "words": {
+      "0.5": 15.0,
+      "0.9": 29.0,
+      "0.99": 45.0
+    },
+    "stfi_rows": 52894,
+    "per_plan_rows": 88687,
+    "post_outcome_rows_broad_regex": 11159,
+    "post_outcome_rows_features_LEAKY_TEXT": 10683,
+    "post_outcome_rows_features_LEAKY_TEXT_issued_only": 8871
+  },
+  "training_windows": {
+    "val_rows": 5162,
+    "2015": {
+      "train_rows": 60922,
+      "same_day_share": 0.2841,
+      "median_wait": 44.0,
+      "cost_missing_share": 0.0602,
+      "cost_zero_share": 0.0269,
+      "permitclass_blank_share": 0.015,
+      "zip_blank_share": 0.0669,
+      "types_under_300_rows": {
+        "Change of Use Only - No Construction": 154,
+        "Curb Cut": 123,
+        "NONE": 84,
+        "Relocation": 18,
+        "Deconstruction": 11
+      },
+      "val_mae_type_median_lookup": 85.2,
+      "val_mae_global_median": 94.0
+    },
+    "2019": {
+      "train_rows": 28658,
+      "same_day_share": 0.1883,
+      "median_wait": 50.0,
+      "cost_missing_share": 0.0,
+      "cost_zero_share": 0.0311,
+      "permitclass_blank_share": 0.0,
+      "zip_blank_share": 0.1178,
+      "types_under_300_rows": {
+        "Temporary": 162,
+        "Change of Use Only - No Construction": 136,
+        "Curb Cut": 41,
+        "Deconstruction": 7,
+        "Relocation": 4
+      },
+      "val_mae_type_median_lookup": 84.0,
+      "val_mae_global_median": 93.9
+    },
+    "2021": {
+      "train_rows": 15400,
+      "same_day_share": 0.1014,
+      "median_wait": 57.0,
+      "cost_missing_share": 0.0,
+      "cost_zero_share": 0.0179,
+      "permitclass_blank_share": 0.0,
+      "zip_blank_share": 0.1114,
+      "types_under_300_rows": {
+        "(blank)": 284,
+        "Change of Use Only - No Construction": 71,
+        "Temporary": 61,
+        "Relocation": 4,
+        "Deconstruction": 4,
+        "Curb Cut": 2
+      },
+      "val_mae_type_median_lookup": 83.4,
+      "val_mae_global_median": 94.2
+    }
+  }
+}

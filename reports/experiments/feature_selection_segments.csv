@@ -1,0 +1,161 @@
+config,segment,n,mae
+R reference,all,5162,65.48
+R reference,same_day,494,13.48
+R reference,not_same_day,4668,70.98
+R reference,core_addalt_residential,2726,45.48
+R reference,type=Addition/Alteration,3621,50.7
+R reference,type=New,842,118.32
+R reference,type=Demolition,349,101.37
+R reference,type=Tenant Improvement,143,29.49
+A no text,all,5162,72.44
+A no text,same_day,494,31.2
+A no text,not_same_day,4668,76.81
+A no text,core_addalt_residential,2726,55.28
+A no text,type=Addition/Alteration,3621,59.0
+A no text,type=New,842,122.76
+A no text,type=Demolition,349,105.62
+A no text,type=Tenant Improvement,143,27.13
+A 30 keywords,all,5162,64.99
+A 30 keywords,same_day,494,13.5
+A 30 keywords,not_same_day,4668,70.44
+A 30 keywords,core_addalt_residential,2726,45.43
+A 30 keywords,type=Addition/Alteration,3621,50.14
+A 30 keywords,type=New,842,118.74
+A 30 keywords,type=Demolition,349,100.44
+A 30 keywords,type=Tenant Improvement,143,29.45
+A TF-IDF k=25,all,5162,65.06
+A TF-IDF k=25,same_day,494,14.26
+A TF-IDF k=25,not_same_day,4668,70.44
+A TF-IDF k=25,core_addalt_residential,2726,44.75
+A TF-IDF k=25,type=Addition/Alteration,3621,49.8
+A TF-IDF k=25,type=New,842,119.19
+A TF-IDF k=25,type=Demolition,349,102.84
+A TF-IDF k=25,type=Tenant Improvement,143,30.37
+A TF-IDF k=50,all,5162,65.1
+A TF-IDF k=50,same_day,494,14.36
+A TF-IDF k=50,not_same_day,4668,70.47
+A TF-IDF k=50,core_addalt_residential,2726,44.51
+A TF-IDF k=50,type=Addition/Alteration,3621,49.49
+A TF-IDF k=50,type=New,842,121.12
+A TF-IDF k=50,type=Demolition,349,102.32
+A TF-IDF k=50,type=Tenant Improvement,143,29.8
+A TF-IDF k=100,all,5162,64.79
+A TF-IDF k=100,same_day,494,13.92
+A TF-IDF k=100,not_same_day,4668,70.18
+A TF-IDF k=100,core_addalt_residential,2726,44.48
+A TF-IDF k=100,type=Addition/Alteration,3621,49.23
+A TF-IDF k=100,type=New,842,120.29
+A TF-IDF k=100,type=Demolition,349,102.76
+A TF-IDF k=100,type=Tenant Improvement,143,29.6
+B no cost,all,5162,66.97
+B no cost,same_day,494,14.65
+B no cost,not_same_day,4668,72.5
+B no cost,core_addalt_residential,2726,46.18
+B no cost,type=Addition/Alteration,3621,52.19
+B no cost,type=New,842,121.29
+B no cost,type=Demolition,349,102.08
+B no cost,type=Tenant Improvement,143,29.77
+C ZIP-centre coordinates,all,5162,65.46
+C ZIP-centre coordinates,same_day,494,13.61
+C ZIP-centre coordinates,not_same_day,4668,70.95
+C ZIP-centre coordinates,core_addalt_residential,2726,45.01
+C ZIP-centre coordinates,type=Addition/Alteration,3621,50.16
+C ZIP-centre coordinates,type=New,842,119.95
+C ZIP-centre coordinates,type=Demolition,349,102.48
+C ZIP-centre coordinates,type=Tenant Improvement,143,30.77
+C ZIP only,all,5162,65.43
+C ZIP only,same_day,494,13.38
+C ZIP only,not_same_day,4668,70.94
+C ZIP only,core_addalt_residential,2726,44.95
+C ZIP only,type=Addition/Alteration,3621,50.16
+C ZIP only,type=New,842,119.43
+C ZIP only,type=Demolition,349,102.86
+C ZIP only,type=Tenant Improvement,143,31.11
+C coordinates only,all,5162,65.29
+C coordinates only,same_day,494,13.64
+C coordinates only,not_same_day,4668,70.75
+C coordinates only,core_addalt_residential,2726,45.09
+C coordinates only,type=Addition/Alteration,3621,50.36
+C coordinates only,type=New,842,119.78
+C coordinates only,type=Demolition,349,99.02
+C coordinates only,type=Tenant Improvement,143,27.93
+D drop PermitClass,all,5162,65.52
+D drop PermitClass,same_day,494,13.06
+D drop PermitClass,not_same_day,4668,71.07
+D drop PermitClass,core_addalt_residential,2726,44.68
+D drop PermitClass,type=Addition/Alteration,3621,50.1
+D drop PermitClass,type=New,842,121.03
+D drop PermitClass,type=Demolition,349,102.75
+D drop PermitClass,type=Tenant Improvement,143,28.46
+D drop HousingCategory,all,5162,65.38
+D drop HousingCategory,same_day,494,13.51
+D drop HousingCategory,not_same_day,4668,70.87
+D drop HousingCategory,core_addalt_residential,2726,45.24
+D drop HousingCategory,type=Addition/Alteration,3621,50.48
+D drop HousingCategory,type=New,842,118.85
+D drop HousingCategory,type=Demolition,349,102.78
+D drop HousingCategory,type=Tenant Improvement,143,29.46
+D drop DependentBuilding,all,5162,65.03
+D drop DependentBuilding,same_day,494,13.43
+D drop DependentBuilding,not_same_day,4668,70.49
+D drop DependentBuilding,core_addalt_residential,2726,45.12
+D drop DependentBuilding,type=Addition/Alteration,3621,50.26
+D drop DependentBuilding,type=New,842,117.23
+D drop DependentBuilding,type=Demolition,349,102.46
+D drop DependentBuilding,type=Tenant Improvement,143,29.13
+D drop Era + AppliedYear,all,5162,65.38
+D drop Era + AppliedYear,same_day,494,12.09
+D drop Era + AppliedYear,not_same_day,4668,71.02
+D drop Era + AppliedYear,core_addalt_residential,2726,44.41
+D drop Era + AppliedYear,type=Addition/Alteration,3621,49.68
+D drop Era + AppliedYear,type=New,842,120.83
+D drop Era + AppliedYear,type=Demolition,349,105.83
+D drop Era + AppliedYear,type=Tenant Improvement,143,25.54
+D drop AppliedMonth,all,5162,65.08
+D drop AppliedMonth,same_day,494,12.88
+D drop AppliedMonth,not_same_day,4668,70.61
+D drop AppliedMonth,core_addalt_residential,2726,45.06
+D drop AppliedMonth,type=Addition/Alteration,3621,50.25
+D drop AppliedMonth,type=New,842,118.7
+D drop AppliedMonth,type=Demolition,349,100.13
+D drop AppliedMonth,type=Tenant Improvement,143,29.85
+F1 R - DependentBuilding - AppliedMonth - coordinates,all,5162,65.02
+F1 R - DependentBuilding - AppliedMonth - coordinates,same_day,494,13.07
+F1 R - DependentBuilding - AppliedMonth - coordinates,not_same_day,4668,70.51
+F1 R - DependentBuilding - AppliedMonth - coordinates,core_addalt_residential,2726,44.85
+F1 R - DependentBuilding - AppliedMonth - coordinates,type=Addition/Alteration,3621,50.12
+F1 R - DependentBuilding - AppliedMonth - coordinates,type=New,842,118.72
+F1 R - DependentBuilding - AppliedMonth - coordinates,type=Demolition,349,100.65
+F1 R - DependentBuilding - AppliedMonth - coordinates,type=Tenant Improvement,143,29.78
+F2 F1 - PermitClass,all,5162,65.44
+F2 F1 - PermitClass,same_day,494,12.58
+F2 F1 - PermitClass,not_same_day,4668,71.04
+F2 F1 - PermitClass,core_addalt_residential,2726,44.66
+F2 F1 - PermitClass,type=Addition/Alteration,3621,49.92
+F2 F1 - PermitClass,type=New,842,121.52
+F2 F1 - PermitClass,type=Demolition,349,102.04
+F2 F1 - PermitClass,type=Tenant Improvement,143,28.04
+F3 F1 - HousingCategory,all,5162,65.21
+F3 F1 - HousingCategory,same_day,494,12.97
+F3 F1 - HousingCategory,not_same_day,4668,70.74
+F3 F1 - HousingCategory,core_addalt_residential,2726,44.79
+F3 F1 - HousingCategory,type=Addition/Alteration,3621,49.97
+F3 F1 - HousingCategory,type=New,842,119.97
+F3 F1 - HousingCategory,type=Demolition,349,101.48
+F3 F1 - HousingCategory,type=Tenant Improvement,143,29.18
+F4 F1 - PermitClass - HousingCategory,all,5162,65.78
+F4 F1 - PermitClass - HousingCategory,same_day,494,12.74
+F4 F1 - PermitClass - HousingCategory,not_same_day,4668,71.39
+F4 F1 - PermitClass - HousingCategory,core_addalt_residential,2726,44.88
+F4 F1 - PermitClass - HousingCategory,type=Addition/Alteration,3621,50.27
+F4 F1 - PermitClass - HousingCategory,type=New,842,121.98
+F4 F1 - PermitClass - HousingCategory,type=Demolition,349,103.04
+F4 F1 - PermitClass - HousingCategory,type=Tenant Improvement,143,28.83
+F5 F4 - Era - AppliedYear,all,5162,67.07
+F5 F4 - Era - AppliedYear,same_day,494,12.65
+F5 F4 - Era - AppliedYear,not_same_day,4668,72.83
+F5 F4 - Era - AppliedYear,core_addalt_residential,2726,44.62
+F5 F4 - Era - AppliedYear,type=Addition/Alteration,3621,50.06
+F5 F4 - Era - AppliedYear,type=New,842,127.51
+F5 F4 - Era - AppliedYear,type=Demolition,349,109.82
+F5 F4 - Era - AppliedYear,type=Tenant Improvement,143,26.4

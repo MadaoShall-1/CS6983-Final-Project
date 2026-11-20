@@ -1,0 +1,454 @@
+{
+  "data": "data\\processed\\permits.csv.gz",
+  "train": [
+    "2015-01-01",
+    "2023-07-01"
+  ],
+  "val": [
+    "2023-07-01",
+    "2024-07-01"
+  ],
+  "test_used": false,
+  "train_rows": 60922,
+  "val_rows": 5162,
+  "inputs": {
+    "categorical": [
+      "PermitType",
+      "PermitClass",
+      "Zip",
+      "Era",
+      "CostStatus"
+    ],
+    "numeric": [
+      "LogCost",
+      "AppliedYear",
+      "ZipImputed",
+      "kw_stfi",
+      "kw_per_plan"
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap": "1000 resamples of ProjectGroup, paired, seed-42 predictions",
+  "selection_rule": "lowest validation MAE (mean over seeds for stochastic models)",
+  "chosen": {
+    "family": "M5 HGB",
+    "params": {
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 400,
+      "l2_regularization": 1.0
+    }
+  },
+  "results": {
+    "B0 training mean": {
+      "params": {},
+      "val_mae_mean": 109.68,
+      "val_mae_sd": 0.0,
+      "val_rmse": 156.95,
+      "val_mae_95ci": [
+        106.77,
+        112.62
+      ],
+      "diff_vs M5 HGB": {
+        "mean": 44.78,
+        "95ci": [
+          42.82,
+          46.63
+        ],
+        "significant": true
+      },
+      "diff_vs B2 type x use median": {
+        "mean": 28.68,
+        "95ci": [
+          26.3,
+          30.9
+        ],
+        "significant": true
+      },
+      "diff_vs B3 type x use x review path median": {
+        "mean": 41.22,
+        "95ci": [
+          39.11,
+          43.15
+        ],
+        "significant": true
+      }
+    },
+    "B1 training median": {
+      "params": {},
+      "val_mae_mean": 94.04,
+      "val_mae_sd": 0.0,
+      "val_rmse": 168.73,
+      "val_mae_95ci": [
+        90.07,
+        97.86
+      ],
+      "diff_vs M5 HGB": {
+        "mean": 29.13,
+        "95ci": [
+          27.11,
+          31.02
+        ],
+        "significant": true
+      },
+      "diff_vs B2 type x use median": {
+        "mean": 13.04,
+        "95ci": [
+          11.02,
+          15.07
+        ],
+        "significant": true
+      },
+      "diff_vs B3 type x use x review path median": {
+        "mean": 25.58,
+        "95ci": [
+          23.47,
+          27.53
+        ],
+        "significant": true
+      }
+    },
+    "B2 type x use median": {
+      "params": {
+        "start": "2021"
+      },
+      "val_mae_mean": 81.07,
+      "val_mae_sd": 0.0,
+      "val_rmse": 144.96,
+      "val_mae_95ci": [
+        77.86,
+        84.27
+      ],
+      "diff_vs M5 HGB": {
+        "mean": 16.1,
+        "95ci": [
+          14.86,
+          17.44
+        ],
+        "significant": true
+      },
+      "diff_vs B3 type x use x review path median": {
+        "mean": 12.54,
+        "95ci": [
+          11.55,
+          13.68
+        ],
+        "significant": true
+      }
+    },
+    "B3 type x use x review path median": {
+      "params": {
+        "start": "2019"
+      },
+      "val_mae_mean": 68.48,
+      "val_mae_sd": 0.0,
+      "val_rmse": 132.85,
+      "val_mae_95ci": [
+        65.56,
+        71.41
+      ],
+      "diff_vs M5 HGB": {
+        "mean": 3.55,
+        "95ci": [
+          2.73,
+          4.33
+        ],
+        "significant": true
+      },
+      "diff_vs B2 type x use median": {
+        "mean": -12.54,
+        "95ci": [
+          -13.68,
+          -11.55
+        ],
+        "significant": true
+      }
+    },
+    "M1 Ridge": {
+      "params": {
+        "interactions": true,
+        "alpha": 10000.0
+      },
+      "val_mae_by_seed": [
+        66.66
+      ],
+      "val_mae_mean": 66.66,
+      "val_mae_sd": 0.0,
+      "val_rmse": 134.05,
+      "val_mae_95ci": [
+        63.66,
+        69.65
+      ],
+      "diff_vs M5 HGB": {
+        "mean": 1.75,
+        "95ci": [
+          1.08,
+          2.45
+        ],
+        "significant": true
+      },
+      "diff_vs B2 type x use median": {
+        "mean": -14.35,
+        "95ci": [
+          -15.71,
+          -13.05
+        ],
+        "significant": true
+      },
+      "diff_vs B3 type x use x review path median": {
+        "mean": -1.81,
+        "95ci": [
+          -2.74,
+          -0.86
+        ],
+        "significant": true
+      }
+    },
+    "M2 kNN": {
+      "params": {
+        "k": 400,
+        "weights": "uniform"
+      },
+      "val_mae_by_seed": [
+        66.7
+      ],
+      "val_mae_mean": 66.7,
+      "val_mae_sd": 0.0,
+      "val_rmse": 131.92,
+      "val_mae_95ci": [
+        63.68,
+        69.62
+      ],
+      "diff_vs M5 HGB": {
+        "mean": 1.78,
+        "95ci": [
+          1.25,
+          2.29
+        ],
+        "significant": true
+      },
+      "diff_vs B2 type x use median": {
+        "mean": -14.32,
+        "95ci": [
+          -15.67,
+          -13.14
+        ],
+        "significant": true
+      },
+      "diff_vs B3 type x use x review path median": {
+        "mean": -1.77,
+        "95ci": [
+          -2.5,
+          -1.07
+        ],
+        "significant": true
+      }
+    },
+    "M3 Decision tree": {
+      "params": {
+        "min_samples_leaf": 100
+      },
+      "val_mae_by_seed": [
+        66.9
+      ],
+      "val_mae_mean": 66.9,
+      "val_mae_sd": 0.0,
+      "val_rmse": 131.41,
+      "val_mae_95ci": [
+        63.95,
+        69.74
+      ],
+      "diff_vs M5 HGB": {
+        "mean": 1.97,
+        "95ci": [
+          1.3,
+          2.65
+        ],
+        "significant": true
+      },
+      "diff_vs B2 type x use median": {
+        "mean": -14.12,
+        "95ci": [
+          -15.57,
+          -12.72
+        ],
+        "significant": true
+      },
+      "diff_vs B3 type x use x review path median": {
+        "mean": -1.58,
+        "95ci": [
+          -2.64,
+          -0.53
+        ],
+        "significant": true
+      }
+    },
+    "M4 Random forest": {
+      "params": {
+        "min_samples_leaf": 20,
+        "max_features": 0.33
+      },
+      "val_mae_by_seed": [
+        65.54,
+        65.64,
+        65.65
+      ],
+      "val_mae_mean": 65.61,
+      "val_mae_sd": 0.05,
+      "val_rmse": 131.53,
+      "val_mae_95ci": [
+        62.63,
+        68.4
+      ],
+      "diff_vs M5 HGB": {
+        "mean": 0.63,
+        "95ci": [
+          0.14,
+          1.15
+        ],
+        "significant": true
+      },
+      "diff_vs B2 type x use median": {
+        "mean": -15.46,
+        "95ci": [
+          -16.83,
+          -14.12
+        ],
+        "significant": true
+      },
+      "diff_vs B3 type x use x review path median": {
+        "mean": -2.92,
+        "95ci": [
+          -3.77,
+          -2.06
+        ],
+        "significant": true
+      }
+    },
+    "M5 HGB": {
+      "params": {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      "val_mae_by_seed": [
+        64.91,
+        65.32,
+        65.35
+      ],
+      "val_mae_mean": 65.19,
+      "val_mae_sd": 0.2,
+      "val_rmse": 130.12,
+      "val_mae_95ci": [
+        62.04,
+        67.67
+      ],
+      "diff_vs B2 type x use median": {
+        "mean": -16.1,
+        "95ci": [
+          -17.44,
+          -14.86
+        ],
+        "significant": true
+      },
+      "diff_vs B3 type x use x review path median": {
+        "mean": -3.55,
+        "95ci": [
+          -4.33,
+          -2.73
+        ],
+        "significant": true
+      }
+    },
+    "M5 HGB log1p": {
+      "params": {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      "val_mae_by_seed": [
+        65.54,
+        66.33,
+        66.4
+      ],
+      "val_mae_mean": 66.09,
+      "val_mae_sd": 0.39,
+      "val_rmse": 131.19,
+      "val_mae_95ci": [
+        62.58,
+        68.45
+      ],
+      "diff_vs M5 HGB": {
+        "mean": 0.63,
+        "95ci": [
+          0.08,
+          1.25
+        ],
+        "significant": true
+      },
+      "diff_vs B2 type x use median": {
+        "mean": -15.46,
+        "95ci": [
+          -16.87,
+          -14.0
+        ],
+        "significant": true
+      },
+      "diff_vs B3 type x use x review path median": {
+        "mean": -2.92,
+        "95ci": [
+          -3.88,
+          -1.91
+        ],
+        "significant": true
+      }
+    }
+  },
+  "grouped_cv_training_years": {
+    "folds": [
+      {
+        "fold": 0,
+        "chosen_mae": 66.28,
+        "B2_mae": 86.01
+      },
+      {
+        "fold": 1,
+        "chosen_mae": 67.02,
+        "B2_mae": 85.43
+      },
+      {
+        "fold": 2,
+        "chosen_mae": 66.86,
+        "B2_mae": 85.86
+      },
+      {
+        "fold": 3,
+        "chosen_mae": 68.89,
+        "B2_mae": 88.39
+      },
+      {
+        "fold": 4,
+        "chosen_mae": 66.04,
+        "B2_mae": 84.9
+      }
+    ],
+    "chosen_mean": 67.02,
+    "chosen_sd": 1.0,
+    "B2_mean": 86.12
+  },
+  "recheck_with_chosen_model": {
+    "start_year": {
+      "2015": 64.91,
+      "2019": 65.52,
+      "2021": 65.58
+    },
+    "features": {
+      "selected_10": 64.91,
+      "all_structured_plus_review_path": 65.87
+    }
+  },
+  "runtime_seconds": 211
+}

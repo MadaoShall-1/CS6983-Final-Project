@@ -1,0 +1,341 @@
+{
+  "mode": "dry run (val year as stand-in, test not loaded)",
+  "rows": {
+    "fit_train": 55301,
+    "calibration_val": 5621,
+    "fit_train_val": 60922,
+    "test": 5162,
+    "test_followup_lt_540": 0
+  },
+  "point": {
+    "HGB": {
+      "mae": 65.497,
+      "rmse": 129.675,
+      "log1p_mae": 0.823,
+      "median_ae": 27.067,
+      "mae_95ci": [
+        62.59,
+        68.31
+      ],
+      "diff_vs B3 type x use x review path median": {
+        "mean": -2.98,
+        "95ci": [
+          -3.82,
+          -2.07
+        ],
+        "significant": true
+      },
+      "diff_vs B2 type x use median": {
+        "mean": -15.57,
+        "95ci": [
+          -16.86,
+          -14.24
+        ],
+        "significant": true
+      },
+      "diff_vs B1 training median": {
+        "mean": -28.54,
+        "95ci": [
+          -30.44,
+          -26.44
+        ],
+        "significant": true
+      },
+      "diff_vs B0 training mean": {
+        "mean": -44.19,
+        "95ci": [
+          -46.05,
+          -42.19
+        ],
+        "significant": true
+      },
+      "diff_vs HGB (A, train only)": {
+        "mean": -3.24,
+        "95ci": [
+          -4.0,
+          -2.5
+        ],
+        "significant": true
+      }
+    },
+    "B0 training mean": {
+      "mae": 109.683,
+      "rmse": 156.949,
+      "log1p_mae": 1.767,
+      "median_ae": 96.601,
+      "mae_95ci": [
+        106.77,
+        112.62
+      ]
+    },
+    "B1 training median": {
+      "mae": 94.037,
+      "rmse": 168.728,
+      "log1p_mae": 1.595,
+      "median_ae": 43.0,
+      "mae_95ci": [
+        90.07,
+        97.86
+      ]
+    },
+    "B2 type x use median": {
+      "mae": 81.07,
+      "rmse": 144.959,
+      "log1p_mae": 1.415,
+      "median_ae": 37.0,
+      "mae_95ci": [
+        77.86,
+        84.27
+      ]
+    },
+    "B3 type x use x review path median": {
+      "mae": 68.481,
+      "rmse": 132.853,
+      "log1p_mae": 0.844,
+      "median_ae": 32.0,
+      "mae_95ci": [
+        65.56,
+        71.41
+      ]
+    },
+    "HGB (A, train only)": {
+      "mae": 68.735,
+      "rmse": 128.947,
+      "log1p_mae": 0.838,
+      "median_ae": 33.328,
+      "mae_95ci": [
+        65.83,
+        71.54
+      ]
+    }
+  },
+  "hgb_mae_by_seed": {
+    "deployed (train+val)": [
+      65.5,
+      65.45,
+      65.06
+    ],
+    "A (train only)": [
+      68.74,
+      67.89,
+      68.27
+    ],
+    "deployed (train+val) mean/sd": [
+      65.34,
+      0.2
+    ],
+    "A (train only) mean/sd": [
+      68.3,
+      0.35
+    ]
+  },
+  "core_addalt_residential": {
+    "HGB": {
+      "mae": 45.55,
+      "95ci": [
+        42.12,
+        49.22
+      ]
+    },
+    "B3 type x use x review path median": {
+      "mae": 45.68,
+      "95ci": [
+        42.2,
+        49.38
+      ]
+    },
+    "B2 type x use median": {
+      "mae": 63.57,
+      "95ci": [
+        59.65,
+        67.94
+      ]
+    },
+    "diff_HGB_vs B3 type x use x review path median": {
+      "mean": -0.13,
+      "95ci": [
+        -0.74,
+        0.42
+      ]
+    },
+    "diff_HGB_vs B2 type x use median": {
+      "mean": -18.02,
+      "95ci": [
+        -19.39,
+        -16.75
+      ]
+    },
+    "n": 2726
+  },
+  "intervals": {
+    "deployed (train-fit quantiles, val CQR per review path)": {
+      "coverage": 0.8022,
+      "below_lower": 0.0965,
+      "above_upper": 0.1013,
+      "mean_width": 242.5818,
+      "median_width": 239.0,
+      "coverage_95ci": [
+        0.79,
+        0.81
+      ],
+      "mean_width_95ci": [
+        236.37,
+        248.52
+      ]
+    },
+    "refit reference (train+val quantiles, val offsets)": {
+      "coverage": 0.7805,
+      "below_lower": 0.0963,
+      "above_upper": 0.1232,
+      "mean_width": 209.9376,
+      "median_width": 204.0,
+      "coverage_95ci": [
+        0.77,
+        0.79
+      ],
+      "mean_width_95ci": [
+        204.39,
+        214.93
+      ]
+    },
+    "deployed quantiles before CQR": {
+      "coverage": 0.8063,
+      "below_lower": 0.1062,
+      "above_upper": 0.0876,
+      "mean_width": 240.0676,
+      "median_width": 234.0,
+      "coverage_95ci": [
+        0.8,
+        0.82
+      ],
+      "mean_width_95ci": [
+        234.32,
+        245.65
+      ]
+    },
+    "refit quantiles before CQR": {
+      "coverage": 0.7935,
+      "below_lower": 0.0976,
+      "above_upper": 0.1089,
+      "mean_width": 207.9167,
+      "median_width": 199.0,
+      "coverage_95ci": [
+        0.78,
+        0.81
+      ],
+      "mean_width_95ci": [
+        202.73,
+        212.61
+      ]
+    }
+  },
+  "cqr_offsets": {
+    "method": "per_review_path",
+    "global": -0.056238937072570216,
+    "per_review_path": {
+      "STFI": -0.6930971793099037,
+      "not stated": 5.000125004162026e-05,
+      "plan review": 0.027029339054363888
+    }
+  },
+  "same_day": {
+    "deployed (train+val)": {
+      "n": 5162,
+      "observed_rate": 0.0957,
+      "mean_predicted": 0.0886,
+      "brier": 0.0728,
+      "roc_auc": 0.8514,
+      "average_precision": 0.2769
+    },
+    "A (train only)": {
+      "n": 5162,
+      "observed_rate": 0.0957,
+      "mean_predicted": 0.0961,
+      "brier": 0.0727,
+      "roc_auc": 0.8471,
+      "average_precision": 0.2794
+    },
+    "constant recent training rate (2021+)": {
+      "n": 5162,
+      "observed_rate": 0.0957,
+      "mean_predicted": 0.1014,
+      "brier": 0.0866,
+      "roc_auc": 0.5,
+      "average_precision": 0.0957
+    },
+    "group share lookup (B3 keys, 2021+)": {
+      "n": 5162,
+      "observed_rate": 0.0957,
+      "mean_predicted": 0.0953,
+      "brier": 0.0718,
+      "roc_auc": 0.849,
+      "average_precision": 0.2729
+    },
+    "precision_at_top_deployed": {
+      "top_5pct": 0.2868,
+      "top_10pct": 0.2926
+    },
+    "reliability_deployed": [
+      {
+        "bin": "[0.0, 0.02)",
+        "n": 3014,
+        "mean_predicted": 0.0052,
+        "observed": 0.0043
+      },
+      {
+        "bin": "[0.02, 0.05)",
+        "n": 270,
+        "mean_predicted": 0.0317,
+        "observed": 0.0333
+      },
+      {
+        "bin": "[0.05, 0.1)",
+        "n": 154,
+        "mean_predicted": 0.0705,
+        "observed": 0.1104
+      },
+      {
+        "bin": "[0.1, 0.2)",
+        "n": 465,
+        "mean_predicted": 0.1568,
+        "observed": 0.2387
+      },
+      {
+        "bin": "[0.2, 0.4)",
+        "n": 1227,
+        "mean_predicted": 0.2728,
+        "observed": 0.2722
+      },
+      {
+        "bin": "[0.4, 0.6)",
+        "n": 32,
+        "mean_predicted": 0.4462,
+        "observed": 0.3125
+      }
+    ],
+    "point_pred_under_1_day_rule": {
+      "share_flagged": 0.0331,
+      "precision": 0.2865,
+      "recall": 0.0992
+    },
+    "by_half_deployed": {
+      "first half": {
+        "n": 2435,
+        "observed_rate": 0.092,
+        "mean_predicted": 0.0861,
+        "brier": 0.0713,
+        "roc_auc": 0.8451,
+        "average_precision": 0.2668
+      },
+      "second half": {
+        "n": 2727,
+        "observed_rate": 0.099,
+        "mean_predicted": 0.0908,
+        "brier": 0.0741,
+        "roc_auc": 0.8566,
+        "average_precision": 0.2885
+      }
+    }
+  },
+  "bootstrap": "1000 resamples of ProjectGroup, paired, seed-42 models"
+}

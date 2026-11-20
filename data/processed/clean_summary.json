@@ -1,0 +1,178 @@
+{
+  "snapshot": "data\\raw\\snapshot_2026-11-18\\building_permits_full.csv.gz",
+  "data_date": "2026-11-17",
+  "row_counts": {
+    "raw_rows": 194330,
+    "dropped_no_valid_applied_date": 46204,
+    "dropped_applied_1900_placeholder": 21,
+    "dropped_issued_before_applied_or_1900": 15,
+    "rows_kept": 148111
+  },
+  "outcome_counts": {
+    "issued": 139178,
+    "open": 4623,
+    "terminated": 4310
+  },
+  "issued_by_split_time": {
+    "old": 60969,
+    "train": 60922,
+    "recent": 6540,
+    "test": 5585,
+    "val": 5162
+  },
+  "issued_with_followup_ge_min_by_split_time": {
+    "old": 60969,
+    "train": 60922,
+    "val": 5162,
+    "test": 5041
+  },
+  "split_random_counts": {
+    "train": 111342,
+    "test": 27836
+  },
+  "time_split_dates": {
+    "train_start": "2015-01-01",
+    "val_start": "2023-07-01",
+    "test_start": "2024-07-01",
+    "label_cutoff": "2025-07-01",
+    "followup_min_days": 540
+  },
+  "post_outcome_text_rows_all": 10678,
+  "post_outcome_text_rows_issued": 8871,
+  "cost_status_counts": {
+    "positive": 133755,
+    "not_recorded": 12270,
+    "zero": 2086
+  },
+  "permit_type_counts": {
+    "Addition/Alteration": 100295,
+    "New": 26968,
+    "Demolition": 9111,
+    "Tenant Improvement": 4889,
+    "Unknown-Demolition": 3829,
+    "Temporary": 916,
+    "Curb Cut": 700,
+    "Unknown-Grading": 590,
+    "Unknown-Building": 387,
+    "Change of Use Only - No Construction": 278,
+    "Unknown-Roof": 77,
+    "Deconstruction": 45,
+    "Relocation": 26
+  },
+  "zip_missing_or_malformed_share": 0.0403,
+  "coordinates_missing_share": 0.0015,
+  "project_groups_size_ge2": 5710,
+  "new_with_cost_between_0_and_1000": {
+    "rows": 92,
+    "examples": [
+      {
+        "permitnum": "6066388-CN",
+        "estprojectcost": "1.0000",
+        "description": "Complete and final work of permit #711978  subject to field inspection. (stfi):  CONSTRUCT NEW ONE STORY PREFAB  METAL BLDG  AND OCCUPY AS AN S-3 \"EXCHANGE OF PARTS ONLY\" CAR REPAIR GARAGE PER PLANS.  Approved plans must be on-site."
+      },
+      {
+        "permitnum": "6079957-CN",
+        "estprojectcost": "1.0000",
+        "description": "Establish use as outdoor storage with 6 ft street screened fence per plans."
+      },
+      {
+        "permitnum": "6087889-CN",
+        "estprojectcost": "1.0000",
+        "description": "Closed as Incomplete - Expired Permit    Establish use for future construction of single family residence - no construction of the residence allowed under this permit."
+      },
+      {
+        "permitnum": "6098181-CN",
+        "estprojectcost": "1.0000",
+        "description": "Closed as Incomplete - Expired Permit    Construct 1-story addition to south end of existing religious facility (Van Hanh Buddhist Temple) in single family zone per plan / MUP #3003131."
+      },
+      {
+        "permitnum": "6100180-CN",
+        "estprojectcost": "200.0000",
+        "description": "CLOSED AS INCOMPLETE - EXPIRED PERMIT. Construct driveway and retaining wall for access to 4135 21ST AVE SW  reference building permit 6063372  per plan - all reviews and processing for 6063372  6100180  6100182 documents on 6063372."
+      },
+      {
+        "permitnum": "6103574-CN",
+        "estprojectcost": "1.0000",
+        "description": "Construct detached garage accessory to single family residence per plans approved with permit 692242"
+      },
+      {
+        "permitnum": "6123006-CN",
+        "estprojectcost": "1.0000",
+        "description": "Phase Three of Three: Construct interior buildout of new accessory streetcar. maintenance facility demo of existing uses shoring and excavations  and foundation & superstructure under separate construction permits  use established under MUP 3003673."
+      },
+      {
+        "permitnum": "6126471-CN",
+        "estprojectcost": "1.0000",
+        "description": "Install footing for retaining wall on adjacent property  per plans.  (Review  processing and fees under 6114874)"
+      },
+      {
+        "permitnum": "6127048-CN",
+        "estprojectcost": "1.0000",
+        "description": "Demolish existing building (Trolley Barn) on this parcel and grade approximately 103 700CY of fill.  Construct a new public park  pavillion building  and occupy per plan.(see project #2407069 for all project info and fees)"
+      },
+      {
+        "permitnum": "6147227-CN",
+        "estprojectcost": "1.0000",
+        "description": "Phase II of II for construction of Office building  Architectural & Structural Completion / Occupy per Plans. Project includes two office super structures constructed on one underground garage - two structures per land use code  one per building code.  (review and processing for 2 APs under 6101101)"
+      },
+      {
+        "permitnum": "6151237-CN",
+        "estprojectcost": "800.0000",
+        "description": "Closed as Incomplete - Expired Permit    Complete and final permit# 6071008. Subject to field inspections. STFI"
+      },
+      {
+        "permitnum": "6151238-CN",
+        "estprojectcost": "300.0000",
+        "description": "Closed as Incomplete - Expired Permit    Complete and final permit# 6073790. Subject to field inspections. STFI"
+      },
+      {
+        "permitnum": "6154327-CN",
+        "estprojectcost": "1.0000",
+        "description": "Establish use as apartments construct a building and occup;y as apartments  per plans. Complete above work of permit# 713735 & 743619"
+      },
+      {
+        "permitnum": "6163486-CN",
+        "estprojectcost": "1.0000",
+        "description": "Complete and Final permit#740199 to Construct new Single family residence"
+      },
+      {
+        "permitnum": "6172400-CN",
+        "estprojectcost": "1.0000",
+        "description": "Establish use for future construction of two single family residences per plan"
+      },
+      {
+        "permitnum": "6182102-CN",
+        "estprojectcost": "1.0000",
+        "description": "CLOSED AS INCOMPLETE - EXPIRED PERMIT. Establish use for the record as a duplex  per plan (new single family and establish use for record of existing building as duplex - process of 2 A/Ps under 6171523)"
+      },
+      {
+        "permitnum": "6197432-CN",
+        "estprojectcost": "1.0000",
+        "description": "Grading and construct rockery/retaining walls per plan.processing and routing for 11 A/P's under 6182566)."
+      },
+      {
+        "permitnum": "6200821-CN",
+        "estprojectcost": "1.0000",
+        "description": "Establish 8 parking stalls adjacent to existing Fire Station."
+      },
+      {
+        "permitnum": "6211437-CN",
+        "estprojectcost": "1.0000",
+        "description": "Permit to complete and final work done under permit #6068430  subject to field inspection  STFI."
+      },
+      {
+        "permitnum": "6219405-CN",
+        "estprojectcost": "1.0000",
+        "description": "LTR SENT 7/1/2010 LFD LTR SENT 4/25/2011LFD  LFD 1/9/2012 PROJECT CANCELLED PER THE 2006 SBC SECTIO 106.6.7  ESTABLISH USE AS 3 SINGLE FAMILY RESIDENCES CONSTRUCT 3 NEW SINGLE FAMILY RESIDENCES (BLDGS 3 4 5) RENOVATE EXISTING SINGLE FAMILY RESIDENCE STAIR PER PLAN. ESTABLISH 3 ON SITE PRKG. PER PLAN. Reviews under A/P # 6120530."
+      }
+    ]
+  },
+  "cross_check_with_investigation": {
+    "issued_valid_rows": 139178,
+    "same_day_share": 0.3142,
+    "leaky_text_rows_issued": 8871,
+    "valid_zip_levels": 35,
+    "train_rows_2015": 60922,
+    "val_rows": 5162
+  }
+}

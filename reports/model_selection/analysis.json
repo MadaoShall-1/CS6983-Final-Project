@@ -1,0 +1,255 @@
+{
+  "model": {
+    "family": "M5 HGB",
+    "params": {
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 400,
+      "l2_regularization": 1.0
+    }
+  },
+  "seed": 42,
+  "test_used": false,
+  "fit": {
+    "train_mae": 65.05,
+    "val_mae": 64.91,
+    "n_iter": 159
+  },
+  "bias": {
+    "median_residual_days": -0.7,
+    "share_actual_above_pred": 0.451
+  },
+  "same_day": {
+    "val_share": 0.096,
+    "share_pred_under_1_day": 0.029,
+    "share_same_day_among_pred_under_1_day": 0.324,
+    "median_pred_for_same_day_permits": 1.7
+  },
+  "gain_vs_b3": {
+    "b3_start": "2019",
+    "total_days": 18414,
+    "per_permit": 3.57
+  },
+  "spread": {
+    "actual_quantiles": {
+      "0.1": 1.0,
+      "0.25": 5.0,
+      "0.5": 49.0,
+      "0.75": 137.0,
+      "0.9": 287.0,
+      "0.99": 771.0
+    },
+    "pred_quantiles": {
+      "0.1": 1.0,
+      "0.25": 3.0,
+      "0.5": 71.0,
+      "0.75": 110.0,
+      "0.9": 190.0,
+      "0.99": 344.0
+    },
+    "max_pred": 481,
+    "share_actual_over_365_pred_under_180": 0.038
+  },
+  "largest_errors": [
+    {
+      "PermitType": "Demolition",
+      "PermitClass": "Single Family/Duplex",
+      "path": "not stated",
+      "wait": 1132,
+      "pred": 23.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Single Family/Duplex",
+      "path": "plan review",
+      "wait": 1084,
+      "pred": 82.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Commercial",
+      "path": "plan review",
+      "wait": 1047,
+      "pred": 51.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Single Family/Duplex",
+      "path": "plan review",
+      "wait": 1027,
+      "pred": 92.0
+    },
+    {
+      "PermitType": "Demolition",
+      "PermitClass": "Commercial",
+      "path": "plan review",
+      "wait": 971,
+      "pred": 69.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Single Family/Duplex",
+      "path": "plan review",
+      "wait": 951,
+      "pred": 75.0
+    },
+    {
+      "PermitType": "New",
+      "PermitClass": "Single Family/Duplex",
+      "path": "plan review",
+      "wait": 1034,
+      "pred": 163.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Commercial",
+      "path": "plan review",
+      "wait": 907,
+      "pred": 57.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Multifamily",
+      "path": "plan review",
+      "wait": 902,
+      "pred": 58.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Single Family/Duplex",
+      "path": "plan review",
+      "wait": 931,
+      "pred": 106.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Commercial",
+      "path": "plan review",
+      "wait": 889,
+      "pred": 70.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Single Family/Duplex",
+      "path": "plan review",
+      "wait": 895,
+      "pred": 81.0
+    },
+    {
+      "PermitType": "New",
+      "PermitClass": "Single Family/Duplex",
+      "path": "plan review",
+      "wait": 1033,
+      "pred": 221.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Single Family/Duplex",
+      "path": "plan review",
+      "wait": 862,
+      "pred": 75.0
+    },
+    {
+      "PermitType": "Addition/Alteration",
+      "PermitClass": "Single Family/Duplex",
+      "path": "plan review",
+      "wait": 848,
+      "pred": 65.0
+    }
+  ],
+  "permutation_importance_val": [
+    {
+      "feature": "kw_per_plan",
+      "mae_increase": 13.27,
+      "sd": 0.35
+    },
+    {
+      "feature": "PermitType",
+      "mae_increase": 10.31,
+      "sd": 0.31
+    },
+    {
+      "feature": "LogCost",
+      "mae_increase": 5.4,
+      "sd": 0.43
+    },
+    {
+      "feature": "kw_stfi",
+      "mae_increase": 4.01,
+      "sd": 0.24
+    },
+    {
+      "feature": "Zip",
+      "mae_increase": 2.0,
+      "sd": 0.14
+    },
+    {
+      "feature": "PermitClass",
+      "mae_increase": 0.92,
+      "sd": 0.17
+    },
+    {
+      "feature": "Era",
+      "mae_increase": 0.0,
+      "sd": 0.0
+    },
+    {
+      "feature": "AppliedYear",
+      "mae_increase": 0.0,
+      "sd": 0.0
+    },
+    {
+      "feature": "CostStatus",
+      "mae_increase": -0.01,
+      "sd": 0.0
+    },
+    {
+      "feature": "ZipImputed",
+      "mae_increase": -0.01,
+      "sd": 0.01
+    }
+  ],
+  "tuning_surface_best_by_value": {
+    "max_leaf_nodes": {
+      "15": 65.66,
+      "31": 64.98,
+      "63": 64.94,
+      "127": 64.91
+    },
+    "min_samples_leaf": {
+      "20": 65.3,
+      "50": 65.27,
+      "100": 65.14,
+      "200": 65.07,
+      "400": 64.91,
+      "800": 64.98
+    },
+    "l2_regularization": {
+      "0.0": 64.98,
+      "1.0": 64.91
+    }
+  },
+  "tuning_grid": {
+    "best": 64.91,
+    "tenth_best": 65.11,
+    "worst": 66.32,
+    "configs": 48
+  },
+  "agreement_with_rf": {
+    "corr": 0.972,
+    "mean_abs_diff_days": 11.4,
+    "share_diff_over_30_days": 0.087
+  },
+  "validation_facts": {
+    "val_era_levels": [
+      "2021+"
+    ],
+    "val_years": [
+      2023,
+      2024
+    ],
+    "val_cost_status_share": {
+      "positive": 0.986,
+      "zero": 0.014
+    }
+  }
+}

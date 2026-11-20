@@ -1,0 +1,81 @@
+model,segment,n,mae
+B0 training mean,all,5162,109.68
+B0 training mean,same_day,494,116.6
+B0 training mean,not_same_day,4668,108.95
+B0 training mean,core_addalt_residential,2726,100.54
+B0 training mean,type=Addition/Alteration,3621,99.51
+B0 training mean,type=New,842,155.64
+B0 training mean,type=Demolition,349,119.38
+B0 training mean,type=Tenant Improvement,143,82.41
+B1 training median,all,5162,94.04
+B1 training median,same_day,494,44.0
+B1 training median,not_same_day,4668,99.33
+B1 training median,core_addalt_residential,2726,65.8
+B1 training median,type=Addition/Alteration,3621,69.24
+B1 training median,type=New,842,210.02
+B1 training median,type=Demolition,349,104.26
+B1 training median,type=Tenant Improvement,143,32.24
+B2 type x use median,all,5162,81.07
+B2 type x use median,same_day,494,42.07
+B2 type x use median,not_same_day,4668,85.2
+B2 type x use median,core_addalt_residential,2726,63.57
+B2 type x use median,type=Addition/Alteration,3621,67.39
+B2 type x use median,type=New,842,140.04
+B2 type x use median,type=Demolition,349,103.28
+B2 type x use median,type=Tenant Improvement,143,29.89
+B3 type x use x review path median,all,5162,68.48
+B3 type x use x review path median,same_day,494,13.98
+B3 type x use x review path median,not_same_day,4668,74.25
+B3 type x use x review path median,core_addalt_residential,2726,45.68
+B3 type x use x review path median,type=Addition/Alteration,3621,51.78
+B3 type x use x review path median,type=New,842,132.53
+B3 type x use x review path median,type=Demolition,349,100.66
+B3 type x use x review path median,type=Tenant Improvement,143,29.2
+M1 Ridge,all,5162,66.66
+M1 Ridge,same_day,494,13.1
+M1 Ridge,not_same_day,4668,72.33
+M1 Ridge,core_addalt_residential,2726,44.96
+M1 Ridge,type=Addition/Alteration,3621,50.2
+M1 Ridge,type=New,842,125.75
+M1 Ridge,type=Demolition,349,103.1
+M1 Ridge,type=Tenant Improvement,143,34.89
+M2 kNN,all,5162,66.7
+M2 kNN,same_day,494,14.11
+M2 kNN,not_same_day,4668,72.27
+M2 kNN,core_addalt_residential,2726,45.27
+M2 kNN,type=Addition/Alteration,3621,50.67
+M2 kNN,type=New,842,125.82
+M2 kNN,type=Demolition,349,98.97
+M2 kNN,type=Tenant Improvement,143,27.73
+M3 Decision tree,all,5162,66.9
+M3 Decision tree,same_day,494,13.92
+M3 Decision tree,not_same_day,4668,72.5
+M3 Decision tree,core_addalt_residential,2726,45.33
+M3 Decision tree,type=Addition/Alteration,3621,50.71
+M3 Decision tree,type=New,842,128.52
+M3 Decision tree,type=Demolition,349,98.44
+M3 Decision tree,type=Tenant Improvement,143,27.3
+M4 Random forest,all,5162,65.54
+M4 Random forest,same_day,494,12.62
+M4 Random forest,not_same_day,4668,71.14
+M4 Random forest,core_addalt_residential,2726,44.82
+M4 Random forest,type=Addition/Alteration,3621,50.22
+M4 Random forest,type=New,842,123.07
+M4 Random forest,type=Demolition,349,98.98
+M4 Random forest,type=Tenant Improvement,143,26.88
+M5 HGB,all,5162,64.91
+M5 HGB,same_day,494,12.81
+M5 HGB,not_same_day,4668,70.43
+M5 HGB,core_addalt_residential,2726,44.88
+M5 HGB,type=Addition/Alteration,3621,50.03
+M5 HGB,type=New,842,119.52
+M5 HGB,type=Demolition,349,98.77
+M5 HGB,type=Tenant Improvement,143,26.34
+M5 HGB log1p,all,5162,65.54
+M5 HGB log1p,same_day,494,11.26
+M5 HGB log1p,not_same_day,4668,71.28
+M5 HGB log1p,core_addalt_residential,2726,45.32
+M5 HGB log1p,type=Addition/Alteration,3621,50.66
+M5 HGB log1p,type=New,842,121.15
+M5 HGB log1p,type=Demolition,349,98.5
+M5 HGB log1p,type=Tenant Improvement,143,26.97

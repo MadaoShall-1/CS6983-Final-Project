@@ -1,0 +1,206 @@
+{
+  "created_at": "2026-11-19T15:28:41-08:00",
+  "data": "data\\processed\\permits.csv.gz",
+  "data_sha256": "b81c54580ce4f40eadfdd64f5f03204768553b2e59f2f4d48ae64a5908c01d14",
+  "data_date": "2026-11-17",
+  "point_model_and_classifier_fit": {
+    "applied": [
+      "2015-01-01",
+      "2024-07-01"
+    ],
+    "rows": 66084
+  },
+  "quantile_models_fit": {
+    "applied": [
+      "2015-01-01",
+      "2023-07-01"
+    ],
+    "rows": 60922
+  },
+  "cqr_calibration": {
+    "applied": [
+      "2023-07-01",
+      "2024-07-01"
+    ],
+    "rows": 5162,
+    "method": "per_review_path",
+    "global": -0.017543440085313833,
+    "per_review_path": {
+      "STFI": -0.6930971793099037,
+      "not stated": 0.1242990153780319,
+      "plan review": 0.06252358279298864
+    }
+  },
+  "inputs": {
+    "categorical": [
+      "PermitType",
+      "PermitClass",
+      "Zip",
+      "Era",
+      "CostStatus"
+    ],
+    "numeric": [
+      "LogCost",
+      "AppliedYear",
+      "ZipImputed",
+      "kw_stfi",
+      "kw_per_plan"
+    ]
+  },
+  "point_params": {
+    "max_leaf_nodes": 127,
+    "min_samples_leaf": 400,
+    "l2_regularization": 1.0
+  },
+  "frozen_config": {
+    "written_by": "src/validate_uncertainty.py",
+    "test_used": false,
+    "point_model": {
+      "family": "M5 HGB (absolute_error)",
+      "params": {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      "base": {
+        "loss": "absolute_error",
+        "learning_rate": 0.05,
+        "max_iter": 1000,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 100,
+        "early_stopping": true,
+        "validation_fraction": 0.1,
+        "n_iter_no_change": 30
+      }
+    },
+    "interval": {
+      "method": "per_review_path",
+      "level": 0.8,
+      "quantiles": [
+        0.1,
+        0.9
+      ],
+      "quantile_params": {
+        "0.1": {
+          "l2_regularization": 1.0,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 200
+        },
+        "0.9": {
+          "l2_regularization": 1.0,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 800
+        }
+      },
+      "fit_target": "wait + U[0,1) (jitter), read back as ceil(Q - 1)",
+      "cqr": "whole-day CQR on the log1p scale (final_models.cqr_offset_days / apply_cqr_days)",
+      "cqr_offset_log1p": -0.017543440085313833,
+      "per_review_path_offsets": {
+        "STFI": -0.6930971793099037,
+        "not stated": 0.1242990153780319,
+        "plan review": 0.06252358279298864
+      },
+      "fit_rows": "train (2015-01 to 2023-06)",
+      "calibration_rows": "val (2023-07 to 2024-06)",
+      "point_inside_rule": "final interval = [min(lower, floor(point)), max(upper, ceil(point))]"
+    },
+    "same_day": {
+      "params": {
+        "l2_regularization": 1.0,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100
+      },
+      "recalibrate": false
+    },
+    "lookups": {
+      "B2": "2021",
+      "B3": "2019"
+    },
+    "recent_start": "2021-01-01",
+    "min_level": 30,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "packages": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "python": "3.12.7",
+  "contents": {
+    "prep": "ZipFixer + RarePooler + cost imputer fitted on train + val (point model, classifier, app cost fill)",
+    "zip_fixer / rare_pooler / cost_imputer": "the same objects as prep's, for direct access",
+    "point_model": "HGB absolute error (conditional median), days",
+    "same_day_classifier": "HGB classifier, P(wait = 0)",
+    "interval_prep": "ZipFixer + RarePooler fitted on train (for the quantile models)",
+    "quantile_models": "{0.1, 0.9}: HGB quantile loss on wait + U[0,1)",
+    "cqr": "whole-day CQR offsets (log1p) from the validation year"
+  },
+  "usage": "import sys; sys.path.insert(0, 'src'); import final_models as F; b = F.load_bundle(); row = F.make_input(b, 'Addition/Alteration', 'Single Family/Duplex', 30000, '98122', '2026-07-15', 'plan review'); F.predict(b, row)",
+  "example_core_case": [
+    {
+      "review_path": "STFI",
+      "cost": 30000,
+      "pred_days": 1.5,
+      "interval_80": [
+        0.0,
+        18.0
+      ],
+      "p_same_day": 0.363
+    },
+    {
+      "review_path": "STFI",
+      "cost": "not known",
+      "pred_days": 1.7,
+      "interval_80": [
+        0.0,
+        17.0
+      ],
+      "p_same_day": 0.301
+    },
+    {
+      "review_path": "plan review",
+      "cost": 30000,
+      "pred_days": 89.2,
+      "interval_80": [
+        22.0,
+        358.0
+      ],
+      "p_same_day": 0.005
+    },
+    {
+      "review_path": "plan review",
+      "cost": "not known",
+      "pred_days": 79.9,
+      "interval_80": [
+        24.0,
+        351.0
+      ],
+      "p_same_day": 0.004
+    },
+    {
+      "review_path": "not stated",
+      "cost": 30000,
+      "pred_days": 21.7,
+      "interval_80": [
+        0.0,
+        150.0
+      ],
+      "p_same_day": 0.158
+    },
+    {
+      "review_path": "not stated",
+      "cost": "not known",
+      "pred_days": 19.0,
+      "interval_80": [
+        0.0,
+        149.0
+      ],
+      "p_same_day": 0.134
+    }
+  ]
+}

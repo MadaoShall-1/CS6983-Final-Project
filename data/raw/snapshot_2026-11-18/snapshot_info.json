@@ -1,0 +1,258 @@
+{
+  "label": "2026-11-18",
+  "downloaded_utc": "2026-11-18T11:39:47+00:00",
+  "dataset_rows_updated_utc": "2026-11-17T17:38:26+00:00",
+  "source": "https://data.seattle.gov/resource/76t5-zqzr.csv ($order=permitnum, pages of 50000)",
+  "rows": 194330,
+  "columns": [
+    "permitnum",
+    "permitclass",
+    "permitclassmapped",
+    "permittypemapped",
+    "permittypedesc",
+    "description",
+    "housingunits",
+    "housingunitsremoved",
+    "housingunitsadded",
+    "estprojectcost",
+    "applieddate",
+    "issueddate",
+    "expiresdate",
+    "completeddate",
+    "statuscurrent",
+    "relatedmup",
+    "originaladdress1",
+    "originalcity",
+    "originalstate",
+    "originalzip",
+    "contractorcompanyname",
+    "link",
+    "latitude",
+    "longitude",
+    "location1",
+    "totaldaysplanreview",
+    "daysinitialplanreview",
+    "daysplanreviewcity",
+    "daysoutcorrections",
+    "numberreviewcycles",
+    "initialreviewcompletedate",
+    "planreviewcompletedate",
+    "daysissuepermitcity",
+    "readytoissuedate",
+    "zoning",
+    "dwellingunittype",
+    "standardplan",
+    "dependentbuilding",
+    "parentpermitnum",
+    "housingcategory",
+    "development_site"
+  ],
+  "sha256": "20de247da4127f922096015d1a08ed96ab728671a161e8f21fe8172c058fe479",
+  "column_definitions": {
+    "permitnum": {
+      "name": "PermitNum",
+      "type": "text",
+      "description": "The tracking number used to refer to this permit in SDCI's tracking system."
+    },
+    "permitclass": {
+      "name": "PermitClass",
+      "type": "text",
+      "description": "The permit class tells you the type of project."
+    },
+    "permitclassmapped": {
+      "name": "PermitClassMapped",
+      "type": "text",
+      "description": "A description of whether the permit is for a residential or non-residential project."
+    },
+    "permittypemapped": {
+      "name": "PermitTypeMapped",
+      "type": "text",
+      "description": "The permit type by category, such as building, demolition, roofing, grading, and environmentally critical areas."
+    },
+    "permittypedesc": {
+      "name": "PermitTypeDesc",
+      "type": "text",
+      "description": "Additional information about the type of permit. For example, whether it is an addition/alternation or a new project."
+    },
+    "description": {
+      "name": "Description",
+      "type": "text",
+      "description": "A brief description of the work that will be done under this permit. This description is subject to change before SDCI issues the permit. The description is generally more stable if we have issued the permit. Very long descriptions have been truncated."
+    },
+    "housingunits": {
+      "name": "HousingUnits",
+      "type": "number",
+      "description": "The change (net) in the number of housing units for the completed project."
+    },
+    "housingunitsremoved": {
+      "name": "HousingUnitsRemoved",
+      "type": "number",
+      "description": "The number of housing units removed during the project."
+    },
+    "housingunitsadded": {
+      "name": "HousingUnitsAdded",
+      "type": "number",
+      "description": "The number of housing units added during the project."
+    },
+    "estprojectcost": {
+      "name": "EstProjectCost",
+      "type": "number",
+      "description": "The estimated project cost of the work being proposed is based on fair market value (parts plus labor). The estimated cost (if any) represents the best available information to date, and is subject to change if the project is modified. We do not collect the estimated project cost for all permit types."
+    },
+    "applieddate": {
+      "name": "AppliedDate",
+      "type": "calendar_date",
+      "description": "The date SDCI accepted the application as a complete submittal. "
+    },
+    "issueddate": {
+      "name": "IssuedDate",
+      "type": "calendar_date",
+      "description": "The date SDCI issued the permit. If there is an Application Date but no Issue Date, this generally means the application is still under review."
+    },
+    "expiresdate": {
+      "name": "ExpiresDate",
+      "type": "calendar_date",
+      "description": "The date the application is due to expire. Generally, this is the date by which work is supposed to be completed (barring renewals or further extensions). If there is not an Expiration Date, this generally means the permit has not been issued."
+    },
+    "completeddate": {
+      "name": "CompletedDate",
+      "type": "calendar_date",
+      "description": "The date the permit had all its inspections completed. If there is an Issue Date but not a Completed Date, this generally means the permit is still under inspection."
+    },
+    "statuscurrent": {
+      "name": "StatusCurrent",
+      "type": "text",
+      "description": "The current status in the application/review/inspection life cycle. This status shows the most recent process step that was fully completed."
+    },
+    "relatedmup": {
+      "name": "RelatedMup",
+      "type": "text",
+      "description": "The land use permit that is related to this building permit, if there is one."
+    },
+    "originaladdress1": {
+      "name": "OriginalAddress1",
+      "type": "text",
+      "description": "The street name and number of the project."
+    },
+    "originalcity": {
+      "name": "OriginalCity",
+      "type": "text",
+      "description": "The city for the project's address."
+    },
+    "originalstate": {
+      "name": "OriginalState",
+      "type": "text",
+      "description": "The state for the project's address."
+    },
+    "originalzip": {
+      "name": "OriginalZip",
+      "type": "text",
+      "description": "The Zip code for the project's address."
+    },
+    "contractorcompanyname": {
+      "name": "ContractorCompanyName",
+      "type": "text",
+      "description": "The contractor(s) associated with this permit."
+    },
+    "link": {
+      "name": "Link",
+      "type": "url",
+      "description": "A link to view full details and current status information about this permit at SDCI's website."
+    },
+    "latitude": {
+      "name": "Latitude",
+      "type": "number",
+      "description": "Latitude of the worksite where permit activity occurs. May be missing for a small number of permits considered \"unaddressable.\""
+    },
+    "longitude": {
+      "name": "Longitude",
+      "type": "number",
+      "description": "Longitude of the worksite where permit activity occurs. May be missing for a small number of permits considered \"unaddressable.\""
+    },
+    "location1": {
+      "name": "Location1",
+      "type": "location",
+      "description": "The latitude and longitude location for mapping purposes."
+    },
+    "totaldaysplanreview": {
+      "name": "TotalDaysPlanReview",
+      "type": "number",
+      "description": "The number of calendar days between when a permit application was finished (the AppliedDate) and the date SDCI completed all plan reviews."
+    },
+    "daysinitialplanreview": {
+      "name": "DaysInitialPlanReview",
+      "type": "number",
+      "description": "The number of calendar days between when a permit application was finished (the AppliedDate) and when the initial plan review was completed."
+    },
+    "daysplanreviewcity": {
+      "name": "DaysPlanReviewCity",
+      "type": "number",
+      "description": "The number of calendar days in city control between when a permit application was finished (the AppliedDate) and when all plan reviews were completed."
+    },
+    "daysoutcorrections": {
+      "name": "DaysOutCorrections",
+      "type": "number",
+      "description": "The number of calendar days in the applicant's control for corrections between when a permit application was finished (the AppliedDate) and when all plan reviews were completed."
+    },
+    "numberreviewcycles": {
+      "name": "NumberReviewCycles",
+      "type": "number",
+      "description": "The total number of review cycles completed for this permit. There may be multiple review cycles before a permit is issued."
+    },
+    "initialreviewcompletedate": {
+      "name": "InitialReviewCompleteDate",
+      "type": "calendar_date",
+      "description": "The date SDCI completed the initial plan review."
+    },
+    "planreviewcompletedate": {
+      "name": "PlanReviewCompleteDate",
+      "type": "calendar_date",
+      "description": "The date SDCI completed all plan reviews."
+    },
+    "daysissuepermitcity": {
+      "name": "DaysIssuePermitCity",
+      "type": "number",
+      "description": "The number of calendar days in city control between when a permit application was finished (the AppliedDate) and when SDCI issued the permit."
+    },
+    "readytoissuedate": {
+      "name": "ReadyToIssueDate",
+      "type": "calendar_date",
+      "description": "The date SDCI is ready to issue the permit, pending payment of final permit fees."
+    },
+    "zoning": {
+      "name": "Zoning",
+      "type": "text",
+      "description": "The zoning code for the project location."
+    },
+    "dwellingunittype": {
+      "name": "DwellingUnitType",
+      "type": "text",
+      "description": "The type of housing being built."
+    },
+    "standardplan": {
+      "name": "StandardPlan",
+      "type": "text",
+      "description": "A description of whether this permit uses a pre-approved DADU plan."
+    },
+    "dependentbuilding": {
+      "name": "DependentBuilding",
+      "type": "text",
+      "description": "A description of whether this permit is dependent on another permit application."
+    },
+    "parentpermitnum": {
+      "name": "ParentPermitNum",
+      "type": "text",
+      "description": "The permit number of the overarching permit related to this building permit, if there is one."
+    },
+    "housingcategory": {
+      "name": "HousingCategory",
+      "type": "text",
+      "description": "The type of created housing created such as single-family rebuilds, pre-approved DADUs, 'middle' multifamily housing, and 'large' multifamily housing."
+    },
+    "development_site": {
+      "name": "Development Site",
+      "type": "text",
+      "description": "A Development Site, referenced using a Development Site Number, is a property boundary that SDCI uses to apply code standards. A Development Site may overlap with one or more King County tax parcels."
+    }
+  }
+}

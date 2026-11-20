@@ -1,0 +1,89 @@
+{
+  "val 2023-07..2024-06": {
+    "applications": 5637,
+    "issued": 5162,
+    "outcome_share": {
+      "issued": 0.9157,
+      "open": 0.0726,
+      "terminated": 0.0117
+    },
+    "followup_days_min_max": [
+      870,
+      1235
+    ],
+    "issued_same_day_share": 0.0957,
+    "issued_wait_median": 49.0,
+    "issued_wait_mean": 106.7,
+    "issued_wait_p90": 287.0,
+    "issued_share_over_365": 0.0701,
+    "applications_issued_within": {
+      "0": 0.0876,
+      "30": 0.3763,
+      "90": 0.589,
+      "180": 0.7479,
+      "365": 0.8515
+    },
+    "plan_review_share_of_issued": 0.6418,
+    "stfi_share_of_issued": 0.3284
+  },
+  "test first half 2024-07..12": {
+    "applications": 3088,
+    "issued": 2816,
+    "outcome_share": {
+      "issued": 0.9119,
+      "open": 0.0751,
+      "terminated": 0.013
+    },
+    "followup_days_min_max": [
+      686,
+      869
+    ],
+    "issued_same_day_share": 0.0906,
+    "issued_wait_median": 64.5,
+    "issued_wait_mean": 108.5,
+    "issued_wait_p90": 265.0,
+    "issued_share_over_365": 0.0565,
+    "applications_issued_within": {
+      "0": 0.0826,
+      "30": 0.3287,
+      "90": 0.5269,
+      "180": 0.716,
+      "365": 0.8604
+    },
+    "plan_review_share_of_issued": 0.6808,
+    "stfi_share_of_issued": 0.2812
+  },
+  "test second half 2025-01..06": {
+    "applications": 3054,
+    "issued": 2769,
+    "outcome_share": {
+      "issued": 0.9067,
+      "open": 0.0809,
+      "terminated": 0.0124
+    },
+    "followup_days_min_max": [
+      505,
+      685
+    ],
+    "issued_same_day_share": 0.099,
+    "issued_wait_median": 52.0,
+    "issued_wait_mean": 87.6,
+    "issued_wait_p90": 226.20000000000027,
+    "issued_share_over_365": 0.0321,
+    "applications_issued_within": {
+      "0": 0.0897,
+      "30": 0.3579,
+      "90": 0.591,
+      "180": 0.7672,
+      "365": 0.8775
+    },
+    "plan_review_share_of_issued": 0.6508,
+    "stfi_share_of_issued": 0.3301
+  },
+  "censoring_bound": {
+    "test_issued": 5585,
+    "test_open": 479,
+    "coverage worst case [deployed (train-fit quantiles, val CQR per review path)]": 0.7726,
+    "coverage worst case [refit reference (train+val quantiles, val offsets)]": 0.7841
+  }
+}

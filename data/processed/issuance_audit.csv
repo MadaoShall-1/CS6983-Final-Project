@@ -1,0 +1,537 @@
+AppliedYear,PermitType,Outcome,Permits
+1986,Addition/Alteration,issued,1
+1988,Addition/Alteration,issued,1
+1989,New,issued,2
+1990,Addition/Alteration,issued,5
+1990,New,issued,1
+1992,Addition/Alteration,issued,5
+1992,New,issued,3
+1994,Addition/Alteration,issued,2
+1995,Addition/Alteration,issued,2
+1995,New,issued,2
+1996,Addition/Alteration,issued,4
+1996,New,issued,1
+1997,Addition/Alteration,issued,4
+1997,New,issued,1
+1998,Addition/Alteration,issued,5
+1998,New,issued,2
+1999,Addition/Alteration,issued,10
+1999,New,issued,4
+1999,Unknown-Demolition,issued,1
+2000,Addition/Alteration,issued,8
+2000,New,issued,14
+2000,New,terminated,2
+2001,Addition/Alteration,issued,21
+2001,New,issued,16
+2001,New,terminated,1
+2002,Addition/Alteration,issued,47
+2002,Addition/Alteration,terminated,1
+2002,New,issued,33
+2002,New,terminated,2
+2003,Addition/Alteration,issued,87
+2003,New,issued,73
+2003,New,terminated,4
+2003,Unknown-Demolition,issued,5
+2004,Addition/Alteration,issued,247
+2004,New,issued,130
+2004,New,terminated,4
+2004,Unknown-Building,issued,1
+2004,Unknown-Demolition,issued,5
+2004,Unknown-Grading,issued,3
+2005,Addition/Alteration,issued,1734
+2005,Addition/Alteration,open,3
+2005,Addition/Alteration,terminated,39
+2005,Curb Cut,issued,111
+2005,Demolition,open,3
+2005,New,issued,773
+2005,New,open,1
+2005,New,terminated,28
+2005,Temporary,issued,14
+2005,Temporary,terminated,2
+2005,Tenant Improvement,issued,152
+2005,Tenant Improvement,open,2
+2005,Unknown-Building,issued,22
+2005,Unknown-Building,open,1
+2005,Unknown-Building,terminated,1
+2005,Unknown-Demolition,issued,237
+2005,Unknown-Demolition,open,9
+2005,Unknown-Demolition,terminated,1
+2005,Unknown-Grading,issued,12
+2006,Addition/Alteration,issued,4532
+2006,Addition/Alteration,open,1
+2006,Addition/Alteration,terminated,84
+2006,Curb Cut,issued,184
+2006,Demolition,issued,1
+2006,New,issued,2134
+2006,New,terminated,96
+2006,Temporary,issued,32
+2006,Tenant Improvement,issued,296
+2006,Tenant Improvement,open,1
+2006,Tenant Improvement,terminated,6
+2006,Unknown-Building,issued,35
+2006,Unknown-Building,terminated,4
+2006,Unknown-Demolition,issued,846
+2006,Unknown-Demolition,open,30
+2006,Unknown-Demolition,terminated,16
+2006,Unknown-Grading,issued,15
+2007,Addition/Alteration,issued,4504
+2007,Addition/Alteration,terminated,109
+2007,Curb Cut,issued,101
+2007,Demolition,issued,13
+2007,New,issued,1548
+2007,New,terminated,213
+2007,Temporary,issued,31
+2007,Tenant Improvement,issued,251
+2007,Tenant Improvement,open,2
+2007,Tenant Improvement,terminated,4
+2007,Unknown-Building,issued,29
+2007,Unknown-Building,terminated,5
+2007,Unknown-Demolition,issued,728
+2007,Unknown-Demolition,open,38
+2007,Unknown-Demolition,terminated,41
+2007,Unknown-Grading,issued,14
+2007,Unknown-Grading,terminated,3
+2008,Addition/Alteration,issued,4302
+2008,Addition/Alteration,terminated,112
+2008,Curb Cut,issued,60
+2008,Deconstruction,issued,1
+2008,Demolition,issued,35
+2008,Demolition,open,2
+2008,Demolition,terminated,6
+2008,New,issued,790
+2008,New,terminated,208
+2008,Temporary,issued,42
+2008,Temporary,terminated,3
+2008,Tenant Improvement,issued,212
+2008,Tenant Improvement,terminated,2
+2008,Unknown-Building,issued,33
+2008,Unknown-Building,terminated,4
+2008,Unknown-Demolition,issued,445
+2008,Unknown-Demolition,open,23
+2008,Unknown-Demolition,terminated,38
+2008,Unknown-Grading,issued,28
+2008,Unknown-Grading,terminated,7
+2009,Addition/Alteration,issued,4002
+2009,Addition/Alteration,open,1
+2009,Addition/Alteration,terminated,90
+2009,Curb Cut,issued,20
+2009,Deconstruction,issued,6
+2009,Demolition,issued,176
+2009,Demolition,open,2
+2009,Demolition,terminated,6
+2009,New,issued,351
+2009,New,terminated,33
+2009,Temporary,issued,23
+2009,Tenant Improvement,issued,125
+2009,Unknown-Building,issued,26
+2009,Unknown-Demolition,issued,12
+2009,Unknown-Demolition,open,1
+2009,Unknown-Demolition,terminated,2
+2009,Unknown-Grading,issued,20
+2009,Unknown-Grading,terminated,1
+2010,Addition/Alteration,issued,4143
+2010,Addition/Alteration,open,1
+2010,Addition/Alteration,terminated,75
+2010,Curb Cut,issued,22
+2010,Curb Cut,terminated,1
+2010,Deconstruction,issued,4
+2010,Demolition,issued,214
+2010,Demolition,open,6
+2010,Demolition,terminated,5
+2010,New,issued,440
+2010,New,terminated,33
+2010,Temporary,issued,46
+2010,Temporary,terminated,3
+2010,Tenant Improvement,issued,194
+2010,Tenant Improvement,open,1
+2010,Tenant Improvement,terminated,2
+2010,Unknown-Building,issued,23
+2010,Unknown-Demolition,issued,6
+2010,Unknown-Grading,issued,20
+2010,Unknown-Grading,terminated,1
+2011,Addition/Alteration,issued,4350
+2011,Addition/Alteration,terminated,90
+2011,Curb Cut,issued,14
+2011,Deconstruction,issued,2
+2011,Demolition,issued,265
+2011,Demolition,open,5
+2011,Demolition,terminated,2
+2011,New,issued,509
+2011,New,terminated,21
+2011,Temporary,issued,35
+2011,Temporary,terminated,6
+2011,Tenant Improvement,issued,267
+2011,Tenant Improvement,open,4
+2011,Unknown-Building,issued,23
+2011,Unknown-Building,terminated,4
+2011,Unknown-Grading,issued,28
+2011,Unknown-Grading,open,1
+2011,Unknown-Grading,terminated,2
+2012,Addition/Alteration,issued,4210
+2012,Addition/Alteration,terminated,91
+2012,Change of Use Only - No Construction,issued,1
+2012,Curb Cut,issued,17
+2012,Demolition,issued,400
+2012,Demolition,open,3
+2012,Demolition,terminated,1
+2012,New,issued,926
+2012,New,terminated,18
+2012,Relocation,issued,1
+2012,Temporary,issued,32
+2012,Temporary,terminated,7
+2012,Tenant Improvement,issued,242
+2012,Tenant Improvement,open,1
+2012,Tenant Improvement,terminated,2
+2012,Unknown-Building,issued,16
+2012,Unknown-Building,terminated,2
+2012,Unknown-Demolition,issued,5
+2012,Unknown-Grading,issued,18
+2012,Unknown-Grading,terminated,1
+2013,Addition/Alteration,issued,4829
+2013,Addition/Alteration,terminated,108
+2013,Curb Cut,issued,19
+2013,Deconstruction,issued,3
+2013,Demolition,issued,597
+2013,Demolition,open,8
+2013,New,issued,1444
+2013,New,terminated,36
+2013,Relocation,issued,1
+2013,Temporary,issued,39
+2013,Temporary,terminated,3
+2013,Tenant Improvement,issued,260
+2013,Tenant Improvement,open,3
+2013,Unknown-Building,issued,22
+2013,Unknown-Building,open,1
+2013,Unknown-Building,terminated,4
+2013,Unknown-Grading,issued,30
+2013,Unknown-Grading,open,1
+2013,Unknown-Grading,terminated,1
+2014,Addition/Alteration,issued,4873
+2014,Addition/Alteration,terminated,112
+2014,Curb Cut,issued,27
+2014,Curb Cut,terminated,1
+2014,Deconstruction,issued,1
+2014,Demolition,issued,685
+2014,Demolition,open,12
+2014,Demolition,terminated,6
+2014,New,issued,1475
+2014,New,open,4
+2014,New,terminated,56
+2014,Relocation,issued,3
+2014,Temporary,issued,32
+2014,Temporary,terminated,4
+2014,Tenant Improvement,issued,273
+2014,Tenant Improvement,open,2
+2014,Tenant Improvement,terminated,4
+2014,Unknown-Building,issued,28
+2014,Unknown-Building,terminated,6
+2014,Unknown-Demolition,issued,1
+2014,Unknown-Demolition,terminated,1
+2014,Unknown-Grading,issued,50
+2014,Unknown-Grading,terminated,3
+2015,Addition/Alteration,issued,5234
+2015,Addition/Alteration,open,2
+2015,Addition/Alteration,terminated,136
+2015,Curb Cut,issued,21
+2015,Deconstruction,issued,3
+2015,Demolition,issued,816
+2015,Demolition,open,7
+2015,Demolition,terminated,8
+2015,New,issued,1413
+2015,New,open,4
+2015,New,terminated,29
+2015,Relocation,issued,5
+2015,Relocation,open,1
+2015,Temporary,issued,27
+2015,Temporary,terminated,3
+2015,Tenant Improvement,issued,330
+2015,Tenant Improvement,open,4
+2015,Tenant Improvement,terminated,2
+2015,Unknown-Building,issued,18
+2015,Unknown-Building,terminated,1
+2015,Unknown-Grading,issued,25
+2015,Unknown-Grading,open,1
+2015,Unknown-Grading,terminated,2
+2015,Unknown-Roof,issued,1
+2016,Addition/Alteration,issued,5584
+2016,Addition/Alteration,open,4
+2016,Addition/Alteration,terminated,168
+2016,Curb Cut,issued,23
+2016,Demolition,issued,805
+2016,Demolition,open,24
+2016,Demolition,terminated,3
+2016,New,issued,1419
+2016,New,open,8
+2016,New,terminated,67
+2016,Relocation,issued,3
+2016,Temporary,issued,29
+2016,Temporary,terminated,4
+2016,Tenant Improvement,issued,248
+2016,Tenant Improvement,open,9
+2016,Tenant Improvement,terminated,2
+2016,Unknown-Building,issued,29
+2016,Unknown-Building,terminated,1
+2016,Unknown-Grading,issued,22
+2016,Unknown-Grading,open,4
+2016,Unknown-Grading,terminated,1
+2017,Addition/Alteration,issued,5800
+2017,Addition/Alteration,open,3
+2017,Addition/Alteration,terminated,153
+2017,Change of Use Only - No Construction,issued,1
+2017,Curb Cut,issued,16
+2017,Deconstruction,open,1
+2017,Demolition,issued,735
+2017,Demolition,open,54
+2017,Demolition,terminated,8
+2017,New,issued,1339
+2017,New,open,23
+2017,New,terminated,62
+2017,Relocation,issued,3
+2017,Temporary,issued,40
+2017,Temporary,open,2
+2017,Temporary,terminated,11
+2017,Tenant Improvement,issued,255
+2017,Tenant Improvement,open,13
+2017,Tenant Improvement,terminated,7
+2017,Unknown-Building,issued,22
+2017,Unknown-Building,open,1
+2017,Unknown-Building,terminated,3
+2017,Unknown-Demolition,issued,2
+2017,Unknown-Grading,issued,33
+2017,Unknown-Grading,open,1
+2017,Unknown-Grading,terminated,2
+2017,Unknown-Roof,issued,1
+2018,Addition/Alteration,issued,5490
+2018,Addition/Alteration,open,27
+2018,Addition/Alteration,terminated,147
+2018,Change of Use Only - No Construction,issued,17
+2018,Change of Use Only - No Construction,terminated,1
+2018,Curb Cut,issued,22
+2018,Deconstruction,issued,1
+2018,Demolition,issued,526
+2018,Demolition,open,49
+2018,Demolition,terminated,15
+2018,New,issued,1335
+2018,New,open,35
+2018,New,terminated,117
+2018,Relocation,issued,3
+2018,Temporary,issued,48
+2018,Temporary,open,2
+2018,Temporary,terminated,7
+2018,Tenant Improvement,issued,267
+2018,Tenant Improvement,open,12
+2018,Tenant Improvement,terminated,7
+2018,Unknown-Building,issued,22
+2018,Unknown-Demolition,issued,186
+2018,Unknown-Demolition,open,17
+2018,Unknown-Demolition,terminated,3
+2018,Unknown-Grading,issued,14
+2018,Unknown-Grading,open,6
+2018,Unknown-Grading,terminated,1
+2018,Unknown-Roof,issued,31
+2019,Addition/Alteration,issued,5153
+2019,Addition/Alteration,open,25
+2019,Addition/Alteration,terminated,199
+2019,Change of Use Only - No Construction,issued,38
+2019,Change of Use Only - No Construction,open,2
+2019,Change of Use Only - No Construction,terminated,3
+2019,Curb Cut,issued,21
+2019,Demolition,issued,315
+2019,Demolition,open,19
+2019,Demolition,terminated,3
+2019,New,issued,1011
+2019,New,open,59
+2019,New,terminated,90
+2019,Temporary,issued,83
+2019,Temporary,open,1
+2019,Temporary,terminated,17
+2019,Tenant Improvement,issued,240
+2019,Tenant Improvement,open,7
+2019,Tenant Improvement,terminated,7
+2019,Unknown-Demolition,issued,257
+2019,Unknown-Demolition,open,29
+2019,Unknown-Demolition,terminated,9
+2019,Unknown-Grading,issued,20
+2019,Unknown-Grading,open,2
+2019,Unknown-Grading,terminated,1
+2019,Unknown-Roof,issued,35
+2020,Addition/Alteration,issued,4126
+2020,Addition/Alteration,open,70
+2020,Addition/Alteration,terminated,170
+2020,Change of Use Only - No Construction,issued,27
+2020,Change of Use Only - No Construction,open,1
+2020,Change of Use Only - No Construction,terminated,4
+2020,Curb Cut,issued,18
+2020,Deconstruction,issued,3
+2020,Deconstruction,open,2
+2020,Demolition,issued,521
+2020,Demolition,open,27
+2020,Demolition,terminated,2
+2020,New,issued,1056
+2020,New,open,98
+2020,New,terminated,62
+2020,Temporary,issued,18
+2020,Temporary,open,2
+2020,Temporary,terminated,1
+2020,Tenant Improvement,issued,153
+2020,Tenant Improvement,open,7
+2020,Tenant Improvement,terminated,5
+2020,Unknown-Demolition,issued,125
+2020,Unknown-Demolition,open,5
+2020,Unknown-Demolition,terminated,3
+2020,Unknown-Grading,issued,30
+2020,Unknown-Grading,open,3
+2020,Unknown-Grading,terminated,2
+2020,Unknown-Roof,issued,8
+2021,Addition/Alteration,issued,4552
+2021,Addition/Alteration,open,75
+2021,Addition/Alteration,terminated,142
+2021,Change of Use Only - No Construction,issued,26
+2021,Change of Use Only - No Construction,terminated,2
+2021,Curb Cut,issued,2
+2021,Deconstruction,issued,1
+2021,Demolition,issued,611
+2021,Demolition,open,20
+2021,Demolition,terminated,2
+2021,New,issued,1067
+2021,New,open,113
+2021,New,terminated,66
+2021,Relocation,issued,4
+2021,Temporary,issued,25
+2021,Temporary,open,9
+2021,Temporary,terminated,2
+2021,Tenant Improvement,issued,177
+2021,Tenant Improvement,open,11
+2021,Tenant Improvement,terminated,6
+2021,Unknown-Demolition,issued,105
+2021,Unknown-Demolition,open,8
+2021,Unknown-Demolition,terminated,2
+2021,Unknown-Grading,issued,20
+2021,Unknown-Grading,open,6
+2021,Unknown-Grading,terminated,2
+2022,Addition/Alteration,issued,4123
+2022,Addition/Alteration,open,95
+2022,Addition/Alteration,terminated,229
+2022,Change of Use Only - No Construction,issued,33
+2022,Change of Use Only - No Construction,open,1
+2022,Change of Use Only - No Construction,terminated,1
+2022,Deconstruction,issued,1
+2022,Demolition,issued,546
+2022,Demolition,open,27
+2022,Demolition,terminated,2
+2022,New,issued,1156
+2022,New,open,132
+2022,New,terminated,106
+2022,Temporary,issued,19
+2022,Temporary,terminated,2
+2022,Tenant Improvement,issued,174
+2022,Tenant Improvement,open,11
+2022,Tenant Improvement,terminated,12
+2022,Unknown-Demolition,issued,70
+2022,Unknown-Demolition,open,6
+2022,Unknown-Grading,issued,17
+2022,Unknown-Grading,open,3
+2022,Unknown-Grading,terminated,3
+2023,Addition/Alteration,issued,3557
+2023,Addition/Alteration,open,223
+2023,Addition/Alteration,terminated,53
+2023,Change of Use Only - No Construction,issued,23
+2023,Change of Use Only - No Construction,open,3
+2023,Change of Use Only - No Construction,terminated,4
+2023,Deconstruction,issued,4
+2023,Deconstruction,terminated,1
+2023,Demolition,issued,357
+2023,Demolition,open,38
+2023,Demolition,terminated,3
+2023,New,issued,844
+2023,New,open,122
+2023,New,terminated,16
+2023,Relocation,issued,1
+2023,Temporary,issued,43
+2023,Temporary,open,3
+2023,Temporary,terminated,2
+2023,Tenant Improvement,issued,144
+2023,Tenant Improvement,open,11
+2023,Tenant Improvement,terminated,7
+2023,Unknown-Demolition,issued,115
+2023,Unknown-Demolition,open,7
+2023,Unknown-Demolition,terminated,1
+2023,Unknown-Grading,issued,18
+2023,Unknown-Grading,open,1
+2023,Unknown-Grading,terminated,2
+2024,Addition/Alteration,issued,3850
+2024,Addition/Alteration,open,234
+2024,Addition/Alteration,terminated,54
+2024,Change of Use Only - No Construction,issued,22
+2024,Change of Use Only - No Construction,open,5
+2024,Change of Use Only - No Construction,terminated,1
+2024,Deconstruction,issued,1
+2024,Demolition,issued,389
+2024,Demolition,open,9
+2024,Demolition,terminated,1
+2024,New,issued,930
+2024,New,open,164
+2024,New,terminated,15
+2024,Temporary,issued,51
+2024,Temporary,open,16
+2024,Temporary,terminated,2
+2024,Tenant Improvement,issued,149
+2024,Tenant Improvement,open,10
+2024,Unknown-Demolition,issued,126
+2024,Unknown-Demolition,open,4
+2024,Unknown-Demolition,terminated,1
+2024,Unknown-Grading,issued,24
+2024,Unknown-Grading,open,3
+2024,Unknown-Grading,terminated,2
+2024,Unknown-Roof,issued,1
+2025,Addition/Alteration,issued,3803
+2025,Addition/Alteration,open,280
+2025,Addition/Alteration,terminated,62
+2025,Change of Use Only - No Construction,issued,22
+2025,Change of Use Only - No Construction,open,4
+2025,Change of Use Only - No Construction,terminated,1
+2025,Deconstruction,issued,7
+2025,Deconstruction,open,1
+2025,Demolition,issued,332
+2025,Demolition,open,34
+2025,Demolition,terminated,2
+2025,New,issued,1063
+2025,New,open,261
+2025,New,terminated,12
+2025,Temporary,issued,37
+2025,Temporary,open,7
+2025,Temporary,terminated,1
+2025,Tenant Improvement,issued,142
+2025,Tenant Improvement,open,3
+2025,Tenant Improvement,terminated,3
+2025,Unknown-Demolition,issued,142
+2025,Unknown-Demolition,open,12
+2025,Unknown-Grading,issued,18
+2025,Unknown-Grading,open,6
+2025,Unknown-Grading,terminated,2
+2026,Addition/Alteration,issued,2751
+2026,Addition/Alteration,open,852
+2026,Addition/Alteration,terminated,24
+2026,Change of Use Only - No Construction,issued,15
+2026,Change of Use Only - No Construction,open,20
+2026,Deconstruction,issued,1
+2026,Deconstruction,open,1
+2026,Demolition,issued,233
+2026,Demolition,open,114
+2026,Demolition,terminated,1
+2026,New,issued,494
+2026,New,open,737
+2026,New,terminated,11
+2026,Relocation,issued,1
+2026,Temporary,issued,37
+2026,Temporary,open,10
+2026,Temporary,terminated,1
+2026,Tenant Improvement,issued,115
+2026,Tenant Improvement,open,28
+2026,Tenant Improvement,terminated,3
+2026,Unknown-Demolition,issued,82
+2026,Unknown-Demolition,open,20
+2026,Unknown-Demolition,terminated,1
+2026,Unknown-Grading,issued,14
+2026,Unknown-Grading,open,17
+2026,Unknown-Grading,terminated,3

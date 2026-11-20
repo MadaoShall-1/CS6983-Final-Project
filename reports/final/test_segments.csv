@@ -1,0 +1,217 @@
+by,level,n,model,mae,rmse,log1p_mae,median_ae
+segment,all,5585,HGB,52.65,96.23,0.76,24.71
+segment,all,5585,B0 training mean,93.98,121.13,1.64,89.83
+segment,all,5585,B1 training median,82.87,131.08,1.53,44.0
+segment,all,5585,B2 type x use median,69.09,111.62,1.35,36.0
+segment,all,5585,B3 type x use x review path median,55.38,97.22,0.79,29.0
+segment,all,5585,"HGB (A, train only)",53.2,94.73,0.76,26.01
+segment,same_day,529,HGB,12.29,45.03,1.25,1.4
+segment,same_day,529,B0 training mean,115.83,115.83,4.76,115.83
+segment,same_day,529,B1 training median,45.0,45.0,3.83,45.0
+segment,same_day,529,B2 type x use median,35.66,62.25,3.3,20.0
+segment,same_day,529,B3 type x use x review path median,12.9,52.04,1.01,1.0
+segment,same_day,529,"HGB (A, train only)",12.88,47.18,1.31,1.58
+segment,not_same_day,5056,HGB,56.87,100.08,0.71,28.58
+segment,not_same_day,5056,B0 training mean,91.7,121.67,1.31,81.83
+segment,not_same_day,5056,B1 training median,86.84,137.0,1.28,44.0
+segment,not_same_day,5056,B2 type x use median,72.59,115.57,1.14,40.0
+segment,not_same_day,5056,B3 type x use x review path median,59.82,100.78,0.76,35.0
+segment,not_same_day,5056,"HGB (A, train only)",57.42,98.39,0.71,31.04
+segment,core_addalt_residential,2890,HGB,37.29,79.45,0.78,11.5
+segment,core_addalt_residential,2890,B0 training mean,90.16,106.47,2.12,103.83
+segment,core_addalt_residential,2890,B1 training median,60.45,94.64,1.77,44.0
+segment,core_addalt_residential,2890,B2 type x use median,59.03,101.01,1.73,20.0
+segment,core_addalt_residential,2890,B3 type x use x review path median,38.03,78.31,0.79,12.0
+segment,core_addalt_residential,2890,"HGB (A, train only)",37.0,77.42,0.78,10.99
+segment,type=Addition/Alteration,3898,HGB,42.64,88.57,0.78,15.87
+segment,type=Addition/Alteration,3898,B0 training mean,89.36,109.37,1.92,94.17
+segment,type=Addition/Alteration,3898,B1 training median,63.11,103.1,1.61,43.0
+segment,type=Addition/Alteration,3898,B2 type x use median,61.73,106.17,1.58,27.0
+segment,type=Addition/Alteration,3898,B3 type x use x review path median,43.63,87.96,0.8,19.0
+segment,type=Addition/Alteration,3898,"HGB (A, train only)",42.49,86.37,0.78,17.01
+segment,type=New,926,HGB,85.39,120.66,0.56,56.94
+segment,type=New,926,B0 training mean,119.61,167.64,0.81,86.17
+segment,type=New,926,B1 training median,175.02,217.16,1.55,145.0
+segment,type=New,926,B2 type x use median,99.49,133.98,0.65,76.0
+segment,type=New,926,B3 type x use x review path median,96.04,127.42,0.61,75.0
+segment,type=New,926,"HGB (A, train only)",88.13,121.11,0.57,65.09
+segment,type=Demolition,384,HGB,77.77,113.82,0.93,49.62
+segment,type=Demolition,384,B0 training mean,92.47,122.85,1.13,77.83
+segment,type=Demolition,384,B1 training median,87.68,141.12,1.1,41.0
+segment,type=Demolition,384,B2 type x use median,84.49,125.83,1.05,45.25
+segment,type=Demolition,384,B3 type x use x review path median,80.75,113.68,0.94,59.0
+segment,type=Demolition,384,"HGB (A, train only)",79.11,110.91,0.93,59.35
+segment,type=Tenant Improvement,149,HGB,25.76,45.88,0.64,14.3
+segment,type=Tenant Improvement,149,B0 training mean,77.77,84.3,1.35,81.83
+segment,type=Tenant Improvement,149,B1 training median,29.48,45.2,0.75,24.0
+segment,type=Tenant Improvement,149,B2 type x use median,27.52,46.45,0.7,18.0
+segment,type=Tenant Improvement,149,B3 type x use x review path median,27.8,47.84,0.71,16.0
+segment,type=Tenant Improvement,149,"HGB (A, train only)",26.1,44.42,0.65,16.2
+PermitType,Addition/Alteration,3898,HGB,42.64,88.57,0.78,15.87
+PermitType,Addition/Alteration,3898,B0 training mean,89.36,109.37,1.92,94.17
+PermitType,Addition/Alteration,3898,B1 training median,63.11,103.1,1.61,43.0
+PermitType,Addition/Alteration,3898,B2 type x use median,61.73,106.17,1.58,27.0
+PermitType,Addition/Alteration,3898,B3 type x use x review path median,43.63,87.96,0.8,19.0
+PermitType,Addition/Alteration,3898,"HGB (A, train only)",42.49,86.37,0.78,17.01
+PermitType,Change of Use Only - No Construction,17,HGB,44.43,64.56,0.84,27.88
+PermitType,Change of Use Only - No Construction,17,B0 training mean,68.99,83.4,1.47,79.83
+PermitType,Change of Use Only - No Construction,17,B1 training median,63.12,81.22,1.43,45.0
+PermitType,Change of Use Only - No Construction,17,B2 type x use median,60.12,80.07,1.38,44.0
+PermitType,Change of Use Only - No Construction,17,B3 type x use x review path median,46.09,64.69,0.83,36.0
+PermitType,Change of Use Only - No Construction,17,"HGB (A, train only)",48.27,67.52,0.84,37.27
+PermitType,Demolition,384,HGB,77.77,113.82,0.93,49.62
+PermitType,Demolition,384,B0 training mean,92.47,122.85,1.13,77.83
+PermitType,Demolition,384,B1 training median,87.68,141.12,1.1,41.0
+PermitType,Demolition,384,B2 type x use median,84.49,125.83,1.05,45.25
+PermitType,Demolition,384,B3 type x use x review path median,80.75,113.68,0.94,59.0
+PermitType,Demolition,384,"HGB (A, train only)",79.11,110.91,0.93,59.35
+PermitType,New,926,HGB,85.39,120.66,0.56,56.94
+PermitType,New,926,B0 training mean,119.61,167.64,0.81,86.17
+PermitType,New,926,B1 training median,175.02,217.16,1.55,145.0
+PermitType,New,926,B2 type x use median,99.49,133.98,0.65,76.0
+PermitType,New,926,B3 type x use x review path median,96.04,127.42,0.61,75.0
+PermitType,New,926,"HGB (A, train only)",88.13,121.11,0.57,65.09
+PermitType,Other,5,HGB,226.42,284.27,1.58,357.09
+PermitType,Other,5,B0 training mean,217.23,242.78,1.72,303.17
+PermitType,Other,5,B1 training median,236.6,291.46,2.01,374.0
+PermitType,Other,5,B2 type x use median,230.0,283.28,1.88,363.0
+PermitType,Other,5,B3 type x use x review path median,233.6,287.72,1.94,369.0
+PermitType,Other,5,"HGB (A, train only)",220.82,276.48,1.37,345.43
+PermitType,Temporary,43,HGB,30.73,39.43,1.14,26.89
+PermitType,Temporary,43,B0 training mean,82.99,89.08,1.83,92.83
+PermitType,Temporary,43,B1 training median,32.53,39.15,1.19,30.0
+PermitType,Temporary,43,B2 type x use median,26.86,38.87,1.04,20.0
+PermitType,Temporary,43,B3 type x use x review path median,25.34,39.03,0.97,14.5
+PermitType,Temporary,43,"HGB (A, train only)",30.95,40.52,1.15,24.64
+PermitType,Tenant Improvement,149,HGB,25.76,45.88,0.64,14.3
+PermitType,Tenant Improvement,149,B0 training mean,77.77,84.3,1.35,81.83
+PermitType,Tenant Improvement,149,B1 training median,29.48,45.2,0.75,24.0
+PermitType,Tenant Improvement,149,B2 type x use median,27.52,46.45,0.7,18.0
+PermitType,Tenant Improvement,149,B3 type x use x review path median,27.8,47.84,0.71,16.0
+PermitType,Tenant Improvement,149,"HGB (A, train only)",26.1,44.42,0.65,16.2
+PermitType,Unknown-Demolition,144,HGB,66.59,96.43,0.98,46.6
+PermitType,Unknown-Demolition,144,B0 training mean,73.21,90.27,1.04,72.33
+PermitType,Unknown-Demolition,144,B1 training median,69.28,101.25,1.03,42.5
+PermitType,Unknown-Demolition,144,B2 type x use median,76.59,106.46,1.21,58.5
+PermitType,Unknown-Demolition,144,B3 type x use x review path median,68.24,95.02,1.1,57.0
+PermitType,Unknown-Demolition,144,"HGB (A, train only)",69.93,100.33,1.01,45.49
+PermitType,Unknown-Grading,19,HGB,120.48,160.59,0.87,88.25
+PermitType,Unknown-Grading,19,B0 training mean,123.08,163.1,0.8,97.83
+PermitType,Unknown-Grading,19,B1 training median,162.26,209.06,1.36,143.0
+PermitType,Unknown-Grading,19,B2 type x use median,117.37,147.43,0.75,97.0
+PermitType,Unknown-Grading,19,B3 type x use x review path median,119.37,152.6,0.77,83.0
+PermitType,Unknown-Grading,19,"HGB (A, train only)",122.27,156.08,0.9,88.34
+wait_band,0,529,HGB,12.29,45.03,1.25,1.4
+wait_band,0,529,B0 training mean,115.83,115.83,4.76,115.83
+wait_band,0,529,B1 training median,45.0,45.0,3.83,45.0
+wait_band,0,529,B2 type x use median,35.66,62.25,3.3,20.0
+wait_band,0,529,B3 type x use x review path median,12.9,52.04,1.01,1.0
+wait_band,0,529,"HGB (A, train only)",12.88,47.18,1.31,1.58
+wait_band,1-30,1579,HGB,17.24,36.86,0.88,3.94
+wait_band,1-30,1579,B0 training mean,106.6,106.99,2.87,110.83
+wait_band,1-30,1579,B1 training median,35.77,36.91,1.94,40.0
+wait_band,1-30,1579,B2 type x use median,29.35,48.28,1.58,19.0
+wait_band,1-30,1579,B3 type x use x review path median,22.22,45.03,1.01,4.0
+wait_band,1-30,1579,"HGB (A, train only)",20.28,42.88,0.91,3.89
+wait_band,181-365,783,HGB,111.31,132.77,0.72,107.04
+wait_band,181-365,783,B0 training mean,127.42,136.42,0.72,116.17
+wait_band,181-365,783,B1 training median,198.25,204.15,1.65,187.0
+wait_band,181-365,783,B2 type x use median,129.4,158.79,1.05,139.5
+wait_band,181-365,783,B3 type x use x review path median,101.87,124.57,0.63,102.0
+wait_band,181-365,783,"HGB (A, train only)",104.07,126.23,0.64,96.03
+wait_band,31-90,1324,HGB,29.37,40.14,0.57,22.15
+wait_band,31-90,1324,B0 training mean,57.95,60.39,0.73,59.83
+wait_band,31-90,1324,B1 training median,17.07,21.32,0.31,13.0
+wait_band,31-90,1324,B2 type x use median,32.38,43.7,0.67,24.0
+wait_band,31-90,1324,B3 type x use x review path median,36.14,47.22,0.7,32.0
+wait_band,31-90,1324,"HGB (A, train only)",34.75,47.05,0.62,27.16
+wait_band,91-180,1122,HGB,52.67,64.05,0.53,46.35
+wait_band,91-180,1122,B0 training mean,24.37,30.05,0.19,19.83
+wait_band,91-180,1122,B1 training median,85.3,89.27,1.03,82.0
+wait_band,91-180,1122,B2 type x use median,86.7,93.28,1.09,85.0
+wait_band,91-180,1122,B3 type x use x review path median,57.72,69.05,0.5,56.0
+wait_band,91-180,1122,"HGB (A, train only)",53.11,65.6,0.49,45.24
+wait_band,>365,248,HGB,303.26,335.76,1.2,323.22
+wait_band,>365,248,B0 training mean,368.84,382.9,1.4,323.67
+wait_band,>365,248,B1 training median,439.67,451.53,2.34,394.5
+wait_band,>365,248,B2 type x use median,319.48,358.2,1.48,346.0
+wait_band,>365,248,B3 type x use x review path median,302.3,334.21,1.16,307.5
+wait_band,>365,248,"HGB (A, train only)",287.15,322.54,1.09,303.22
+half,first half,2816,HGB,56.99,104.33,0.76,26.84
+half,first half,2816,B0 training mean,98.73,132.0,1.6,91.83
+half,first half,2816,B1 training median,91.96,146.29,1.54,45.0
+half,first half,2816,B2 type x use median,74.68,121.67,1.34,38.0
+half,first half,2816,B3 type x use x review path median,59.88,106.19,0.78,31.0
+half,first half,2816,"HGB (A, train only)",57.33,102.32,0.76,28.42
+half,second half,2769,HGB,48.24,87.22,0.77,22.34
+half,second half,2769,B0 training mean,89.16,108.97,1.67,88.83
+half,second half,2769,B1 training median,73.64,113.54,1.51,44.0
+half,second half,2769,B2 type x use median,63.42,100.37,1.36,33.0
+half,second half,2769,B3 type x use x review path median,50.79,87.16,0.8,28.0
+half,second half,2769,"HGB (A, train only)",49.0,86.33,0.77,24.1
+followup,< 540 days,544,HGB,50.56,85.93,0.81,25.12
+followup,< 540 days,544,B0 training mean,94.06,110.83,1.71,93.83
+followup,< 540 days,544,B1 training median,75.02,115.61,1.49,44.0
+followup,< 540 days,544,B2 type x use median,64.05,98.53,1.35,31.0
+followup,< 540 days,544,B3 type x use x review path median,53.52,85.19,0.85,31.5
+followup,< 540 days,544,"HGB (A, train only)",51.76,86.05,0.83,25.22
+followup,>= 540 days,5041,HGB,52.88,97.27,0.76,24.66
+followup,>= 540 days,5041,B0 training mean,93.98,122.19,1.63,88.83
+followup,>= 540 days,5041,B1 training median,83.72,132.64,1.53,44.0
+followup,>= 540 days,5041,B2 type x use median,69.64,112.94,1.35,36.0
+followup,>= 540 days,5041,B3 type x use x review path median,55.58,98.43,0.78,29.0
+followup,>= 540 days,5041,"HGB (A, train only)",53.36,95.62,0.76,26.09
+path,STFI,1706,HGB,10.54,38.74,0.96,1.62
+path,STFI,1706,B0 training mean,109.16,111.66,3.49,113.83
+path,STFI,1706,B1 training median,42.44,51.06,2.62,44.0
+path,STFI,1706,B2 type x use median,29.44,49.15,2.14,19.0
+path,STFI,1706,B3 type x use x review path median,10.39,39.08,0.99,1.0
+path,STFI,1706,"HGB (A, train only)",10.62,38.88,0.97,1.75
+path,not stated,182,HGB,43.34,66.59,1.11,27.04
+path,not stated,182,B0 training mean,75.18,85.83,1.54,82.83
+path,not stated,182,B1 training median,49.72,71.25,1.25,41.5
+path,not stated,182,B2 type x use median,51.81,78.43,1.29,32.5
+path,not stated,182,B3 type x use x review path median,45.45,69.01,1.2,25.5
+path,not stated,182,"HGB (A, train only)",45.91,71.51,1.16,24.25
+path,plan review,3697,HGB,72.54,114.36,0.66,40.6
+path,plan review,3697,B0 training mean,87.91,126.69,0.78,66.83
+path,plan review,3697,B1 training median,103.17,156.54,1.03,59.0
+path,plan review,3697,B2 type x use median,88.24,131.93,0.99,55.0
+path,plan review,3697,B3 type x use x review path median,76.62,115.5,0.68,51.0
+path,plan review,3697,"HGB (A, train only)",73.21,112.28,0.65,45.12
+CostBand,$125k-$400k,1457,HGB,60.11,102.56,0.7,31.69
+CostBand,$125k-$400k,1457,B0 training mean,87.17,119.12,1.18,72.17
+CostBand,$125k-$400k,1457,B1 training median,93.61,140.93,1.31,46.0
+CostBand,$125k-$400k,1457,B2 type x use median,80.19,121.61,1.24,49.0
+CostBand,$125k-$400k,1457,B3 type x use x review path median,63.43,104.51,0.74,37.0
+CostBand,$125k-$400k,1457,"HGB (A, train only)",60.36,101.73,0.71,32.87
+CostBand,$15k-$50k,1004,HGB,39.17,86.45,0.8,10.98
+CostBand,$15k-$50k,1004,B0 training mean,91.95,108.92,2.07,97.83
+CostBand,$15k-$50k,1004,B1 training median,56.01,94.75,1.63,42.0
+CostBand,$15k-$50k,1004,B2 type x use median,55.7,99.8,1.57,22.0
+CostBand,$15k-$50k,1004,B3 type x use x review path median,41.37,83.48,0.83,17.0
+CostBand,$15k-$50k,1004,"HGB (A, train only)",39.23,83.9,0.81,13.11
+CostBand,$50k-$125k,991,HGB,35.49,76.13,0.86,12.94
+CostBand,$50k-$125k,991,B0 training mean,88.9,103.96,2.08,98.83
+CostBand,$50k-$125k,991,B1 training median,53.96,86.13,1.66,42.0
+CostBand,$50k-$125k,991,B2 type x use median,52.35,89.09,1.59,20.0
+CostBand,$50k-$125k,991,B3 type x use x review path median,35.09,73.2,0.85,14.0
+CostBand,$50k-$125k,991,"HGB (A, train only)",34.84,73.94,0.84,12.92
+CostBand,Over $400k,1282,HGB,80.1,117.83,0.66,53.13
+CostBand,Over $400k,1282,B0 training mean,102.67,147.09,0.86,74.83
+CostBand,Over $400k,1282,B1 training median,131.98,184.6,1.28,95.0
+CostBand,Over $400k,1282,B2 type x use median,93.48,135.97,0.86,64.0
+CostBand,Over $400k,1282,B3 type x use x review path median,85.69,124.22,0.7,61.0
+CostBand,Over $400k,1282,"HGB (A, train only)",82.74,116.92,0.66,62.3
+CostBand,Under $15k,800,HGB,30.68,73.24,0.87,4.64
+CostBand,Under $15k,800,B0 training mean,100.27,109.99,2.64,111.83
+CostBand,Under $15k,800,B1 training median,52.48,81.71,2.03,43.0
+CostBand,Under $15k,800,B2 type x use median,45.58,82.0,1.78,20.0
+CostBand,Under $15k,800,B3 type x use x review path median,32.67,69.2,0.89,5.0
+CostBand,Under $15k,800,"HGB (A, train only)",30.53,71.6,0.87,4.4
+CostBand,Zero,51,HGB,93.34,143.59,0.95,49.72
+CostBand,Zero,51,B0 training mean,110.6,155.7,1.23,80.83
+CostBand,Zero,51,B1 training median,109.37,178.89,1.24,45.0
+CostBand,Zero,51,B2 type x use median,96.91,146.25,1.04,58.0
+CostBand,Zero,51,B3 type x use x review path median,89.36,136.69,0.9,57.0
+CostBand,Zero,51,"HGB (A, train only)",93.42,134.92,0.94,65.07

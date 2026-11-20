@@ -1,0 +1,87 @@
+by,level,n,interval,coverage,below_lower,above_upper,mean_width,median_width
+all,all,5585,"deployed (train-fit quantiles, val CQR per review path)",0.8389,0.0673,0.0938,231.8972,231.0
+all,all,5585,"refit reference (train+val quantiles, val offsets)",0.8514,0.0537,0.0949,222.6546,223.0
+all,all,5585,deployed quantiles before CQR,0.8378,0.0797,0.0825,217.5653,215.0
+all,all,5585,refit quantiles before CQR,0.8551,0.0645,0.0804,208.7662,206.0
+PermitType,Addition/Alteration,3898,"deployed (train-fit quantiles, val CQR per review path)",0.8322,0.0526,0.1152,161.5867,181.0
+PermitType,Addition/Alteration,3898,"refit reference (train+val quantiles, val offsets)",0.8492,0.0421,0.1088,164.8946,187.0
+PermitType,Addition/Alteration,3898,deployed quantiles before CQR,0.8368,0.0657,0.0975,153.3058,166.0
+PermitType,Addition/Alteration,3898,refit quantiles before CQR,0.862,0.0511,0.087,156.4284,172.0
+PermitType,Change of Use Only - No Construction,17,"deployed (train-fit quantiles, val CQR per review path)",0.7647,0.1765,0.0588,245.8824,290.0
+PermitType,Change of Use Only - No Construction,17,"refit reference (train+val quantiles, val offsets)",0.8235,0.1765,0.0,275.5882,294.0
+PermitType,Change of Use Only - No Construction,17,deployed quantiles before CQR,0.7647,0.1765,0.0588,235.3529,266.0
+PermitType,Change of Use Only - No Construction,17,refit quantiles before CQR,0.8235,0.1765,0.0,262.2353,273.0
+PermitType,Demolition,384,"deployed (train-fit quantiles, val CQR per review path)",0.8411,0.099,0.0599,374.2708,366.5
+PermitType,Demolition,384,"refit reference (train+val quantiles, val offsets)",0.8411,0.0833,0.0755,363.9036,340.5
+PermitType,Demolition,384,deployed quantiles before CQR,0.8229,0.1146,0.0625,357.7083,341.0
+PermitType,Demolition,384,refit quantiles before CQR,0.8411,0.0964,0.0625,346.2422,316.0
+PermitType,New,926,"deployed (train-fit quantiles, val CQR per review path)",0.8661,0.108,0.0259,471.5227,448.0
+PermitType,New,926,"refit reference (train+val quantiles, val offsets)",0.8672,0.0864,0.0464,414.8467,374.5
+PermitType,New,926,deployed quantiles before CQR,0.8499,0.1166,0.0335,430.5691,406.0
+PermitType,New,926,refit quantiles before CQR,0.8413,0.0983,0.0605,377.4309,340.0
+PermitType,Other,5,"deployed (train-fit quantiles, val CQR per review path)",0.4,0.0,0.6,181.8,206.0
+PermitType,Other,5,"refit reference (train+val quantiles, val offsets)",0.4,0.0,0.6,90.6,90.0
+PermitType,Other,5,deployed quantiles before CQR,0.4,0.0,0.6,174.2,191.0
+PermitType,Other,5,refit quantiles before CQR,0.4,0.0,0.6,86.4,82.0
+PermitType,Temporary,43,"deployed (train-fit quantiles, val CQR per review path)",0.6744,0.3023,0.0233,117.8837,133.0
+PermitType,Temporary,43,"refit reference (train+val quantiles, val offsets)",0.6977,0.1628,0.1395,97.907,87.0
+PermitType,Temporary,43,deployed quantiles before CQR,0.6047,0.3721,0.0233,107.6744,122.0
+PermitType,Temporary,43,refit quantiles before CQR,0.5349,0.2791,0.186,87.7674,80.0
+PermitType,Tenant Improvement,149,"deployed (train-fit quantiles, val CQR per review path)",0.8792,0.0537,0.0671,94.6913,92.0
+PermitType,Tenant Improvement,149,"refit reference (train+val quantiles, val offsets)",0.8859,0.047,0.0671,96.7919,93.0
+PermitType,Tenant Improvement,149,deployed quantiles before CQR,0.8591,0.0604,0.0805,86.698,84.0
+PermitType,Tenant Improvement,149,refit quantiles before CQR,0.8523,0.0671,0.0805,88.7517,85.0
+PermitType,Unknown-Demolition,144,"deployed (train-fit quantiles, val CQR per review path)",0.875,0.0417,0.0833,368.8889,376.5
+PermitType,Unknown-Demolition,144,"refit reference (train+val quantiles, val offsets)",0.875,0.0278,0.0972,314.6458,293.5
+PermitType,Unknown-Demolition,144,deployed quantiles before CQR,0.9097,0.0417,0.0486,362.0139,362.5
+PermitType,Unknown-Demolition,144,refit quantiles before CQR,0.9236,0.0347,0.0417,310.5347,277.5
+PermitType,Unknown-Grading,19,"deployed (train-fit quantiles, val CQR per review path)",0.7895,0.1579,0.0526,397.0526,372.0
+PermitType,Unknown-Grading,19,"refit reference (train+val quantiles, val offsets)",0.7895,0.1579,0.0526,410.5789,379.0
+PermitType,Unknown-Grading,19,deployed quantiles before CQR,0.7368,0.1579,0.1053,363.1053,346.0
+PermitType,Unknown-Grading,19,refit quantiles before CQR,0.7895,0.1579,0.0526,375.6842,347.0
+CostBand,$125k-$400k,1457,"deployed (train-fit quantiles, val CQR per review path)",0.8312,0.0837,0.0851,258.965,257.0
+CostBand,$125k-$400k,1457,"refit reference (train+val quantiles, val offsets)",0.8572,0.0679,0.0748,254.0865,247.0
+CostBand,$15k-$50k,1004,"deployed (train-fit quantiles, val CQR per review path)",0.8566,0.0388,0.1046,153.6614,166.0
+CostBand,$15k-$50k,1004,"refit reference (train+val quantiles, val offsets)",0.8606,0.0279,0.1116,150.8347,162.0
+CostBand,$50k-$125k,991,"deployed (train-fit quantiles, val CQR per review path)",0.8285,0.0565,0.115,136.9203,111.0
+CostBand,$50k-$125k,991,"refit reference (train+val quantiles, val offsets)",0.8375,0.0444,0.1181,136.0151,97.0
+CostBand,Over $400k,1282,"deployed (train-fit quantiles, val CQR per review path)",0.8463,0.0991,0.0546,399.734,394.0
+CostBand,Over $400k,1282,"refit reference (train+val quantiles, val offsets)",0.8557,0.078,0.0663,365.7925,340.0
+CostBand,Under $15k,800,"deployed (train-fit quantiles, val CQR per review path)",0.8287,0.0338,0.1375,115.3137,13.0
+CostBand,Under $15k,800,"refit reference (train+val quantiles, val offsets)",0.835,0.0312,0.1338,115.925,11.0
+CostBand,Zero,51,"deployed (train-fit quantiles, val CQR per review path)",0.8824,0.098,0.0196,454.1176,488.0
+CostBand,Zero,51,"refit reference (train+val quantiles, val offsets)",0.9216,0.0784,0.0,498.1765,566.0
+path,STFI,1706,"deployed (train-fit quantiles, val CQR per review path)",0.8089,0.0135,0.1776,14.6682,10.0
+path,STFI,1706,"refit reference (train+val quantiles, val offsets)",0.8142,0.0147,0.1712,13.7087,10.0
+path,STFI,1706,deployed quantiles before CQR,0.8699,0.0111,0.119,28.9191,20.0
+path,STFI,1706,refit quantiles before CQR,0.8933,0.0094,0.0973,27.0106,19.0
+path,not stated,182,"deployed (train-fit quantiles, val CQR per review path)",0.8681,0.0659,0.0659,165.5549,134.5
+path,not stated,182,"refit reference (train+val quantiles, val offsets)",0.9341,0.0165,0.0495,188.0604,163.5
+path,not stated,182,deployed quantiles before CQR,0.8077,0.1044,0.0879,143.489,117.5
+path,not stated,182,refit quantiles before CQR,0.8516,0.0714,0.0769,162.6758,143.0
+path,plan review,3697,"deployed (train-fit quantiles, val CQR per review path)",0.8512,0.0922,0.0565,335.4047,311.0
+path,plan review,3697,"refit reference (train+val quantiles, val offsets)",0.8645,0.0736,0.0619,320.7768,293.0
+path,plan review,3697,deployed quantiles before CQR,0.8245,0.1101,0.0655,308.2637,286.0
+path,plan review,3697,refit quantiles before CQR,0.8377,0.0895,0.0728,294.9072,269.0
+half,first half,2816,"deployed (train-fit quantiles, val CQR per review path)",0.8363,0.0682,0.0955,239.011,237.0
+half,first half,2816,"refit reference (train+val quantiles, val offsets)",0.8501,0.0518,0.098,230.5646,229.5
+half,second half,2769,"deployed (train-fit quantiles, val CQR per review path)",0.8415,0.0664,0.0921,224.6627,224.0
+half,second half,2769,"refit reference (train+val quantiles, val offsets)",0.8527,0.0556,0.0917,214.6103,217.0
+followup,< 540 days,544,"deployed (train-fit quantiles, val CQR per review path)",0.8254,0.1029,0.0717,242.7555,248.0
+followup,< 540 days,544,"refit reference (train+val quantiles, val offsets)",0.818,0.0919,0.0901,228.864,228.5
+followup,>= 540 days,5041,"deployed (train-fit quantiles, val CQR per review path)",0.8403,0.0635,0.0962,230.7255,229.0
+followup,>= 540 days,5041,"refit reference (train+val quantiles, val offsets)",0.855,0.0496,0.0954,221.9845,222.0
+wait_band,0,529,"deployed (train-fit quantiles, val CQR per review path)",0.9036,0.0964,0.0,38.6597,10.0
+wait_band,0,529,"refit reference (train+val quantiles, val offsets)",0.9093,0.0907,0.0,37.5123,10.0
+wait_band,1-30,1579,"deployed (train-fit quantiles, val CQR per review path)",0.7391,0.1438,0.1172,88.7131,14.0
+wait_band,1-30,1579,"refit reference (train+val quantiles, val offsets)",0.7752,0.1172,0.1077,87.5883,12.0
+wait_band,181-365,783,"deployed (train-fit quantiles, val CQR per review path)",0.8608,0.0051,0.1341,402.9132,387.0
+wait_band,181-365,783,"refit reference (train+val quantiles, val offsets)",0.8595,0.0013,0.1392,373.2005,334.0
+wait_band,31-90,1324,"deployed (train-fit quantiles, val CQR per review path)",0.8837,0.0506,0.0657,251.3255,253.0
+wait_band,31-90,1324,"refit reference (train+val quantiles, val offsets)",0.8927,0.0378,0.0695,251.5627,248.0
+wait_band,91-180,1122,"deployed (train-fit quantiles, val CQR per review path)",0.9483,0.0241,0.0276,331.3761,321.5
+wait_band,91-180,1122,"refit reference (train+val quantiles, val offsets)",0.9572,0.0143,0.0285,311.9857,297.0
+wait_band,>365,248,"deployed (train-fit quantiles, val CQR per review path)",0.5323,0.0,0.4677,462.004,448.0
+wait_band,>365,248,"refit reference (train+val quantiles, val offsets)",0.4879,0.0,0.5121,443.7379,395.5
+segment,core_addalt_residential,2890,"deployed (train-fit quantiles, val CQR per review path)",0.8561,0.0356,0.1083,150.9882,134.5
+segment,core_addalt_residential,2890,"refit reference (train+val quantiles, val offsets)",0.8682,0.0277,0.1042,153.1519,159.5

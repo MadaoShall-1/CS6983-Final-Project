@@ -1,0 +1,97 @@
+start,model,segment,n,mae,rmse
+2015,B1 median,all,5162,94.04,168.73
+2015,B1 median,same_day,494,44.0,44.0
+2015,B1 median,not_same_day,4668,99.33,176.85
+2015,B1 median,core_addalt_residential,2726,65.8,122.83
+2015,B1 median,type=Addition/Alteration,3621,69.24,129.31
+2015,B1 median,type=New,842,210.02,285.68
+2015,B1 median,type=Demolition,349,104.26,193.68
+2015,B1 median,type=Tenant Improvement,143,32.24,49.35
+2015,B2 type x class median,all,5162,81.99,150.03
+2015,B2 type x class median,same_day,494,28.72,66.89
+2015,B2 type x class median,not_same_day,4668,87.63,156.26
+2015,B2 type x class median,core_addalt_residential,2726,65.51,136.03
+2015,B2 type x class median,type=Addition/Alteration,3621,68.91,138.73
+2015,B2 type x class median,type=New,842,133.82,194.01
+2015,B2 type x class median,type=Demolition,349,110.48,175.27
+2015,B2 type x class median,type=Tenant Improvement,143,29.27,51.08
+2015,HGB structured,all,5162,72.44,136.69
+2015,HGB structured,same_day,494,31.2,58.32
+2015,HGB structured,not_same_day,4668,76.81,142.49
+2015,HGB structured,core_addalt_residential,2726,55.28,119.51
+2015,HGB structured,type=Addition/Alteration,3621,59.0,122.7
+2015,HGB structured,type=New,842,122.76,178.14
+2015,HGB structured,type=Demolition,349,105.62,178.95
+2015,HGB structured,type=Tenant Improvement,143,27.13,45.81
+2015,HGB structured+review_path,all,5162,65.48,129.66
+2015,HGB structured+review_path,same_day,494,13.48,48.9
+2015,HGB structured+review_path,not_same_day,4668,70.98,135.42
+2015,HGB structured+review_path,core_addalt_residential,2726,45.48,109.12
+2015,HGB structured+review_path,type=Addition/Alteration,3621,50.7,114.0
+2015,HGB structured+review_path,type=New,842,118.32,174.59
+2015,HGB structured+review_path,type=Demolition,349,101.37,172.18
+2015,HGB structured+review_path,type=Tenant Improvement,143,29.49,45.94
+2019,B1 median,all,5162,93.95,166.59
+2019,B1 median,same_day,494,50.0,50.0
+2019,B1 median,not_same_day,4668,98.6,174.43
+2019,B1 median,core_addalt_residential,2726,67.21,121.83
+2019,B1 median,type=Addition/Alteration,3621,70.18,127.98
+2019,B1 median,type=New,842,204.95,281.41
+2019,B1 median,type=Demolition,349,104.15,191.36
+2019,B1 median,type=Tenant Improvement,143,34.69,49.82
+2019,B2 type x class median,all,5162,81.24,147.8
+2019,B2 type x class median,same_day,494,31.84,68.99
+2019,B2 type x class median,not_same_day,4668,86.47,153.8
+2019,B2 type x class median,core_addalt_residential,2726,64.2,133.07
+2019,B2 type x class median,type=Addition/Alteration,3621,67.84,135.85
+2019,B2 type x class median,type=New,842,139.43,191.85
+2019,B2 type x class median,type=Demolition,349,103.27,177.61
+2019,B2 type x class median,type=Tenant Improvement,143,29.2,51.35
+2019,HGB structured,all,5162,73.61,136.86
+2019,HGB structured,same_day,494,32.19,59.57
+2019,HGB structured,not_same_day,4668,77.99,142.61
+2019,HGB structured,core_addalt_residential,2726,56.22,119.2
+2019,HGB structured,type=Addition/Alteration,3621,59.86,121.92
+2019,HGB structured,type=New,842,125.17,181.08
+2019,HGB structured,type=Demolition,349,107.0,178.42
+2019,HGB structured,type=Tenant Improvement,143,31.2,47.12
+2019,HGB structured+review_path,all,5162,65.89,129.93
+2019,HGB structured+review_path,same_day,494,13.88,48.5
+2019,HGB structured+review_path,not_same_day,4668,71.39,135.72
+2019,HGB structured+review_path,core_addalt_residential,2726,45.42,108.24
+2019,HGB structured+review_path,type=Addition/Alteration,3621,50.7,113.19
+2019,HGB structured+review_path,type=New,842,120.87,177.98
+2019,HGB structured+review_path,type=Demolition,349,104.32,173.37
+2019,HGB structured+review_path,type=Tenant Improvement,143,27.87,45.92
+2021,B1 median,all,5162,94.22,164.34
+2021,B1 median,same_day,494,57.0,57.0
+2021,B1 median,not_same_day,4668,98.16,171.82
+2021,B1 median,core_addalt_residential,2726,69.26,121.03
+2021,B1 median,type=Addition/Alteration,3621,71.71,126.77
+2021,B1 median,type=New,842,199.09,276.51
+2021,B1 median,type=Demolition,349,104.45,188.86
+2021,B1 median,type=Tenant Improvement,143,38.06,51.25
+2021,B2 type x class median,all,5162,81.07,144.96
+2021,B2 type x class median,same_day,494,42.07,74.93
+2021,B2 type x class median,not_same_day,4668,85.2,150.47
+2021,B2 type x class median,core_addalt_residential,2726,63.57,128.48
+2021,B2 type x class median,type=Addition/Alteration,3621,67.39,131.92
+2021,B2 type x class median,type=New,842,140.04,191.24
+2021,B2 type x class median,type=Demolition,349,103.28,173.85
+2021,B2 type x class median,type=Tenant Improvement,143,29.89,50.02
+2021,HGB structured,all,5162,73.65,136.87
+2021,HGB structured,same_day,494,32.36,57.87
+2021,HGB structured,not_same_day,4668,78.02,142.69
+2021,HGB structured,core_addalt_residential,2726,56.01,118.8
+2021,HGB structured,type=Addition/Alteration,3621,60.05,121.81
+2021,HGB structured,type=New,842,124.44,180.71
+2021,HGB structured,type=Demolition,349,108.02,179.96
+2021,HGB structured,type=Tenant Improvement,143,28.78,45.55
+2021,HGB structured+review_path,all,5162,66.77,130.03
+2021,HGB structured+review_path,same_day,494,14.19,47.5
+2021,HGB structured+review_path,not_same_day,4668,72.33,135.86
+2021,HGB structured+review_path,core_addalt_residential,2726,46.01,107.95
+2021,HGB structured+review_path,type=Addition/Alteration,3621,51.32,112.78
+2021,HGB structured+review_path,type=New,842,122.9,179.79
+2021,HGB structured+review_path,type=Demolition,349,105.72,172.73
+2021,HGB structured+review_path,type=Tenant Improvement,143,27.98,45.87

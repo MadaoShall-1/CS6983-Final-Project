@@ -1,0 +1,59 @@
+{
+  "old_snapshot": "building_permits_snapshot.csv.gz",
+  "new_snapshot": "snapshot_2026-11-18",
+  "permits_in_old": 194017,
+  "permits_in_new": 194330,
+  "in_both": 194017,
+  "only_in_old": 0,
+  "only_in_new": 313,
+  "groups": {
+    "issued before 10-31": {
+      "permits": 141052,
+      "changed_permittypedesc": 0,
+      "changed_permitclass": 0,
+      "changed_permitclassmapped": 0,
+      "changed_permittypemapped": 0,
+      "changed_estprojectcost": 2,
+      "changed_originalzip": 1,
+      "changed_applieddate": 0,
+      "changed_issueddate": 0,
+      "changed_description": 5,
+      "kw_stfi_0_to_1": 0,
+      "kw_stfi_1_to_0": 0,
+      "kw_per_plan_0_to_1": 0,
+      "kw_per_plan_1_to_0": 0
+    },
+    "issued between 10-31 and 11-18": {
+      "permits": 225,
+      "changed_permittypedesc": 1,
+      "changed_permitclass": 0,
+      "changed_permitclassmapped": 0,
+      "changed_permittypemapped": 0,
+      "changed_estprojectcost": 8,
+      "changed_originalzip": 3,
+      "changed_applieddate": 0,
+      "changed_issueddate": 225,
+      "changed_description": 6,
+      "kw_stfi_0_to_1": 0,
+      "kw_stfi_1_to_0": 0,
+      "kw_per_plan_0_to_1": 0,
+      "kw_per_plan_1_to_0": 0
+    },
+    "applied, still not issued on 11-18": {
+      "permits": 8773,
+      "changed_permittypedesc": 0,
+      "changed_permitclass": 2,
+      "changed_permitclassmapped": 2,
+      "changed_permittypemapped": 0,
+      "changed_estprojectcost": 14,
+      "changed_originalzip": 12,
+      "changed_applieddate": 0,
+      "changed_issueddate": 0,
+      "changed_description": 27,
+      "kw_stfi_0_to_1": 0,
+      "kw_stfi_1_to_0": 0,
+      "kw_per_plan_0_to_1": 2,
+      "kw_per_plan_1_to_0": 0
+    }
+  }
+}

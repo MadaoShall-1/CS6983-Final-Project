@@ -1,0 +1,11 @@
+model,params,val_mae,sd_over_seeds,val_rmse,mae_95ci
+M5 HGB,"{""max_leaf_nodes"": 127, ""min_samples_leaf"": 400, ""l2_regularization"": 1.0}",65.19,0.2,130.12,"[62.04, 67.67]"
+M4 Random forest,"{""min_samples_leaf"": 20, ""max_features"": 0.33}",65.61,0.05,131.53,"[62.63, 68.4]"
+M5 HGB log1p,"{""max_leaf_nodes"": 127, ""min_samples_leaf"": 400, ""l2_regularization"": 1.0}",66.09,0.39,131.19,"[62.58, 68.45]"
+M1 Ridge,"{""interactions"": true, ""alpha"": 10000.0}",66.66,0.0,134.05,"[63.66, 69.65]"
+M2 kNN,"{""k"": 400, ""weights"": ""uniform""}",66.7,0.0,131.92,"[63.68, 69.62]"
+M3 Decision tree,"{""min_samples_leaf"": 100}",66.9,0.0,131.41,"[63.95, 69.74]"
+B3 type x use x review path median,"{""start"": ""2019""}",68.48,0.0,132.85,"[65.56, 71.41]"
+B2 type x use median,"{""start"": ""2021""}",81.07,0.0,144.96,"[77.86, 84.27]"
+B1 training median,{},94.04,0.0,168.73,"[90.07, 97.86]"
+B0 training mean,{},109.68,0.0,156.95,"[106.77, 112.62]"

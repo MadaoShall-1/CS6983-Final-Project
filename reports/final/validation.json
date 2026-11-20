@@ -1,0 +1,501 @@
+{
+  "test_used": false,
+  "train_rows": 60922,
+  "val_rows": 5162,
+  "smoke": false,
+  "point_model": {
+    "params": {
+      "max_leaf_nodes": 127,
+      "min_samples_leaf": 400,
+      "l2_regularization": 1.0
+    },
+    "val_mae_seed42": 64.91
+  },
+  "naive_diagnostic": [
+    {
+      "params": {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      "q0.1_distinct_predictions": 1,
+      "q0.1_max_prediction": 0.0,
+      "raw": {
+        "coverage": 0.8863,
+        "below_lower": 0.0,
+        "above_upper": 0.1137,
+        "mean_width": 237.574,
+        "median_width": 235.0591
+      },
+      "cqr_offset_log1p": 0.0,
+      "cqr": {
+        "coverage": 0.8863,
+        "below_lower": 0.0,
+        "above_upper": 0.1137,
+        "mean_width": 237.574,
+        "median_width": 235.0591
+      },
+      "cqr_coverage_same_day_permits": 1.0,
+      "cqr_lower_bound_when_raw_lower_is_0": 0.0
+    },
+    {
+      "params": {
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      "q0.1_distinct_predictions": 1,
+      "q0.1_max_prediction": 0.0,
+      "raw": {
+        "coverage": 0.8985,
+        "below_lower": 0.0,
+        "above_upper": 0.1015,
+        "mean_width": 244.0979,
+        "median_width": 260.4646
+      },
+      "cqr_offset_log1p": -0.0232,
+      "cqr": {
+        "coverage": 0.8005,
+        "below_lower": 0.0957,
+        "above_upper": 0.1038,
+        "mean_width": 238.4652,
+        "median_width": 254.4574
+      },
+      "cqr_coverage_same_day_permits": 0.0,
+      "cqr_lower_bound_when_raw_lower_is_0": 0.0234
+    }
+  ],
+  "interval": {
+    "quantiles": [
+      0.1,
+      0.9
+    ],
+    "fit_target": "wait + U[0,1) (jitter), read back as ceil(Q - 1)",
+    "grid": [
+      {
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 200,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 800,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 200,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 800,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 200,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 800,
+        "l2_regularization": 1.0
+      }
+    ],
+    "chosen_params": {
+      "0.1": {
+        "l2_regularization": 1.0,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 200
+      },
+      "0.9": {
+        "l2_regularization": 1.0,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 800
+      }
+    },
+    "raw_val_starting_params": {
+      "coverage": 0.7927,
+      "below_lower": 0.0965,
+      "above_upper": 0.1108,
+      "mean_width": 205.4632,
+      "median_width": 206.0
+    },
+    "raw_val": {
+      "coverage": 0.8034,
+      "below_lower": 0.0909,
+      "above_upper": 0.1058,
+      "mean_width": 210.3661,
+      "median_width": 208.0
+    },
+    "cqr_offset_log1p": -0.017543,
+    "cqr_val": {
+      "coverage": 0.8003,
+      "below_lower": 0.0916,
+      "above_upper": 0.1081,
+      "mean_width": 206.3799,
+      "median_width": 204.0
+    },
+    "final_val_point_inside": {
+      "coverage": 0.8065,
+      "below_lower": 0.079,
+      "above_upper": 0.1145,
+      "mean_width": 222.5645,
+      "median_width": 225.0
+    },
+    "share_point_outside_cqr_interval": 0.0076,
+    "half_split_check": {
+      "repeats": 50,
+      "groups_checked": [
+        "plan review",
+        "STFI"
+      ],
+      "band": [
+        0.75,
+        0.85
+      ],
+      "global": {
+        "coverage": {
+          "mean": 0.8003,
+          "sd": 0.0115
+        },
+        "mean_width": {
+          "mean": 206.5781,
+          "sd": 5.3735
+        },
+        "coverage[STFI]": {
+          "mean": 0.8848,
+          "sd": 0.0089
+        },
+        "coverage[not stated]": {
+          "mean": 0.7295,
+          "sd": 0.0406
+        },
+        "coverage[plan review]": {
+          "mean": 0.7605,
+          "sd": 0.0146
+        },
+        "coverage_type[Addition/Alteration]": {
+          "mean": 0.809,
+          "sd": 0.0102
+        },
+        "coverage_type[Change of Use Only - No Construction]": {
+          "mean": 0.7113,
+          "sd": 0.1005
+        },
+        "coverage_type[Demolition]": {
+          "mean": 0.7661,
+          "sd": 0.0295
+        },
+        "coverage_type[New]": {
+          "mean": 0.7907,
+          "sd": 0.0202
+        },
+        "coverage_type[Other]": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "coverage_type[Temporary]": {
+          "mean": 0.6276,
+          "sd": 0.1266
+        },
+        "coverage_type[Tenant Improvement]": {
+          "mean": 0.8217,
+          "sd": 0.0344
+        },
+        "coverage_type[Unknown-Demolition]": {
+          "mean": 0.7627,
+          "sd": 0.0754
+        },
+        "coverage_type[Unknown-Grading]": {
+          "mean": 0.7888,
+          "sd": 0.1165
+        },
+        "coverage_type[Unknown-Roof]": {
+          "mean": 1.0,
+          "sd": 0.0
+        }
+      },
+      "per_review_path": {
+        "coverage": {
+          "mean": 0.8043,
+          "sd": 0.0113
+        },
+        "mean_width": {
+          "mean": 223.2354,
+          "sd": 5.2592
+        },
+        "coverage[STFI]": {
+          "mean": 0.811,
+          "sd": 0.0125
+        },
+        "coverage[not stated]": {
+          "mean": 0.8134,
+          "sd": 0.0618
+        },
+        "coverage[plan review]": {
+          "mean": 0.8005,
+          "sd": 0.016
+        },
+        "coverage_type[Addition/Alteration]": {
+          "mean": 0.8003,
+          "sd": 0.0103
+        },
+        "coverage_type[Change of Use Only - No Construction]": {
+          "mean": 0.7456,
+          "sd": 0.102
+        },
+        "coverage_type[Demolition]": {
+          "mean": 0.7601,
+          "sd": 0.0284
+        },
+        "coverage_type[New]": {
+          "mean": 0.8417,
+          "sd": 0.0195
+        },
+        "coverage_type[Other]": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "coverage_type[Temporary]": {
+          "mean": 0.6227,
+          "sd": 0.1168
+        },
+        "coverage_type[Tenant Improvement]": {
+          "mean": 0.8685,
+          "sd": 0.0287
+        },
+        "coverage_type[Unknown-Demolition]": {
+          "mean": 0.7831,
+          "sd": 0.0518
+        },
+        "coverage_type[Unknown-Grading]": {
+          "mean": 0.8458,
+          "sd": 0.1031
+        },
+        "coverage_type[Unknown-Roof]": {
+          "mean": 1.0,
+          "sd": 0.0
+        }
+      }
+    },
+    "per_review_path_offsets": {
+      "STFI": -0.6931,
+      "not stated": 0.1243,
+      "plan review": 0.0625
+    },
+    "seed_check": [
+      {
+        "seed": 42,
+        "raw_coverage": 0.8034,
+        "cqr_offset": -0.0175
+      },
+      {
+        "seed": 43,
+        "raw_coverage": 0.8005,
+        "cqr_offset": -0.0043
+      },
+      {
+        "seed": 44,
+        "raw_coverage": 0.7985,
+        "cqr_offset": 0.0
+      }
+    ],
+    "method": "per_review_path"
+  },
+  "same_day": {
+    "grid": [
+      {
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 50,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 200,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 50,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 200,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 50,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 200,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 50,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 200,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_leaf_nodes": 127,
+        "min_samples_leaf": 400,
+        "l2_regularization": 1.0
+      }
+    ],
+    "chosen_params": {
+      "l2_regularization": 1.0,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 100
+    },
+    "val": {
+      "n": 5162,
+      "observed_rate": 0.0957,
+      "mean_predicted": 0.0885,
+      "brier": 0.0725,
+      "roc_auc": 0.8536,
+      "average_precision": 0.2832
+    },
+    "precision_at_top": {
+      "top_5pct": 0.3217,
+      "top_10pct": 0.2965
+    },
+    "reliability": [
+      {
+        "bin": "[0.0, 0.02)",
+        "n": 3039,
+        "mean_predicted": 0.0054,
+        "observed": 0.0043
+      },
+      {
+        "bin": "[0.02, 0.05)",
+        "n": 265,
+        "mean_predicted": 0.0308,
+        "observed": 0.0453
+      },
+      {
+        "bin": "[0.05, 0.1)",
+        "n": 125,
+        "mean_predicted": 0.0758,
+        "observed": 0.12
+      },
+      {
+        "bin": "[0.1, 0.2)",
+        "n": 452,
+        "mean_predicted": 0.1583,
+        "observed": 0.219
+      },
+      {
+        "bin": "[0.2, 0.4)",
+        "n": 1260,
+        "mean_predicted": 0.2718,
+        "observed": 0.2778
+      },
+      {
+        "bin": "[0.4, 0.6)",
+        "n": 21,
+        "mean_predicted": 0.4268,
+        "observed": 0.2381
+      }
+    ],
+    "recalibrate": false,
+    "references": {
+      "constant_recent_training_rate": {
+        "n": 5162,
+        "observed_rate": 0.0957,
+        "mean_predicted": 0.1014,
+        "brier": 0.0866,
+        "roc_auc": 0.5,
+        "average_precision": 0.0957
+      },
+      "group_share_lookup_B3_keys_recent": {
+        "n": 5162,
+        "observed_rate": 0.0957,
+        "mean_predicted": 0.0953,
+        "brier": 0.0718,
+        "roc_auc": 0.849,
+        "average_precision": 0.2729
+      },
+      "point_pred_under_1_day_rule": {
+        "share_flagged": 0.0287,
+        "precision": 0.3243,
+        "recall": 0.0972
+      }
+    }
+  },
+  "runtime_seconds": 144
+}

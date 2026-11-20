@@ -1,0 +1,1249 @@
+{
+  "data": "data\\processed\\permits.csv.gz",
+  "train": [
+    "2015-01-01",
+    "2023-07-01"
+  ],
+  "val": [
+    "2023-07-01",
+    "2024-07-01"
+  ],
+  "test_used": false,
+  "train_rows": 60922,
+  "val_rows": 5162,
+  "hgb_params": {
+    "loss": "absolute_error",
+    "learning_rate": 0.05,
+    "max_iter": 1000,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 100,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 30
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap": "1000 resamples of ProjectGroup, paired, seed-42 predictions",
+  "reference": "R reference",
+  "configs": {
+    "R reference": {
+      "group": "ref",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.48,
+        65.07,
+        65.29
+      ],
+      "val_mae_mean": 65.28,
+      "val_mae_sd": 0.17,
+      "n_iter": [
+        1000,
+        704,
+        222
+      ],
+      "val_mae_seed42": 65.48,
+      "val_mae_95ci": [
+        62.51,
+        68.29
+      ],
+      "core_addalt_residential_mae": 45.48
+    },
+    "A no text": {
+      "group": "A text",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        72.44,
+        72.23,
+        72.47
+      ],
+      "val_mae_mean": 72.38,
+      "val_mae_sd": 0.11,
+      "n_iter": [
+        439,
+        539,
+        190
+      ],
+      "val_mae_seed42": 72.44,
+      "val_mae_95ci": [
+        69.47,
+        75.46
+      ],
+      "diff_vs_R": {
+        "mean": 6.96,
+        "95ci": [
+          6.08,
+          7.9
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 55.28
+    },
+    "A 30 keywords": {
+      "group": "A text",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan",
+        "kw_standard_plan",
+        "kw_establish_use",
+        "kw_multi_permit",
+        "kw_addition",
+        "kw_interior",
+        "kw_basement",
+        "kw_kitchen",
+        "kw_bathroom",
+        "kw_deck",
+        "kw_garage",
+        "kw_adu",
+        "kw_townhouse",
+        "kw_multifamily",
+        "kw_demolish",
+        "kw_tenant_improvement",
+        "kw_blanket",
+        "kw_seismic",
+        "kw_repair",
+        "kw_foundation",
+        "kw_roof",
+        "kw_windows",
+        "kw_structural",
+        "kw_substantial",
+        "kw_restaurant",
+        "kw_office_retail",
+        "kw_mechanical",
+        "kw_solar"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        64.99,
+        64.6,
+        64.87
+      ],
+      "val_mae_mean": 64.82,
+      "val_mae_sd": 0.16,
+      "n_iter": [
+        1000,
+        714,
+        523
+      ],
+      "val_mae_seed42": 64.99,
+      "val_mae_95ci": [
+        62.06,
+        67.72
+      ],
+      "diff_vs_R": {
+        "mean": -0.49,
+        "95ci": [
+          -0.95,
+          -0.06
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 45.43
+    },
+    "A TF-IDF k=25": {
+      "group": "A text",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 25,
+      "val_mae_by_seed": [
+        65.06,
+        64.9,
+        64.83
+      ],
+      "val_mae_mean": 64.93,
+      "val_mae_sd": 0.1,
+      "n_iter": [
+        1000,
+        1000,
+        775
+      ],
+      "val_mae_seed42": 65.06,
+      "val_mae_95ci": [
+        62.14,
+        67.86
+      ],
+      "diff_vs_R": {
+        "mean": -0.42,
+        "95ci": [
+          -1.01,
+          0.13
+        ],
+        "significant": false
+      },
+      "core_addalt_residential_mae": 44.75
+    },
+    "A TF-IDF k=50": {
+      "group": "A text",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 50,
+      "val_mae_by_seed": [
+        65.1,
+        65.17,
+        64.41
+      ],
+      "val_mae_mean": 64.9,
+      "val_mae_sd": 0.35,
+      "n_iter": [
+        1000,
+        1000,
+        1000
+      ],
+      "val_mae_seed42": 65.1,
+      "val_mae_95ci": [
+        62.26,
+        67.82
+      ],
+      "diff_vs_R": {
+        "mean": -0.39,
+        "95ci": [
+          -1.02,
+          0.19
+        ],
+        "significant": false
+      },
+      "core_addalt_residential_mae": 44.51
+    },
+    "A TF-IDF k=100": {
+      "group": "A text",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 100,
+      "val_mae_by_seed": [
+        64.79,
+        64.59,
+        65.11
+      ],
+      "val_mae_mean": 64.83,
+      "val_mae_sd": 0.21,
+      "n_iter": [
+        515,
+        1000,
+        912
+      ],
+      "val_mae_seed42": 64.79,
+      "val_mae_95ci": [
+        61.94,
+        67.56
+      ],
+      "diff_vs_R": {
+        "mean": -0.68,
+        "95ci": [
+          -1.3,
+          -0.14
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 44.48
+    },
+    "B no cost": {
+      "group": "B cost",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth"
+      ],
+      "numeric": [
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        66.97,
+        66.65,
+        66.88
+      ],
+      "val_mae_mean": 66.83,
+      "val_mae_sd": 0.13,
+      "n_iter": [
+        692,
+        853,
+        815
+      ],
+      "val_mae_seed42": 66.97,
+      "val_mae_95ci": [
+        64.07,
+        69.76
+      ],
+      "diff_vs_R": {
+        "mean": 1.47,
+        "95ci": [
+          0.8,
+          2.15
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 46.18
+    },
+    "C ZIP-centre coordinates": {
+      "group": "C location",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "centre",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.46,
+        65.45,
+        65.26
+      ],
+      "val_mae_mean": 65.39,
+      "val_mae_sd": 0.09,
+      "n_iter": [
+        619,
+        659,
+        228
+      ],
+      "val_mae_seed42": 65.46,
+      "val_mae_95ci": [
+        62.53,
+        68.24
+      ],
+      "diff_vs_R": {
+        "mean": -0.01,
+        "95ci": [
+          -0.32,
+          0.31
+        ],
+        "significant": false
+      },
+      "core_addalt_residential_mae": 45.01
+    },
+    "C ZIP only": {
+      "group": "C location",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.43,
+        65.55,
+        65.17
+      ],
+      "val_mae_mean": 65.38,
+      "val_mae_sd": 0.16,
+      "n_iter": [
+        547,
+        670,
+        261
+      ],
+      "val_mae_seed42": 65.43,
+      "val_mae_95ci": [
+        62.54,
+        68.21
+      ],
+      "diff_vs_R": {
+        "mean": -0.04,
+        "95ci": [
+          -0.35,
+          0.27
+        ],
+        "significant": false
+      },
+      "core_addalt_residential_mae": 44.95
+    },
+    "C coordinates only": {
+      "group": "C location",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.29,
+        64.99,
+        65.15
+      ],
+      "val_mae_mean": 65.14,
+      "val_mae_sd": 0.12,
+      "n_iter": [
+        637,
+        459,
+        394
+      ],
+      "val_mae_seed42": 65.29,
+      "val_mae_95ci": [
+        62.34,
+        68.18
+      ],
+      "diff_vs_R": {
+        "mean": -0.19,
+        "95ci": [
+          -0.54,
+          0.17
+        ],
+        "significant": false
+      },
+      "core_addalt_residential_mae": 45.09
+    },
+    "D drop PermitClass": {
+      "group": "D drop",
+      "categorical": [
+        "PermitType",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.52,
+        65.43,
+        65.54
+      ],
+      "val_mae_mean": 65.5,
+      "val_mae_sd": 0.05,
+      "n_iter": [
+        263,
+        633,
+        268
+      ],
+      "val_mae_seed42": 65.52,
+      "val_mae_95ci": [
+        62.61,
+        68.34
+      ],
+      "diff_vs_R": {
+        "mean": 0.04,
+        "95ci": [
+          -0.38,
+          0.47
+        ],
+        "significant": false
+      },
+      "core_addalt_residential_mae": 44.68
+    },
+    "D drop HousingCategory": {
+      "group": "D drop",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.38,
+        65.61,
+        65.85
+      ],
+      "val_mae_mean": 65.61,
+      "val_mae_sd": 0.19,
+      "n_iter": [
+        577,
+        571,
+        555
+      ],
+      "val_mae_seed42": 65.38,
+      "val_mae_95ci": [
+        62.48,
+        68.18
+      ],
+      "diff_vs_R": {
+        "mean": -0.1,
+        "95ci": [
+          -0.43,
+          0.21
+        ],
+        "significant": false
+      },
+      "core_addalt_residential_mae": 45.24
+    },
+    "D drop DependentBuilding": {
+      "group": "D drop",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.03,
+        65.1,
+        65.42
+      ],
+      "val_mae_mean": 65.18,
+      "val_mae_sd": 0.17,
+      "n_iter": [
+        1000,
+        591,
+        486
+      ],
+      "val_mae_seed42": 65.03,
+      "val_mae_95ci": [
+        62.13,
+        67.83
+      ],
+      "diff_vs_R": {
+        "mean": -0.45,
+        "95ci": [
+          -0.69,
+          -0.19
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 45.12
+    },
+    "D drop Era + AppliedYear": {
+      "group": "D drop",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "AppliedMonth",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.38,
+        65.48,
+        65.56
+      ],
+      "val_mae_mean": 65.47,
+      "val_mae_sd": 0.07,
+      "n_iter": [
+        323,
+        318,
+        309
+      ],
+      "val_mae_seed42": 65.38,
+      "val_mae_95ci": [
+        62.47,
+        68.26
+      ],
+      "diff_vs_R": {
+        "mean": -0.1,
+        "95ci": [
+          -0.68,
+          0.46
+        ],
+        "significant": false
+      },
+      "core_addalt_residential_mae": 44.41
+    },
+    "D drop AppliedMonth": {
+      "group": "D drop",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "x_km",
+        "y_km",
+        "DependentBuilding",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.08,
+        64.98,
+        64.62
+      ],
+      "val_mae_mean": 64.9,
+      "val_mae_sd": 0.2,
+      "n_iter": [
+        342,
+        501,
+        563
+      ],
+      "val_mae_seed42": 65.08,
+      "val_mae_95ci": [
+        62.24,
+        67.89
+      ],
+      "diff_vs_R": {
+        "mean": -0.39,
+        "95ci": [
+          -0.69,
+          -0.08
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 45.06
+    },
+    "F1 R - DependentBuilding - AppliedMonth - coordinates": {
+      "group": "E round 2",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.02,
+        64.93,
+        65.04
+      ],
+      "val_mae_mean": 65.0,
+      "val_mae_sd": 0.05,
+      "n_iter": [
+        300,
+        612,
+        421
+      ],
+      "val_mae_seed42": 65.02,
+      "val_mae_95ci": [
+        62.19,
+        67.82
+      ],
+      "diff_vs_R": {
+        "mean": -0.46,
+        "95ci": [
+          -0.82,
+          -0.1
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 44.85
+    },
+    "F2 F1 - PermitClass": {
+      "group": "E round 2",
+      "categorical": [
+        "PermitType",
+        "HousingCategory",
+        "Zip",
+        "Era",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.44,
+        65.18,
+        65.37
+      ],
+      "val_mae_mean": 65.33,
+      "val_mae_sd": 0.11,
+      "n_iter": [
+        242,
+        313,
+        211
+      ],
+      "val_mae_seed42": 65.44,
+      "val_mae_95ci": [
+        62.49,
+        68.43
+      ],
+      "diff_vs_R": {
+        "mean": -0.02,
+        "95ci": [
+          -0.46,
+          0.42
+        ],
+        "significant": false
+      },
+      "diff_vs_F1": {
+        "mean": 0.43,
+        "95ci": [
+          0.09,
+          0.78
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 44.66
+    },
+    "F3 F1 - HousingCategory": {
+      "group": "E round 2",
+      "categorical": [
+        "PermitType",
+        "PermitClass",
+        "Zip",
+        "Era",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.21,
+        65.14,
+        65.4
+      ],
+      "val_mae_mean": 65.25,
+      "val_mae_sd": 0.11,
+      "n_iter": [
+        458,
+        203,
+        295
+      ],
+      "val_mae_seed42": 65.21,
+      "val_mae_95ci": [
+        62.33,
+        68.05
+      ],
+      "diff_vs_R": {
+        "mean": -0.27,
+        "95ci": [
+          -0.64,
+          0.13
+        ],
+        "significant": false
+      },
+      "diff_vs_F1": {
+        "mean": 0.19,
+        "95ci": [
+          -0.06,
+          0.44
+        ],
+        "significant": false
+      },
+      "core_addalt_residential_mae": 44.79
+    },
+    "F4 F1 - PermitClass - HousingCategory": {
+      "group": "E round 2",
+      "categorical": [
+        "PermitType",
+        "Zip",
+        "Era",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "ZipImputed",
+        "AppliedYear",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        65.78,
+        65.66,
+        65.63
+      ],
+      "val_mae_mean": 65.69,
+      "val_mae_sd": 0.07,
+      "n_iter": [
+        430,
+        496,
+        216
+      ],
+      "val_mae_seed42": 65.78,
+      "val_mae_95ci": [
+        62.81,
+        68.76
+      ],
+      "diff_vs_R": {
+        "mean": 0.31,
+        "95ci": [
+          -0.24,
+          0.84
+        ],
+        "significant": false
+      },
+      "diff_vs_F1": {
+        "mean": 0.77,
+        "95ci": [
+          0.34,
+          1.19
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 44.88
+    },
+    "F5 F4 - Era - AppliedYear": {
+      "group": "E round 2",
+      "categorical": [
+        "PermitType",
+        "Zip",
+        "CostStatus"
+      ],
+      "numeric": [
+        "LogCost",
+        "ZipImputed",
+        "kw_stfi",
+        "kw_per_plan"
+      ],
+      "coordinates": "exact",
+      "svd_components": 0,
+      "val_mae_by_seed": [
+        67.07,
+        66.83,
+        66.97
+      ],
+      "val_mae_mean": 66.96,
+      "val_mae_sd": 0.1,
+      "n_iter": [
+        190,
+        163,
+        239
+      ],
+      "val_mae_seed42": 67.07,
+      "val_mae_95ci": [
+        64.13,
+        70.0
+      ],
+      "diff_vs_R": {
+        "mean": 1.58,
+        "95ci": [
+          0.88,
+          2.29
+        ],
+        "significant": true
+      },
+      "diff_vs_F1": {
+        "mean": 2.04,
+        "95ci": [
+          1.39,
+          2.75
+        ],
+        "significant": true
+      },
+      "core_addalt_residential_mae": 44.62
+    }
+  },
+  "text": {
+    "vocabulary": 3211,
+    "params": {
+      "stop_words": "english",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 20,
+      "max_features": 20000
+    },
+    "svd_cumulative_variance": {
+      "10": 0.1957,
+      "25": 0.2993,
+      "50": 0.3902,
+      "100": 0.4958
+    },
+    "svd_variance_first_10": [
+      0.0338,
+      0.041,
+      0.0223,
+      0.0189,
+      0.0168,
+      0.0163,
+      0.013,
+      0.0126,
+      0.0111,
+      0.0098
+    ],
+    "top_terms_by_f_regression_on_log1p_wait": [
+      {
+        "term": "subject",
+        "F": 44618.0,
+        "docs": 21522,
+        "median_wait_with": 0.0,
+        "median_wait_without": 94.0
+      },
+      {
+        "term": "subject field",
+        "F": 44283.7,
+        "docs": 21394,
+        "median_wait_with": 0.0,
+        "median_wait_without": 94.0
+      },
+      {
+        "term": "field",
+        "F": 44165.3,
+        "docs": 21562,
+        "median_wait_with": 0.0,
+        "median_wait_without": 94.0
+      },
+      {
+        "term": "inspection",
+        "F": 42908.7,
+        "docs": 21312,
+        "median_wait_with": 0.0,
+        "median_wait_without": 93.0
+      },
+      {
+        "term": "field inspection",
+        "F": 42698.3,
+        "docs": 21158,
+        "median_wait_with": 0.0,
+        "median_wait_without": 93.0
+      },
+      {
+        "term": "stfi",
+        "F": 42393.9,
+        "docs": 20680,
+        "median_wait_with": 0.0,
+        "median_wait_without": 92.0
+      },
+      {
+        "term": "inspection stfi",
+        "F": 31000.7,
+        "docs": 17822,
+        "median_wait_with": 0.0,
+        "median_wait_without": 84.0
+      },
+      {
+        "term": "plan",
+        "F": 26492.2,
+        "docs": 28527,
+        "median_wait_with": 110.0,
+        "median_wait_without": 0.0
+      },
+      {
+        "term": "use",
+        "F": 12433.5,
+        "docs": 12020,
+        "median_wait_with": 190.0,
+        "median_wait_without": 20.0
+      },
+      {
+        "term": "residence subject",
+        "F": 10164.9,
+        "docs": 8665,
+        "median_wait_with": 0.0,
+        "median_wait_without": 62.0
+      },
+      {
+        "term": "establish use",
+        "F": 10098.0,
+        "docs": 8686,
+        "median_wait_with": 229.0,
+        "median_wait_without": 26.0
+      },
+      {
+        "term": "interior",
+        "F": 9707.5,
+        "docs": 9011,
+        "median_wait_with": 0.0,
+        "median_wait_without": 62.0
+      },
+      {
+        "term": "establish",
+        "F": 9446.0,
+        "docs": 9237,
+        "median_wait_with": 220.0,
+        "median_wait_without": 26.0
+      },
+      {
+        "term": "interior alterations",
+        "F": 7330.3,
+        "docs": 5959,
+        "median_wait_with": 0.0,
+        "median_wait_without": 56.0
+      },
+      {
+        "term": "use construct",
+        "F": 4851.0,
+        "docs": 4794,
+        "median_wait_with": 215.0,
+        "median_wait_without": 34.0
+      },
+      {
+        "term": "construct",
+        "F": 4178.3,
+        "docs": 36117,
+        "median_wait_with": 74.0,
+        "median_wait_without": 5.0
+      },
+      {
+        "term": "occupy",
+        "F": 3608.9,
+        "docs": 4643,
+        "median_wait_with": 140.0,
+        "median_wait_without": 35.0
+      },
+      {
+        "term": "dwelling",
+        "F": 3381.4,
+        "docs": 7265,
+        "median_wait_with": 129.0,
+        "median_wait_without": 33.0
+      },
+      {
+        "term": "review",
+        "F": 3317.5,
+        "docs": 3380,
+        "median_wait_with": 230.0,
+        "median_wait_without": 38.0
+      },
+      {
+        "term": "residence plan",
+        "F": 3275.0,
+        "docs": 7585,
+        "median_wait_with": 93.0,
+        "median_wait_without": 32.0
+      },
+      {
+        "term": "plans",
+        "F": 2984.2,
+        "docs": 8167,
+        "median_wait_with": 87.0,
+        "median_wait_without": 34.0
+      },
+      {
+        "term": "construct interior",
+        "F": 2925.0,
+        "docs": 2931,
+        "median_wait_with": 0.0,
+        "median_wait_without": 49.0
+      },
+      {
+        "term": "occupy plan",
+        "F": 2905.7,
+        "docs": 3660,
+        "median_wait_with": 146.5,
+        "median_wait_without": 37.0
+      },
+      {
+        "term": "townhouse",
+        "F": 2760.5,
+        "docs": 2429,
+        "median_wait_with": 279.0,
+        "median_wait_without": 40.0
+      },
+      {
+        "term": "accessory dwelling",
+        "F": 2745.3,
+        "docs": 4180,
+        "median_wait_with": 140.0,
+        "median_wait_without": 36.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "data": "data\\processed\\permits.csv.gz",
+  "train_end": "2023-07-01",
+  "val_period": [
+    "2023-07-01",
+    "2024-07-01"
+  ],
+  "test_used": false,
+  "hgb_params": {
+    "loss": "absolute_error",
+    "learning_rate": 0.05,
+    "max_iter": 1000,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 100,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 30
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap": "1000 resamples of ProjectGroup",
+  "windows": {
+    "2015": {
+      "train_rows": 60922,
+      "val_rows": 5162,
+      "train_zip_imputed_share": 0.0659,
+      "val_zip_imputed_share": 0.0771,
+      "pooled_levels": {
+        "PermitType": [
+          "Deconstruction",
+          "Relocation"
+        ],
+        "PermitClass": [],
+        "HousingCategory": []
+      },
+      "models": {
+        "HGB structured": {
+          "val_mae_by_seed": [
+            72.44,
+            72.23,
+            72.47
+          ],
+          "val_mae_mean": 72.38,
+          "val_mae_sd": 0.11,
+          "n_iter": [
+            439,
+            539,
+            190
+          ],
+          "val_mae_seed42": 72.44,
+          "val_mae_95ci": [
+            69.47,
+            75.46
+          ]
+        },
+        "HGB structured+review_path": {
+          "val_mae_by_seed": [
+            65.48,
+            65.07,
+            65.29
+          ],
+          "val_mae_mean": 65.28,
+          "val_mae_sd": 0.17,
+          "n_iter": [
+            1000,
+            704,
+            222
+          ],
+          "val_mae_seed42": 65.48,
+          "val_mae_95ci": [
+            62.51,
+            68.29
+          ]
+        },
+        "B1 median": {
+          "val_mae": 94.04,
+          "val_mae_95ci": [
+            90.07,
+            97.86
+          ]
+        },
+        "B2 type x class median": {
+          "val_mae": 81.99,
+          "val_mae_95ci": [
+            78.68,
+            85.21
+          ]
+        }
+      }
+    },
+    "2019": {
+      "train_rows": 28658,
+      "val_rows": 5162,
+      "train_zip_imputed_share": 0.1173,
+      "val_zip_imputed_share": 0.0775,
+      "pooled_levels": {
+        "PermitType": [
+          "Deconstruction",
+          "Relocation"
+        ],
+        "PermitClass": [],
+        "HousingCategory": []
+      },
+      "models": {
+        "HGB structured": {
+          "val_mae_by_seed": [
+            73.61,
+            73.35,
+            73.69
+          ],
+          "val_mae_mean": 73.55,
+          "val_mae_sd": 0.14,
+          "n_iter": [
+            434,
+            921,
+            1000
+          ],
+          "val_mae_seed42": 73.61,
+          "val_mae_95ci": [
+            70.56,
+            76.72
+          ],
+          "diff_vs_2015": {
+            "mean": 1.17,
+            "95ci": [
+              0.64,
+              1.65
+            ]
+          }
+        },
+        "HGB structured+review_path": {
+          "val_mae_by_seed": [
+            65.89,
+            65.87,
+            65.95
+          ],
+          "val_mae_mean": 65.9,
+          "val_mae_sd": 0.04,
+          "n_iter": [
+            222,
+            784,
+            648
+          ],
+          "val_mae_seed42": 65.89,
+          "val_mae_95ci": [
+            63.0,
+            68.67
+          ],
+          "diff_vs_2015": {
+            "mean": 0.41,
+            "95ci": [
+              -0.02,
+              0.87
+            ]
+          }
+        },
+        "B1 median": {
+          "val_mae": 93.95,
+          "val_mae_95ci": [
+            90.08,
+            97.68
+          ],
+          "diff_vs_2015": {
+            "mean": -0.09,
+            "95ci": [
+              -0.27,
+              0.07
+            ]
+          }
+        },
+        "B2 type x class median": {
+          "val_mae": 81.24,
+          "val_mae_95ci": [
+            77.94,
+            84.47
+          ],
+          "diff_vs_2015": {
+            "mean": -0.75,
+            "95ci": [
+              -1.21,
+              -0.29
+            ]
+          }
+        }
+      }
+    },
+    "2021": {
+      "train_rows": 15400,
+      "val_rows": 5162,
+      "train_zip_imputed_share": 0.1118,
+      "val_zip_imputed_share": 0.0775,
+      "pooled_levels": {
+        "PermitType": [
+          "Curb Cut",
+          "Deconstruction",
+          "Relocation"
+        ],
+        "PermitClass": [],
+        "HousingCategory": []
+      },
+      "models": {
+        "HGB structured": {
+          "val_mae_by_seed": [
+            73.65,
+            73.57,
+            74.19
+          ],
+          "val_mae_mean": 73.8,
+          "val_mae_sd": 0.27,
+          "n_iter": [
+            215,
+            281,
+            341
+          ],
+          "val_mae_seed42": 73.65,
+          "val_mae_95ci": [
+            70.63,
+            76.75
+          ],
+          "diff_vs_2015": {
+            "mean": 1.21,
+            "95ci": [
+              0.64,
+              1.79
+            ]
+          }
+        },
+        "HGB structured+review_path": {
+          "val_mae_by_seed": [
+            66.77,
+            67.04,
+            66.79
+          ],
+          "val_mae_mean": 66.87,
+          "val_mae_sd": 0.13,
+          "n_iter": [
+            285,
+            309,
+            185
+          ],
+          "val_mae_seed42": 66.77,
+          "val_mae_95ci": [
+            63.85,
+            69.6
+          ],
+          "diff_vs_2015": {
+            "mean": 1.29,
+            "95ci": [
+              0.66,
+              1.87
+            ]
+          }
+        },
+        "B1 median": {
+          "val_mae": 94.22,
+          "val_mae_95ci": [
+            90.48,
+            97.89
+          ],
+          "diff_vs_2015": {
+            "mean": 0.18,
+            "95ci": [
+              -0.19,
+              0.54
+            ]
+          }
+        },
+        "B2 type x class median": {
+          "val_mae": 81.07,
+          "val_mae_95ci": [
+            77.86,
+            84.27
+          ],
+          "diff_vs_2015": {
+            "mean": -0.91,
+            "95ci": [
+              -1.59,
+              -0.21
+            ]
+          }
+        }
+      }
+    }
+  },
+  "decision": "train from 2015 (2026-11-18); era-unaware lookups use a recent window",
+  "val_mae_summary": {
+    "B2 type x class median": {
+      "2015": 81.99,
+      "2019": 81.24,
+      "2021": 81.07
+    },
+    "HGB structured": {
+      "2015": 72.38,
+      "2019": 73.55,
+      "2021": 73.8
+    },
+    "HGB structured+review_path": {
+      "2015": 65.28,
+      "2019": 65.9,
+      "2021": 66.87
+    }
+  }
+}

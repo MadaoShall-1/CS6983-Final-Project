@@ -1,0 +1,4 @@
+# Store every file byte for byte (no CRLF/LF conversion), so the SHA-256 values recorded in
+# data/raw/snapshot_2026-11-18/snapshot_info.json, docs/data_cleaning_record.md and
+# reports/final/test_manifest.json still match after a clone on any machine.
+* -text

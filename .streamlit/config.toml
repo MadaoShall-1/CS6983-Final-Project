@@ -1,0 +1,8 @@
+[browser]
+# Do not send usage statistics to Streamlit.
+gatherUsageStats = false
+
+[server]
+# Only reachable from this computer. For Docker or a shared demo, run with
+#   streamlit run app/streamlit_app.py --server.address 0.0.0.0
+address = "localhost"

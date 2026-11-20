@@ -1,0 +1,18 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Course lecture slides (everyone in the course already has them; 38 MB of PDFs)
+lecture/
+
+# Local Claude Code settings (launch.json holds an absolute path on one machine)
+.claude/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
