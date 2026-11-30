@@ -7,6 +7,11 @@ __pycache__/
 # Course lecture slides (everyone in the course already has them; 38 MB of PDFs)
 lecture/
 
+# Slidesgo template the deck is built from (17.5 MB; free download, see presentation/build_deck.py)
+presentation/template/
+# PowerPoint lock files while a deck is open
+~$*.pptx
+
 # Local Claude Code settings (launch.json holds an absolute path on one machine)
 .claude/
 
