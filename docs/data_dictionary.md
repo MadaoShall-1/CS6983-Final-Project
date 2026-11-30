@@ -20,6 +20,7 @@ changed). Rules live in `src/features.py`; method choices in
 | `permits.csv.gz` | One row per application with a valid AppliedDate (148,111 rows): outcome, target, follow-up, rule features, splits |
 | `issuance_audit.csv` | Applications by applied year × PermitType × Outcome |
 | `clean_summary.json` | Row counts at each step, cross-checked against `reports/data_checks/dataset_investigation.json` |
+| `review_rounds.csv.gz` | Built by `src/build_review_rounds.py`, not by `clean.py`. One row per application in `permits.csv.gz` (148,111): `PermitNum` and `review_rounds` = raw `NumberReviewCycles` (integer; empty for 5,489 rows). Filled during review, so it is **never a model input**: the app uses it only to describe how many rounds similar past plan-review projects needed (`docs/data_investigation_log.md` sections 11.7 and 12) |
 
 Rows dropped: 46,204 without a valid AppliedDate (including 21 with the 1900
 placeholder) and 15 issued before they were applied for.

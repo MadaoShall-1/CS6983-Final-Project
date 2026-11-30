@@ -140,7 +140,7 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 
 ## 7. App 计划（阶段 5 重写）
 
-> 2026-11-29 已按这个计划写好：`app/streamlit_app.py`（页面）+ `app/planner.py`（辅助函数）。实际规则和与计划不同的地方（不列 Curb Cut 和 “其他 ZIP”；等待分布用标明范围的区间代替 log1p 轴直方图）见 `docs/data_investigation_log.md` 第 11 节。2026-11-29 组内决定删掉第 3 个 tab（Model & data notes），评估结果放进 slides 和报告，页面底部只留数据日期、样本量、来源和局限；Explore 默认跟随 Estimate 里的项目；加了主题、许可证时间线和相似许可证的分布图（日志 11.4、11.6）。
+> 2026-11-29 已按这个计划写好：`app/streamlit_app.py`（页面）+ `app/planner.py`（辅助函数）。实际规则和与计划不同的地方（不列 Curb Cut 和 “其他 ZIP”；等待分布用标明范围的区间代替 log1p 轴直方图）见 `docs/data_investigation_log.md` 第 11 节。2026-11-29 组内决定删掉第 3 个 tab（Model & data notes），评估结果放进 slides 和报告，页面底部只留数据日期、样本量、来源和局限；Explore 默认跟随 Estimate 里的项目；加了主题、许可证时间线和相似许可证的分布图（日志 11.4、11.6）。2026-11-30 审图卡片加了 “按审查轮次拆开” 的一块（日志 11.7）。
 
 页面 / tab：
 1. **Estimate**：表单（项目类型、用途、费用或 “不知道”、ZIP、申请日期、审查路径：Plan review / STFI / 不确定，正好对应冻结的输入）→ 预测天数、80% 预测区间、当天签发概率（若用两阶段）、相似已签发项目（数量、中位数、IQR）
@@ -154,6 +154,7 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 - 相似许可证：用近期窗口、同一项目只算一次；从严到宽逐级放宽匹配，直到 ≥ 30 条，仍不足时显示少量样本并提示
 - 训练集中同类少于 30 条 → 不给模型估计，只显示历史范围
 - 显示 “同类申请中最终没有签发的比例”
+- 审图的区间按审查轮次拆开：相似项目里 1 / 2 / 3 / 4 轮以上各占多少、各自的典型等待和中间一半（核心案例 2 轮 57 天、3 轮 104 天、4 轮以上 213 天）。轮次是审查后才有的字段，只用来描述历史，不是模型输入；轮次预测头不降 MAE，所以模型不变（日志 11.7、第 12 节）
 - 图表不扭曲坐标轴，对数轴要标注；每张图有 tooltip，并在旁边附数据表
 - `.claude/launch.json` 和 `.streamlit/config.toml` 按 `app/streamlit_app.py` 配置
 
@@ -164,15 +165,17 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
   Final Project/
     agent.md  README.md  requirements.txt
     data/raw/snapshot_2026-11-18/   # 冻结快照 + snapshot_info.json
-    data/processed/                 # permits.csv.gz、issuance_audit.csv、clean_summary.json
+    data/processed/                 # permits.csv.gz、issuance_audit.csv、clean_summary.json；review_rounds.csv.gz（审查轮次，只给 app 描述用）
     src/   config.py  features.py  clean.py  check_dataset.py  evaluation.py
            window_experiment.py  feature_experiment.py  train.py  analyze_selection.py
            intervals.py  download_snapshot.py
            final_models.py  validate_uncertainty.py  evaluate_test.py  analyze_test.py   # 阶段 4
+           analyze_review_cycles.py  build_review_rounds.py                             # 审查轮次（日志第 12 节、11.7）
     reports/data_checks/            # 数据排查、两个快照的对比结果
     reports/experiments/            # 窗口实验、特征选择结果
     reports/model_selection/        # 阶段 3
     reports/final/                  # 阶段 4：验证集调参、冻结的设置、test 结果和 manifest、演练结果
+    reports/review_cycles/          # 审查轮次：时间构成、轮次预测头实验（只用 train / val）
     models/                         # 部署模型 permit_planner.joblib + model_info.json
     app/   streamlit_app.py（页面）  planner.py（估计、相似许可证、历史表格、test 数字；不依赖 Streamlit）  check_app.py（核心案例检查）
     docs/  data_dictionary.md  lecture_methods_for_data_processing.md
@@ -192,8 +195,10 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
   .venv/Scripts/python src/evaluate_test.py --dry-run   # 约 1 分钟，演练，不加载 test
   .venv/Scripts/python src/evaluate_test.py         # test 只跑一次（已跑过；manifest 存在时拒绝再跑）
   .venv/Scripts/python src/analyze_test.py          # 约 10 秒，test vs 验证集的分布和删失
+  .venv/Scripts/python src/analyze_review_cycles.py # 约 20 秒，审查轮次：时间构成 + 预测头实验，只用 train / val
+  .venv/Scripts/python src/build_review_rounds.py   # 约 5 秒，写 data/processed/review_rounds.csv.gz（app 的轮次拆分）
   .venv/Scripts/streamlit run app/streamlit_app.py  # app，http://localhost:8501
-  .venv/Scripts/python app/check_app.py             # 约 15 秒，不开浏览器跑 app，核心案例和 model_info.json 逐项比较
+  .venv/Scripts/python app/check_app.py             # 约 20 秒，不开浏览器跑 app，核心案例和 model_info.json 逐项比较，并检查轮次拆分
   ```
 - 读清洗后的数据一律用 `features.load_permits()`（CSV 不保存类型；直接 `read_csv` 会把 ZIP 读成浮点数）
 - 特征只在 `src/features.py` 里定义，训练和 app 共用，保证一致
@@ -237,6 +242,7 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 - **2026-11-19** 阶段 3 结果分析（`src/analyze_selection.py`，日志第 9.1 节）：模型的增益集中在审图类和新建项目，长等待几乎预测不到；结论用于阶段 4 的区间和 app 说明
 - **2026-11-19** **阶段 4 完成**（日志第 10 节）：80% 区间（jitter 分位数 HGB + 按审查路径的整天 CQR）、当天签发分类器；看 test 前写定方案并演练；test 只跑一次：HGB MAE 52.7（B3 55.4、B2 69.1），区间覆盖率 83.9%、平均宽 232 天，分类器 AUC 0.87；部署模型保存在 `models/`
 - **2026-11-29** **阶段 5 app 写好**（日志第 11 节）：`app/streamlit_app.py` + `app/planner.py`，三个 tab（估计 / 历史 / 模型说明）；核心案例和 `model_info.json` 一致；样本少于 30 条不给模型估计；相似许可证 = 近期窗口的 B3 查表、同一项目只算一次；说明里的数字从 `reports/final/` 读取。全新环境检查通过：全新克隆 + 新虚拟环境（`pip install -r requirements.txt`），`app/check_app.py` 全部通过
+- **2026-11-30** 审查轮次（日志第 12 节，`src/analyze_review_cycles.py`）：核心场景审图的时间 52% 在申请人改图、39% 在 City 审查；轮次预测头（HGB classifier + stacking）比类别比例有信息，但不降 MAE（val 审图 89.8 vs 88.4），真实轮次（泄漏）能降到 76.3。模型不变；app 的审图卡片按轮次拆开区间（日志 11.7，`src/build_review_rounds.py` → `data/processed/review_rounds.csv.gz`），`app/check_app.py` 加了对应检查并通过
 
 ## 12. 下一步
 
