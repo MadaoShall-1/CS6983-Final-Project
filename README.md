@@ -285,19 +285,24 @@ ZIP 98122, applied in July:
 .venv\Scripts\streamlit run app\streamlit_app.py
 ```
 
-It opens at http://localhost:8501 with three tabs:
+It opens at http://localhost:8501 with two tabs:
 
 - **Estimate**: the form (permit type, building use, cost or "I don't know", ZIP, expected
-  acceptance date, review path: plan review / STFI / not sure). It shows the model's typical
-  wait, the 80% range, the chance of same-day issue and the matching calendar dates, plus
-  similar past permits: the type × use × review path lookup on applications accepted 2021-01 to
-  2025-06, with each project counted once. It also shows how many similar applications were
-  never issued or are still in review. "Not sure" shows the STFI and plan-review cases one above
-  the other. When the training data has fewer than 30 permits of the same type × use × review
-  path, the model gives no estimate and only the similar permits are shown.
-- **Explore past permits**: filters, wait bands, waits and same-day share by year, and the
-  permits themselves.
-- **Model and data notes**: the test-run numbers, read from `reports/`, and the limits.
+  acceptance date, review path: plan review / STFI / not sure). It shows a timeline of the likely
+  issue date (80% range and typical date), the model's typical wait, the 80% range and the chance
+  of same-day issue.
+  - Below that are similar past permits: the type × use × review path lookup on applications
+    accepted 2021-01 to 2025-06, with each project counted once. They come with their wait
+    distribution and the share of similar applications that were never issued or are still in review.
+  - "Not sure" shows the STFI and plan-review cases on one timeline.
+  - When the training data has fewer than 30 permits of the same type × use × review path, the
+    model gives no estimate and only the similar permits are shown.
+- **Explore past permits**: past permits filtered to the project in the form by default (or any
+  filters): wait bands, yearly medians and counts, and the permits themselves.
+
+The bottom of the page gives the data date, sample counts, source and limits. Model evaluation
+results are in this README, the slides and the report, not in the app. Theme colors are in
+`.streamlit/config.toml`.
 
 To check the app without a browser (about 15 s):
 

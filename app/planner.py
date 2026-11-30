@@ -7,12 +7,10 @@
   and config.LABEL_CUTOFF), with each project (same address, same day) counted once.
 * The model gives no estimate when the training rows hold fewer than MIN_LEVEL (30) issued permits
   of the same type x use x review path (agent.md section 7).
-* Numbers quoted in the app's notes are read from reports/ so they match the test run.
+* Test-run numbers quoted in the app's notes are read from reports/ so they match the test run.
 """
-import json
 import sys
 from datetime import date, timedelta
-from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import numpy as np
@@ -24,7 +22,7 @@ if str(ROOT / "src") not in sys.path:
 
 import config as C  # noqa: E402
 import final_models as F  # noqa: E402
-from features import COST_ORDER, MIN_LEVEL, load_permits  # noqa: E402
+from features import COST_ORDER, MIN_LEVEL, cost_band, load_permits  # noqa: E402
 
 # Review paths: model keys (final_models.REVIEW_PATHS) and the labels the app shows.
 PATH_LABELS = {"plan review": "Plan review", "STFI": "STFI (subject to field inspection)",
@@ -138,12 +136,6 @@ def fmt_pct(x: float) -> str:
     return f"{x:.0%}"
 
 
-def round1(x: float) -> float:
-    """One decimal, halves rounded up (52.65 -> 52.7), as in the report tables. The report files store
-    two decimals, and binary floats would turn 52.65 into 52.6 with plain rounding."""
-    return float(Decimal(str(x)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
-
-
 def fmt_date(d: date) -> str:
     return f"{d:%b} {d.day}, {d.year}"
 
@@ -252,20 +244,35 @@ def yearly_table(apps: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def wait_band(days: float) -> str:
+    """Label of the WAIT_BANDS band that holds a (possibly fractional) number of days."""
+    d = int(round(days))
+    return next(label for lo, hi, label in WAIT_BANDS if lo <= d <= hi)
+
+
+def cost_band_of(cost):
+    """CostBand (features.cost_band) of a form cost; None when the cost is not known."""
+    return None if cost is None else str(cost_band(pd.Series([float(cost)])).iloc[0])
+
+
+def timeline_table(accepted: date, estimates: dict) -> pd.DataFrame:
+    """One row per review path: acceptance date, 80% range and typical issue date (for the timeline chart)."""
+    rows = []
+    for path, e in estimates.items():
+        rows.append({"Path": PATH_LABELS[path], "path": path, "Accepted": pd.Timestamp(accepted),
+                     "Lower": pd.Timestamp(issue_date(accepted, e["lower"])),
+                     "Typical": pd.Timestamp(issue_date(accepted, e["pred_days"])),
+                     "Upper": pd.Timestamp(issue_date(accepted, e["upper"])),
+                     "Typical wait": fmt_days(e["pred_days"]), "Range": f"{e['lower']:,}–{e['upper']:,} days"})
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- numbers from the test run
-def _read_csv(name: str) -> pd.DataFrame:
-    return pd.read_csv(C.REPORTS_DIR / "final" / name)
-
-
 def test_report() -> dict:
-    """Test-run numbers (reports/final/, written once by src/evaluate_test.py)."""
-    res = json.loads((C.REPORTS_DIR / "final" / "test_results.json").read_text(encoding="utf-8"))
-    seg = _read_csv("test_segments.csv")
-    iv = _read_csv("test_intervals.csv")
-    iv = iv[iv["interval"].str.startswith("deployed (")]
-    analysis = json.loads((C.REPORTS_DIR / "model_selection" / "analysis.json").read_text(encoding="utf-8"))
-    return {"results": res, "segments": seg, "intervals": iv,
-            "importance": pd.DataFrame(analysis["permutation_importance_val"])}
+    """Interval results of the single test run quoted in the app's notes
+    (reports/final/test_intervals.csv, written once by src/evaluate_test.py)."""
+    iv = pd.read_csv(C.REPORTS_DIR / "final" / "test_intervals.csv")
+    return {"intervals": iv[iv["interval"].str.startswith("deployed (")]}
 
 
 def interval_row(report: dict, by: str, level: str) -> dict:

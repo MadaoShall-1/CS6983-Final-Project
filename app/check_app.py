@@ -4,7 +4,7 @@ Runs app/streamlit_app.py headless with Streamlit's AppTest, fills in the core c
 proposal ($30,000 single-family addition/alteration, ZIP 98122, accepted 2026-07-15) for each
 review path with the cost known and not known, and checks what the page shows against the
 example predictions saved with the deployed model (models/model_info.json, written by
-src/evaluate_test.py). It also renders the other two tabs and checks that nothing raises.
+src/evaluate_test.py). It also renders the Explore tab and checks that nothing raises.
 
 Run from the project folder:
     .venv\\Scripts\\python app\\check_app.py
@@ -68,9 +68,10 @@ def main() -> int:
             if not ok:
                 print("     expected", want)
     at = run("plan review", False)
-    n_tables = len(at.dataframe)
-    print(f"{'OK  ' if n_tables >= 8 else 'FAIL'} all three tabs rendered without errors ({n_tables} tables)")
-    failures += n_tables < 8
+    n_tabs, n_tables = len(at.tabs), len(at.dataframe)
+    ok = n_tabs == 2 and n_tables >= 4   # Estimate: similar permits; Explore: bands, years, permits
+    print(f"{'OK  ' if ok else 'FAIL'} both tabs rendered without errors ({n_tabs} tabs, {n_tables} tables)")
+    failures += not ok
     print("PASSED" if failures == 0 else f"FAILED: {failures} check(s)")
     return 1 if failures else 0
 

@@ -6,3 +6,24 @@ gatherUsageStats = false
 # Only reachable from this computer. For Docker or a shared demo, run with
 #   streamlit run app/streamlit_app.py --server.address 0.0.0.0
 address = "localhost"
+
+[client]
+# Hide the developer menu and the Deploy button (cleaner for users and the demo).
+toolbarMode = "minimal"
+
+[theme]
+# Light theme in Seattle blues. Fonts stay the built-in sans so the app works offline.
+base = "light"
+primaryColor = "#1c5cab"
+backgroundColor = "#f3f5f8"
+secondaryBackgroundColor = "#e8edf3"
+textColor = "#1f2933"
+borderColor = "#d5dce5"
+showWidgetBorder = true
+baseRadius = "0.6rem"
+metricValueFontSize = "1.9rem"
+metricValueFontWeight = 650
+linkColor = "#1c5cab"
+dataframeHeaderBackgroundColor = "#eef2f7"
+# Validated categorical order (dataviz reference palette): slot 1 blue = plan review, slot 2 orange = STFI.
+chartCategoricalColors = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]

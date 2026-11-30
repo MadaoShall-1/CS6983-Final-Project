@@ -729,7 +729,7 @@ q = 0.1 和 q = 0.9 各一个分位数 HGB（同样的 10 个输入、原生类�
 
 ## 11. 阶段 5：app（2026-11-29）
 
-代码：`app/streamlit_app.py`（页面布局）+ `app/planner.py`（数据和模型的辅助函数，不依赖 Streamlit，可以直接测试）。运行：`.venv\Scripts\streamlit run app\streamlit_app.py`。三个 tab：Estimate、Explore past permits、Model and data notes。界面是英文。
+代码：`app/streamlit_app.py`（页面布局）+ `app/planner.py`（数据和模型的辅助函数，不依赖 Streamlit，可以直接测试）。运行：`.venv\Scripts\streamlit run app\streamlit_app.py`。两个 tab：Estimate、Explore past permits（和 proposal 第 5 节的 app walkthrough 一致），页面底部是数据日期、样本量、来源和局限。界面是英文；配色和字体在 `.streamlit/config.toml`（11.6）。
 
 ### 11.1 估计（Estimate）
 
@@ -753,20 +753,32 @@ q = 0.1 和 q = 0.9 各一个分位数 HGB（同样的 10 个输入、原生类�
 ### 11.3 历史视图（Explore past permits）
 
 - 数据范围 2015-01 至 2025-06，可按类型、用途、审查路径、成本档、ZIP、受理年份筛选，筛选后同一项目只算一次。
+- 默认**跟随 Estimate 里的项目**：开关 “Match the project in the Estimate tab” 打开时，类型、用途、审查路径（选 Not sure 时为全部）、成本档（成本不知道时为全部）和 ZIP 都取表单的值，不能改；关掉后可以自由筛选。核心案例默认筛出 51 条申请（2021–2025）；把 ZIP 和成本档放宽到全部后是 6,107 条、中位 91 天，和相似许可证的数字一致。
 - 等待分布用**标明范围的等待区间**（当天、1–7 天、8–30 天、31–90 天、91–180 天、181–365 天、1–2 年、2 年以上），画横向柱状图，旁边附数据表。没有用原计划的 log1p 轴直方图：等待是整数天，在 log 轴上分箱要么出现空箱，要么箱宽不等、柱高要换算成密度，房主不容易读懂；标明范围的区间不需要读对数轴。
-- 按受理年份：中位数（折线）+ 25%–75%（带状）；当天签发比例（纵轴固定 0–100%）。能看到 2020 年后当天签发从约 40% 降到约 10%。图下注明 2025 只有 1–6 月，近年的长等待有一部分还在审。
+- 按受理年份：中位数（折线）+ 25%–75%（带状），旁边是每年已签发的数量，对应 proposal 的 “yearly medians with counts”；两张图分开画，不用双纵轴。原来的 “当天签发比例” 图删掉了（proposal 里没有；数字还在图下的数据表里）。每年匹配的许可证中位数少于 30 条时，提示年度波动主要是噪声（核心案例完全匹配时每年只有 6–16 条）。图下注明 2025 只有 1–6 月，近年的长等待有一部分还在审。
 - 每张图都有 tooltip 和对应的数据表。
 
-### 11.4 模型与数据说明（Model and data notes）
+### 11.4 模型与数据说明：从 app 移到 slides 和报告
 
-- 全部数字从 `reports/final/test_results.json`、`test_segments.csv`、`test_intervals.csv` 和 `reports/model_selection/analysis.json` 读取。保留一位小数时用四舍五入（`planner.round1`）：报告文件存的是两位小数，52.65 直接用浮点数格式化会显示成 52.6，和 README 的 52.7 对不上。
-- 内容：目标和数据、模型和拟合范围、test 上的 MAE 表（含 95% 区间）、分段误差、区间覆盖率、当天签发分类器、permutation importance、局限（只针对最终签发的许可证、删失让 test 偏乐观、长等待难预测、STFI 标准 2026-11 扩大）。
+- 原来的第三个 tab（Model and data notes：test 上的 MAE 表、分段误差、区间覆盖率、当天签发分类器、permutation importance）已删掉。这些是给老师和同学看的评估结果，房主用不上，改放进 slides 和期末报告；数字的出处不变（`reports/final/`、`reports/model_selection/analysis.json`）。
+- 按 proposal 草图里的 “Below results: data date, sample counts, sources, and limitations”，页面底部保留一段说明：数据来源和日期、模型拟合用了多少许可证（66,084 条，2015-01 至 2024-06）、相似许可证来自多少项目（27,972 个，2021-01 至 2025-06），以及局限。
+- Estimate 里引用的两个 test 数字（STFI 有 17.8% 比上限慢；实际超过一年的只有 53% 在区间内）仍然从 `reports/final/test_intervals.csv` 读取。
 
 ### 11.5 检查
 
 - 用 Streamlit 的 `AppTest` 在没有浏览器的情况下跑完整个页面：核心案例 × 3 种审查路径 × 成本已知 / 不知道、样本不足的组合、其他类型（New、Demolition、Tenant Improvement、Temporary、Change of Use）、历史视图筛选到 0 条，都没有异常，数字和上面一致。
-- 在浏览器里检查了三个 tab 的桌面布局和手机宽度（375 px）：Not sure 时两种情景上下排列，窄屏下数字不会被截断。
-- **核心案例检查脚本** `app/check_app.py`：用 `AppTest` 填入核心案例（3 种审查路径 × 成本 $30,000 / 不知道），把页面显示的典型等待、80% 区间、当天签发概率和 `models/model_info.json` 里的示例预测逐项比较，再确认三个 tab 都能渲染；全部通过时退出码为 0。运行：`.venv\Scripts\python app\check_app.py`（约 15 秒）。
+- 在浏览器里检查了桌面布局和手机宽度（375 px）：Not sure 时两种情景上下排列，窄屏下数字不会被截断。
+- **核心案例检查脚本** `app/check_app.py`：用 `AppTest` 填入核心案例（3 种审查路径 × 成本 $30,000 / 不知道），把页面显示的典型等待、80% 区间、当天签发概率和 `models/model_info.json` 里的示例预测逐项比较，再确认两个 tab 都能渲染；全部通过时退出码为 0。运行：`.venv\Scripts\python app\check_app.py`（约 15 秒）。
 - **全新环境检查（2026-11-29）**：从本地仓库 `git clone` 一份（提交里的数据和模型文件逐字节相同：`permits.csv.gz` 的 SHA-256 和 `model_info.json` 记录的一致），再复制还没提交的 `app/` 和文档；用 Python 3.12.7 新建虚拟环境，`pip install --no-cache-dir -r requirements.txt` 从 PyPI 安装（1 分 25 秒，39 个包，`pip check` 无冲突，版本和 `requirements.txt` 一致）。在这个环境里 `app/check_app.py` 全部通过（7 项）；`streamlit run` 启动后在浏览器里打开，核心案例的数字一样，浏览器控制台和服务器日志都没有错误。
 - 用 `-W always` 打开全部警告时，`src/features.py` 第 122、169 行会出 `Pandas4Warning`：`make_input()` 生成的单行输入里，全为空的列是 float 类型，再用字符串 `fillna`，pandas 说以后的版本会报错。默认不显示，在固定的 pandas 3.1.1 下结果正确。要修需要改 `src/features.py` 或 `final_models.make_input()`，这两个文件的 SHA-256 记在 test manifest 里，所以先不改；以后如果升级 pandas，要先处理这一点。
+- 改版后（11.4、11.6）重跑 `app/check_app.py`：7 项全部通过，核心案例数字不变。关掉 “Match the project” 后筛选到 0 条、再放宽到全部 ZIP 和成本档，都正常；桌面和手机宽度下检查过页面。
 - **还没做**：Dockerfile（可选）。
+
+### 11.6 页面样式
+
+- 主题在 `.streamlit/config.toml`：浅色底、西雅图蓝（主色 #1c5cab）、圆角；隐藏右上角的开发者菜单和 Deploy 按钮（`client.toolbarMode = "minimal"`）。字体用 Streamlit 自带的 sans，不从网上加载，离线也能用。
+- 顶部是深蓝渐变的横幅（标题、一句话说明、数据量和数据日期）；表单、结果和各个区块都放在白色卡片里（`st.container(key="card_…")` 加少量 CSS）。
+- 颜色跟着审查路径走：审图蓝 #2a78d6、STFI 橙 #eb6834（dataviz 参考调色板的前两个槽位）。在白底上用校验脚本查过亮度、色度、色盲模拟下的区分度和对比度，全部通过。
+- **许可证时间线**（新）：每条审查路径一行，横条是签发日期的 80% 区间，黑点是典型签发日期，虚线是受理日。选 Not sure 时两条路径画在同一条时间轴上，STFI 的短条和审图的长条可以直接比较。
+- **相似许可证的等待分布**（新，对应 proposal 第 2 节的 “show the historical distribution with each prediction”）：用和历史视图相同的等待区间，模型典型等待所在的那一档画成深色。
+- 图表都是白底、浅网格、带 tooltip，不用双纵轴；手机宽度下卡片和图会自动竖排。

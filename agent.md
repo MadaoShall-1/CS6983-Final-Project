@@ -140,7 +140,7 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 
 ## 7. App 计划（阶段 5 重写）
 
-> 2026-11-29 已按这个计划写好：`app/streamlit_app.py`（页面）+ `app/planner.py`（辅助函数）。实际规则和与计划不同的地方（不列 Curb Cut 和 “其他 ZIP”；等待分布用标明范围的区间代替 log1p 轴直方图）见 `docs/data_investigation_log.md` 第 11 节。
+> 2026-11-29 已按这个计划写好：`app/streamlit_app.py`（页面）+ `app/planner.py`（辅助函数）。实际规则和与计划不同的地方（不列 Curb Cut 和 “其他 ZIP”；等待分布用标明范围的区间代替 log1p 轴直方图）见 `docs/data_investigation_log.md` 第 11 节。2026-11-29 组内决定删掉第 3 个 tab（Model & data notes），评估结果放进 slides 和报告，页面底部只留数据日期、样本量、来源和局限；Explore 默认跟随 Estimate 里的项目；加了主题、许可证时间线和相似许可证的分布图（日志 11.4、11.6）。
 
 页面 / tab：
 1. **Estimate**：表单（项目类型、用途、费用或 “不知道”、ZIP、申请日期、审查路径：Plan review / STFI / 不确定，正好对应冻结的输入）→ 预测天数、80% 预测区间、当天签发概率（若用两阶段）、相似已签发项目（数量、中位数、IQR）
