@@ -22,7 +22,7 @@ Data: City of Seattle Building Permits (dataset `76t5-zqzr`), a frozen
 | 2 Feature selection | Which inputs the model may use (validation only) | Done: 10 inputs frozen |
 | 3 Model comparison and tuning | Baselines and five model families (validation only) | Done: gradient boosting chosen |
 | 4 Intervals, same-day probability, test | 80% interval, same-day classifier, single test run, deployed model | Done |
-| 5 App | Streamlit form, estimate, similar permits, historical views | Next |
+| 5 App | Streamlit form, estimate, similar permits, historical views | Done: core case checked in a fresh environment |
 | 6 Freeze and presentation | Code freeze, number checks, slides, rehearsal | Not started |
 | 7 Final report | Draft, peer review, AI-use disclosure | Not started |
 
@@ -279,6 +279,45 @@ ZIP 98122, applied in July:
   over the same-group share.** Among the 10% of permits with the highest
   predicted chance, about a third (33%) were actually issued the same day.
 
+## Running the app
+
+```powershell
+.venv\Scripts\streamlit run app\streamlit_app.py
+```
+
+It opens at http://localhost:8501 with two tabs:
+
+- **Estimate**: the form (permit type, building use, cost or "I don't know", ZIP, expected
+  acceptance date, review path: plan review / STFI / not sure). It shows a timeline of the likely
+  issue date (80% range and typical date), the model's typical wait, the 80% range and the chance
+  of same-day issue.
+  - Below that are similar past permits: the type × use × review path lookup on applications
+    accepted 2021-01 to 2025-06, with each project counted once. They come with their wait
+    distribution and the share of similar applications that were never issued or are still in review.
+  - "Not sure" shows the STFI and plan-review cases on one timeline.
+  - When the training data has fewer than 30 permits of the same type × use × review path, the
+    model gives no estimate and only the similar permits are shown.
+- **Explore past permits**: past permits filtered to the project in the form by default (or any
+  filters): wait bands, yearly medians and counts, and the permits themselves.
+
+The bottom of the page gives the data date, sample counts, source and limits. Model evaluation
+results are in this README, the slides and the report, not in the app. Theme colors are in
+`.streamlit/config.toml`.
+
+To check the app without a browser (about 15 s):
+
+```powershell
+.venv\Scripts\python app\check_app.py
+```
+
+It fills in the core case ($30,000 single-family addition/alteration, ZIP 98122, accepted
+2026-07-15) for each review path, with the cost known and not known. It then compares what the
+page shows with the example predictions in `models/model_info.json` and renders all three tabs.
+On 2026-11-29 it passed in a fresh clone with a new virtual environment installed from
+`requirements.txt`.
+
+App rules and checks: `docs/data_investigation_log.md` section 11.
+
 ## Using the deployed model
 
 ```python
@@ -343,6 +382,9 @@ be run again (`clean.py` stops if the snapshot's SHA-256 changes).
 | `reports/experiments/` | Start-year and feature-selection experiment results |
 | `reports/model_selection/` | Phase 3 score table, tuning log, segment errors, chosen model (`selection.json`) |
 | `reports/final/` | Phase 4 validation results, frozen settings, test results, test manifest, dry-run rehearsal |
+| `app/streamlit_app.py` | Phase 5 Streamlit app (page layout) |
+| `app/planner.py` | App helpers without Streamlit: estimate, similar permits, historical tables, test-run numbers |
+| `app/check_app.py` | Runs the app headless on the core case and compares it with `models/model_info.json` |
 | `models/` | Deployed bundle `permit_planner.joblib` (point model, quantile models + CQR offsets, same-day classifier, fitted preprocessing) and `model_info.json` |
 | `docs/data_dictionary.md` | Field definitions, processed columns, model outputs |
 | `docs/lecture_methods_for_data_processing.md` | Course methods (lecture + page) for each processing step |

@@ -2,7 +2,7 @@
 
 > 用途：期末报告 “数据” 和 “方法” 两部分的底稿。这里记录我们查了什么、怎么查的、发现了什么，以及因此决定怎么处理。
 > 方法的课程依据（讲次 + 页码）在 [`lecture_methods_for_data_processing.md`](lecture_methods_for_data_processing.md)，本文用 “方案 问题 N” 指代那份文档的对应小节。
-> 截至 2026-11-19：阶段 1 的清洗已完成（第 7 节，只差组员 review）；阶段 2 的特征选择已完成，模型输入已冻结（第 8 节）；阶段 3 的模型比较与调参已完成，选定 HGB（第 9 节）；阶段 4 的区间、当天签发分类器、test 评估已完成，部署模型保存在 `models/`（第 10 节）。第 4、8、9 节和 10.1–10.3 只用验证集；test 只在 `src/evaluate_test.py` 里跑过一次（10.4）。
+> 截至 2026-11-29：阶段 1 的清洗已完成（第 7 节，只差组员 review）；阶段 2 的特征选择已完成，模型输入已冻结（第 8 节）；阶段 3 的模型比较与调参已完成，选定 HGB（第 9 节）；阶段 4 的区间、当天签发分类器、test 评估已完成，部署模型保存在 `models/`（第 10 节）；阶段 5 的 app 已写好，并在全新环境里跑通了核心案例（第 11 节）。第 4、8、9 节和 10.1–10.3 只用验证集；test 只在 `src/evaluate_test.py` 里跑过一次（10.4）。
 
 ## 0. 怎么复现
 
@@ -19,6 +19,7 @@
 | `src/validate_uncertainty.py`（共用部分在 `src/final_models.py`） | 阶段 4：80% 区间和当天签发分类器的调参与校准（第 10.2 节），只用验证集；`--smoke` 只做冒烟测试 | `reports/final/validation.json`、`validation_tuning.csv`、`validation_segments.csv`、`frozen_config.json` | 约 2.5 分钟 |
 | `src/evaluate_test.py` | 阶段 4：test 只跑一次 + 保存部署模型（第 10.4、10.5 节）；`manifest` 存在时拒绝再跑；`--dry-run` 只用 train / val 演练 | `reports/final/test_results.json`、`test_segments.csv`、`test_intervals.csv`、`test_manifest.json`；`models/permit_planner.joblib`、`model_info.json`（演练结果在 `reports/final/dry_run/`） | 约 40 秒 |
 | `src/analyze_test.py` | 阶段 4：test 和验证集的等待分布、删失的影响（第 10.4 节），不重新拟合 | `reports/final/test_analysis.json` | 约 10 秒 |
+| `app/check_app.py` | 阶段 5：不开浏览器跑 app，核心案例和 `models/model_info.json` 逐项比较（第 11.5 节） | 只打印结果，退出码 0 = 通过 | 约 15 秒 |
 
 数据：`data/raw/snapshot_2026-11-18/building_permits_full.csv.gz`，194,330 行 × 41 列，SHA-256 记录在同目录的 `snapshot_info.json`。
 
@@ -40,6 +41,7 @@
 | 2026-11-18 | 阶段 2：特征选择 | 第 8 节；冻结 10 个模型输入（`features.SELECTED_CATS` / `SELECTED_NUMS`） |
 | 2026-11-18 | 阶段 3：模型比较与调参 | 第 9 节；选定 HGB（绝对误差损失），配置冻结在 `reports/model_selection/selection.json` |
 | 2026-11-19 | 阶段 4：80% 区间、当天签发分类器、test 只跑一次、保存部署模型 | 第 10 节；test 上 HGB MAE 52.7（B3 55.4、B2 69.1），80% 区间覆盖率 83.9%、平均宽度 232 天；部署模型在 `models/` |
+| 2026-11-29 | 阶段 5：重写 app，全新环境检查 | 第 11 节；`app/streamlit_app.py` + `app/planner.py`，核心案例和 `model_info.json` 一致；全新克隆 + 新虚拟环境里 `app/check_app.py` 通过 |
 
 ## 2. 排查结果和处理决定
 
@@ -235,7 +237,7 @@
 | $1 占位成本要不要单独标记 | **不需要**：共 1,017 行，中位等待 1 天（总体 33 天）；选中的是树模型 HGB，`LogCost` = 0 能直接分开（第 9 节） |
 | 最终模型 | **已定（阶段 3）**：HGB，绝对误差损失，`max_leaf_nodes=127`、`min_samples_leaf=400`、`l2_regularization=1.0`（第 9 节） |
 | 80% 区间和当天签发概率 | **已定（阶段 4）**：分位数 HGB（jitter）+ 整天 CQR，按审查路径校准；分位数模型只用 train，偏移来自 val。当天签发用 HGB 分类器，不重采样、不事后校准（第 10 节） |
-| app 里 STFI 区间的说明 | 阶段 5：STFI 的区间很窄（中位 0–10 天），但约 1/6 比上限慢，app 要写明；审查路径 “不确定” 时同时显示两种情景 |
+| app 里 STFI 区间的说明 | **已完成（阶段 5）**：app 写明 STFI 约 1/6 比上限慢（数字从 test 结果读取）；审查路径 “不确定” 时同时显示两种情景（第 11 节） |
 | 是否加 `GroupSize` 特征 | 需要 app 表单先加问题，暂不加 |
 | app 单行输入没有坐标 | **已解决**：坐标不再是模型输入（只用来补训练数据里缺失的 ZIP），app 只需要 ZIP（第 8 节） |
 | `data_dictionary.md` 更新 | **已完成**：只保留当前版本 |
@@ -724,3 +726,59 @@ q = 0.1 和 q = 0.9 各一个分位数 HGB（同样的 10 个输入、原生类�
 - **分类器**和同组比例查表差不多；5%–20% 的概率略偏低。
 - **事后看**：分位数模型用 train + val 重训的参照在 test 上更好（覆盖率 85.1%、宽度 222.7 天）。这是看过 test 才知道的，按规则不改；以后如果重新部署，可以考虑每年用最近一年重新校准，并保留一年做校准数据。
 - 课外方法：分位数回归、jitter、CQR（整天版本、按审查路径分组）、Brier score 和可靠性表（G3、G4、G17）。
+
+## 11. 阶段 5：app（2026-11-29）
+
+代码：`app/streamlit_app.py`（页面布局）+ `app/planner.py`（数据和模型的辅助函数，不依赖 Streamlit，可以直接测试）。运行：`.venv\Scripts\streamlit run app\streamlit_app.py`。两个 tab：Estimate、Explore past permits（和 proposal 第 5 节的 app walkthrough 一致），页面底部是数据日期、样本量、来源和局限。界面是英文；配色和字体在 `.streamlit/config.toml`（11.6）。
+
+### 11.1 估计（Estimate）
+
+- 估计直接用部署模型：`final_models.load_bundle()` → `make_input()` → `predict()`，和 test 用的是同一套代码。核心案例（Addition/Alteration、Single Family/Duplex、ZIP 98122、2026-07-15 受理）在 app 里的 6 种组合（STFI / 审图 × 成本 $30,000 / 不知道）和 `models/model_info.json` 的示例预测完全一致：审图 89 天、22–358 天、0.5%；STFI 1.5 天、0–18 天、36%；成本不知道时用同组中位数 $40,000。
+- 表单 = 冻结的输入：项目类型、用途、成本（或 “不知道”）、ZIP、受理日期、审查路径。不问坐标、住房类别、依附建筑。
+- **审查路径**只给三个选项：Plan review / STFI / Not sure。选 Not sure 时同时显示 STFI 和审图两种情景，并给出近期相似许可证里走 STFI 的比例（核心案例：12,317 个项目中 STFI 51%、审图 45%、未写明 4%）。模型里的 “not stated” 不作为选项：它的意思是 “描述里没写”，不是 “申请人不确定”，混合了各种许可证。
+- **样本太少不给估计**：训练数据里同一 类型 × 用途 × 审查路径 的已签发许可证少于 30 条（`features.MIN_LEVEL`）时，不显示模型估计，只显示相似许可证并提示。计数用 2015-01 至 2023-06（分位数模型的拟合范围，也在点预测的范围之内），保证模型的每一部分都见过至少 30 条。例：Tenant Improvement + Single Family/Duplex 是 0 条，Change of Use + Industrial + STFI 是 3 条。
+- **表单的选项**：只列 `RarePooler` 保留下来的类别（≥ 30 条训练数据），去掉 `Unknown-*` 和 `Unknown`。另外，某个类型只有在至少一个 用途 × 审查路径（审图或 STFI）够 30 条时才列出，这样去掉了 Curb Cut（审图 6 条、STFI 27 条，几乎都没写审查路径）。剩下 6 个类型：Addition/Alteration、Change of Use、Demolition、New、Temporary、Tenant Improvement。
+- **ZIP** 只列训练时保留的 28 个，不给 “其他 ZIP”。少于 30 条的 ZIP 在训练时被合并成 “Other”（市中心写字楼、邮政信箱、市外地址），这一组和任何住宅 ZIP 都不一样：同一个核心案例，ZIP 98122 的估计是 89 天，换成 “Other” 是 57 天。西雅图的住宅 ZIP 都在这 28 个里。
+- **受理日期**限定在 2024-01 至 2028-12。点预测和分类器只见过到 2024 年的数据，分位数模型到 2023 年；之后的年份在树模型里和最后一年一样处理，所以日期主要用来算日历日期（受理日 + 天数）。页面上写明了这一点。
+- 说明文字里的数字都从 `reports/final/` 读取，不手写：STFI 约 1/6 比上限慢（test 17.8%）；实际超过一年的只有 53% 在区间内；成本不知道时提示估计更粗。
+
+### 11.2 相似许可证
+
+- 做法就是阶段 3 的 B3 查表：类型 × 用途 × 审查路径 → 类型 × 审查路径 → 只看类型，取第一个有 ≥ 30 个已签发项目的层级。窗口用近期数据：2021-01 至 2025-06 受理（`frozen_config["recent_start"]` 到 `config.LABEL_CUTOFF`），和训练时一样排除 2025-07 以后的申请（删失）。
+- **同一项目只算一次**：在匹配到的许可证里按 `ProjectGroup` 去重，保留受理日期、许可证号最早的一张。近期窗口 28,546 条申请 → 27,972 个项目。
+- 显示：项目数、中位数、中间一半（25%–75%）、八成范围（10%–90%）、当天签发比例；这是 “历史范围”，和模型的 80% 区间分开标注。核心案例：审图 5,530 个项目，中位 91 天（54–167；10%–90% 为 33–301）；STFI 6,287 个，中位 1 天（0–5；0–16）。
+- **同类申请中最终没有签发的比例**：同一层级的全部申请（含终止和在审）。核心案例审图 6,107 条申请中，终止 4.4%、到数据日期仍在审 5.0%；STFI 分别是 0.2% 和 1.5%。页面上说明估计只针对最终签发的许可证。
+- 列出 20 张相似许可证（含 Description）：同 ZIP 优先，然后成本最接近，然后最近的。
+
+### 11.3 历史视图（Explore past permits）
+
+- 数据范围 2015-01 至 2025-06，可按类型、用途、审查路径、成本档、ZIP、受理年份筛选，筛选后同一项目只算一次。
+- 默认**跟随 Estimate 里的项目**：开关 “Match the project in the Estimate tab” 打开时，类型、用途、审查路径（选 Not sure 时为全部）、成本档（成本不知道时为全部）和 ZIP 都取表单的值，不能改；关掉后可以自由筛选。核心案例默认筛出 51 条申请（2021–2025）；把 ZIP 和成本档放宽到全部后是 6,107 条、中位 91 天，和相似许可证的数字一致。
+- 等待分布用**标明范围的等待区间**（当天、1–7 天、8–30 天、31–90 天、91–180 天、181–365 天、1–2 年、2 年以上），画横向柱状图，旁边附数据表。没有用原计划的 log1p 轴直方图：等待是整数天，在 log 轴上分箱要么出现空箱，要么箱宽不等、柱高要换算成密度，房主不容易读懂；标明范围的区间不需要读对数轴。
+- 按受理年份：中位数（折线）+ 25%–75%（带状），旁边是每年已签发的数量，对应 proposal 的 “yearly medians with counts”；两张图分开画，不用双纵轴。原来的 “当天签发比例” 图删掉了（proposal 里没有；数字还在图下的数据表里）。每年匹配的许可证中位数少于 30 条时，提示年度波动主要是噪声（核心案例完全匹配时每年只有 6–16 条）。图下注明 2025 只有 1–6 月，近年的长等待有一部分还在审。
+- 每张图都有 tooltip 和对应的数据表。
+
+### 11.4 模型与数据说明：从 app 移到 slides 和报告
+
+- 原来的第三个 tab（Model and data notes：test 上的 MAE 表、分段误差、区间覆盖率、当天签发分类器、permutation importance）已删掉。这些是给老师和同学看的评估结果，房主用不上，改放进 slides 和期末报告；数字的出处不变（`reports/final/`、`reports/model_selection/analysis.json`）。
+- 按 proposal 草图里的 “Below results: data date, sample counts, sources, and limitations”，页面底部保留一段说明：数据来源和日期、模型拟合用了多少许可证（66,084 条，2015-01 至 2024-06）、相似许可证来自多少项目（27,972 个，2021-01 至 2025-06），以及局限。
+- Estimate 里引用的两个 test 数字（STFI 有 17.8% 比上限慢；实际超过一年的只有 53% 在区间内）仍然从 `reports/final/test_intervals.csv` 读取。
+
+### 11.5 检查
+
+- 用 Streamlit 的 `AppTest` 在没有浏览器的情况下跑完整个页面：核心案例 × 3 种审查路径 × 成本已知 / 不知道、样本不足的组合、其他类型（New、Demolition、Tenant Improvement、Temporary、Change of Use）、历史视图筛选到 0 条，都没有异常，数字和上面一致。
+- 在浏览器里检查了桌面布局和手机宽度（375 px）：Not sure 时两种情景上下排列，窄屏下数字不会被截断。
+- **核心案例检查脚本** `app/check_app.py`：用 `AppTest` 填入核心案例（3 种审查路径 × 成本 $30,000 / 不知道），把页面显示的典型等待、80% 区间、当天签发概率和 `models/model_info.json` 里的示例预测逐项比较，再确认两个 tab 都能渲染；全部通过时退出码为 0。运行：`.venv\Scripts\python app\check_app.py`（约 15 秒）。
+- **全新环境检查（2026-11-29）**：从本地仓库 `git clone` 一份（提交里的数据和模型文件逐字节相同：`permits.csv.gz` 的 SHA-256 和 `model_info.json` 记录的一致），再复制还没提交的 `app/` 和文档；用 Python 3.12.7 新建虚拟环境，`pip install --no-cache-dir -r requirements.txt` 从 PyPI 安装（1 分 25 秒，39 个包，`pip check` 无冲突，版本和 `requirements.txt` 一致）。在这个环境里 `app/check_app.py` 全部通过（7 项）；`streamlit run` 启动后在浏览器里打开，核心案例的数字一样，浏览器控制台和服务器日志都没有错误。
+- 用 `-W always` 打开全部警告时，`src/features.py` 第 122、169 行会出 `Pandas4Warning`：`make_input()` 生成的单行输入里，全为空的列是 float 类型，再用字符串 `fillna`，pandas 说以后的版本会报错。默认不显示，在固定的 pandas 3.1.1 下结果正确。要修需要改 `src/features.py` 或 `final_models.make_input()`，这两个文件的 SHA-256 记在 test manifest 里，所以先不改；以后如果升级 pandas，要先处理这一点。
+- 改版后（11.4、11.6）重跑 `app/check_app.py`：7 项全部通过，核心案例数字不变。关掉 “Match the project” 后筛选到 0 条、再放宽到全部 ZIP 和成本档，都正常；桌面和手机宽度下检查过页面。
+- **还没做**：Dockerfile（可选）。
+
+### 11.6 页面样式
+
+- 主题在 `.streamlit/config.toml`：浅色底、西雅图蓝（主色 #1c5cab）、圆角；隐藏右上角的开发者菜单和 Deploy 按钮（`client.toolbarMode = "minimal"`）。字体用 Streamlit 自带的 sans，不从网上加载，离线也能用。
+- 顶部是深蓝渐变的横幅（标题、一句话说明、数据量和数据日期）；表单、结果和各个区块都放在白色卡片里（`st.container(key="card_…")` 加少量 CSS）。
+- 颜色跟着审查路径走：审图蓝 #2a78d6、STFI 橙 #eb6834（dataviz 参考调色板的前两个槽位）。在白底上用校验脚本查过亮度、色度、色盲模拟下的区分度和对比度，全部通过。
+- **许可证时间线**（新）：每条审查路径一行，横条是签发日期的 80% 区间，黑点是典型签发日期，虚线是受理日。选 Not sure 时两条路径画在同一条时间轴上，STFI 的短条和审图的长条可以直接比较。
+- **相似许可证的等待分布**（新，对应 proposal 第 2 节的 “show the historical distribution with each prediction”）：用和历史视图相同的等待区间，模型典型等待所在的那一档画成深色。
+- 图表都是白底、浅网格、带 tooltip，不用双纵轴；手机宽度下卡片和图会自动竖排。
