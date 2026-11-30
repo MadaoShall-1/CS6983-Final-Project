@@ -154,6 +154,26 @@ def band_chart(bands: pd.DataFrame, color: str, highlight=None, height: int = 23
     ).properties(height=height)
 
 
+def rounds_chart(rows: pd.DataFrame) -> alt.LayerChart:
+    """Share of similar plan-review projects per number of review rounds, labeled with the typical wait."""
+    d = rows.assign(Label=rows["Median wait"].map(lambda v: "" if pd.isna(v) else P.fmt_days(v)))
+    tips = ["Rounds", alt.Tooltip("Projects:Q", format=","), alt.Tooltip("Share:Q", format=".1%"),
+            alt.Tooltip("Median wait:Q", title="Typical wait (days)", format=".0f"),
+            alt.Tooltip("25th pct:Q", title="Half took from (days)", format=".0f"),
+            alt.Tooltip("75th pct:Q", title="Half took to (days)", format=".0f")]
+    base = alt.Chart(d).encode(
+        y=alt.Y("Rounds:N", sort=list(d["Rounds"]), title=None,
+                axis=alt.Axis(labelColor=INK, ticks=False, domain=False, labelFontSize=12, labelOverlap=False)),
+        x=alt.X("Share:Q", title="Share of similar projects",
+                scale=alt.Scale(domain=[0, max(0.5, float(d["Share"].max()) * 2.0)]),
+                axis=alt.Axis(format="%", gridColor=GRID, labelColor=MUTED, domain=False, tickColor=GRID,
+                              titleColor=MUTED, titleFontWeight="normal")),
+        tooltip=tips)
+    bars = base.mark_bar(cornerRadiusEnd=4, color=PATH_COLORS["plan review"])
+    text = base.mark_text(align="left", dx=6, color=INK, fontSize=12).encode(text="Label:N")
+    return on_card((bars + text).properties(height=200))
+
+
 # ---------------------------------------------------------------- Estimate
 STFI_ABOVE = P.interval_row(rep, "path", "STFI")["above_upper"]
 LONG_COVER = P.interval_row(rep, "wait_band", ">365")["coverage"]
@@ -188,8 +208,32 @@ def show_model_estimate(e, n_train, accepted, path):
     st.caption(PATH_NOTES[path])
 
 
-def show_similar(ptype, pclass, cost, zip_code, path, e):
-    s = P.similar_permits(hist, bundle, ptype, pclass, path)
+def show_rounds(s):
+    """Split the wide plan-review range by the number of review rounds similar projects needed."""
+    rs = P.round_scenarios(s["issued"])
+    if not rs["enough"]:
+        return
+    st.divider()
+    st.html('<div class="section-head">Why the range is wide: rounds of review</div>')
+    st.write("In plan review, SDCI checks the plans, sends corrections, and checks them again after you "
+             "resubmit. Among the similar plan-review projects below, the number of rounds made most of the "
+             "difference:")
+    left, right = st.columns([5, 6], gap="medium")
+    with left:
+        st.markdown("\n".join(f"- {line}" for line in P.round_lines(rs)))
+        note = f"Based on the {rs['n']:,} of {rs['total']:,} similar projects with a recorded number of rounds."
+        if rs["covered"] < 0.9:
+            note += " That is only " + pct(rs["covered"]) + ", so treat the shares as rough."
+        st.caption(note)
+    with right:
+        st.altair_chart(rounds_chart(pd.DataFrame(rs["rows"])), width="stretch")
+    st.caption("You won't know the number of rounds when you apply, so the model's estimate does not use it; "
+               "this only shows what happened to similar past projects. Bigger or more complex projects tend to "
+               "need more rounds, and much of the time is spent on the applicant's side making corrections, so "
+               "complete drawings and quick answers to correction notices can save a round.")
+
+
+def show_similar(s, cost, zip_code, path, e):
     w, o = s["waits"], s["outcomes"]
     st.html('<div class="section-head">Similar past permits</div>')
     if w["n"] == 0:
@@ -280,9 +324,12 @@ with tab_est:
             with st.container(key=f"card_{sc.replace(' ', '_')}"):
                 st.html(f'<div class="path-head"><span class="path-tag" style="background:{PATH_COLORS[sc]}">'
                         f'</span>{P.PATH_LABELS[sc]}</div>')
+                similar = P.similar_permits(hist, bundle, ptype, pclass, sc)
                 show_model_estimate(ests[sc], n_train[sc], accepted, sc)
+                if sc == "plan review":
+                    show_rounds(similar)
                 st.divider()
-                show_similar(ptype, pclass, cost, zip_code, sc, ests[sc])
+                show_similar(similar, cost, zip_code, sc, ests[sc])
 
         with st.expander("How to read these numbers"):
             st.markdown(

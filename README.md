@@ -295,6 +295,10 @@ It opens at http://localhost:8501 with two tabs:
     accepted 2021-01 to 2025-06, with each project counted once. They come with their wait
     distribution and the share of similar applications that were never issued or are still in review.
   - "Not sure" shows the STFI and plan-review cases on one timeline.
+  - Plan-review cards also split the wide range by rounds of review. For the similar projects,
+    they show the share that needed 1, 2, 3 or 4+ rounds and each group's typical wait. In the
+    core case that is 2 rounds 57 days, 3 rounds 104 days and 4+ rounds 213 days. Rounds are known
+    only after review, so they describe past permits and are not a model input (log sections 11.7, 12).
   - When the training data has fewer than 30 permits of the same type × use × review path, the
     model gives no estimate and only the similar permits are shown.
 - **Explore past permits**: past permits filtered to the project in the form by default (or any
@@ -304,7 +308,7 @@ The bottom of the page gives the data date, sample counts, source and limits. Mo
 results are in this README, the slides and the report, not in the app. Theme colors are in
 `.streamlit/config.toml`.
 
-To check the app without a browser (about 15 s):
+To check the app without a browser (about 20 s):
 
 ```powershell
 .venv\Scripts\python app\check_app.py
@@ -312,7 +316,8 @@ To check the app without a browser (about 15 s):
 
 It fills in the core case ($30,000 single-family addition/alteration, ZIP 98122, accepted
 2026-07-15) for each review path, with the cost known and not known. It then compares what the
-page shows with the example predictions in `models/model_info.json` and renders all three tabs.
+page shows with the example predictions in `models/model_info.json`. It also checks the
+review-rounds breakdown, which should appear on plan-review cards only, and renders both tabs.
 On 2026-11-29 it passed in a fresh clone with a new virtual environment installed from
 `requirements.txt`.
 
@@ -349,6 +354,8 @@ python -m venv .venv
 .venv\Scripts\python src\validate_uncertainty.py  # ~2.5 min; phase 4 interval + same-day classifier, validation only
 .venv\Scripts\python src\evaluate_test.py --dry-run  # ~1 min; rehearsal of the test run without test rows
 .venv\Scripts\python src\analyze_test.py       # ~10 s; test vs validation wait distributions, censoring
+.venv\Scripts\python src\analyze_review_cycles.py  # ~20 s; where plan-review time goes + rounds-head experiment, train/val only
+.venv\Scripts\python src\build_review_rounds.py    # ~5 s; review rounds per permit for the app's breakdown
 ```
 
 `src\evaluate_test.py` without `--dry-run` is the single test run. It has been
@@ -362,7 +369,7 @@ be run again (`clean.py` stops if the snapshot's SHA-256 changes).
 | Path | Contents |
 |---|---|
 | `data/raw/snapshot_2026-11-18/` | Frozen full snapshot (41 columns) + `snapshot_info.json` (SHA-256, official field definitions) |
-| `data/processed/` | `permits.csv.gz` (cleaned applications, rule features, splits), `issuance_audit.csv`, `clean_summary.json` |
+| `data/processed/` | `permits.csv.gz` (cleaned applications, rule features, splits), `issuance_audit.csv`, `clean_summary.json`, `review_rounds.csv.gz` (review rounds per permit, for the app's description only) |
 | `src/config.py` | Paths, split dates, seed |
 | `src/features.py` | Feature rules, fitted steps (ZIP fill, rare-level pooling, cost imputation), feature whitelist, `load_permits()` |
 | `src/clean.py` | Cleaning + splits |
@@ -377,14 +384,17 @@ be run again (`clean.py` stops if the snapshot's SHA-256 changes).
 | `src/validate_uncertainty.py` | Phase 4 tuning and calibration on validation; writes `reports/final/frozen_config.json` |
 | `src/evaluate_test.py` | Phase 4 single test run + saving the deployed model |
 | `src/analyze_test.py` | Phase 4 post-test check: wait distributions and censoring |
+| `src/analyze_review_cycles.py` | Where plan-review time goes (rounds, City review, corrections) and whether predicted rounds help the wait model (validation only) |
+| `src/build_review_rounds.py` | Writes `data/processed/review_rounds.csv.gz` for the app's review-rounds breakdown |
 | `src/download_snapshot.py` | Downloads the snapshot (already done) |
 | `reports/data_checks/` | Dataset checks and the two-snapshot comparison |
 | `reports/experiments/` | Start-year and feature-selection experiment results |
 | `reports/model_selection/` | Phase 3 score table, tuning log, segment errors, chosen model (`selection.json`) |
 | `reports/final/` | Phase 4 validation results, frozen settings, test results, test manifest, dry-run rehearsal |
+| `reports/review_cycles/` | `analysis.json`: plan-review time breakdown and the rounds-head experiment |
 | `app/streamlit_app.py` | Phase 5 Streamlit app (page layout) |
 | `app/planner.py` | App helpers without Streamlit: estimate, similar permits, historical tables, test-run numbers |
-| `app/check_app.py` | Runs the app headless on the core case and compares it with `models/model_info.json` |
+| `app/check_app.py` | Runs the app headless on the core case, compares it with `models/model_info.json` and checks the review-rounds breakdown |
 | `models/` | Deployed bundle `permit_planner.joblib` (point model, quantile models + CQR offsets, same-day classifier, fitted preprocessing) and `model_info.json` |
 | `docs/data_dictionary.md` | Field definitions, processed columns, model outputs |
 | `docs/lecture_methods_for_data_processing.md` | Course methods (lecture + page) for each processing step |

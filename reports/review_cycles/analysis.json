@@ -1,0 +1,122 @@
+{
+  "test_used": false,
+  "time_breakdown": {
+    "rows": "issued Addition/Alteration x Single Family/Duplex, applied 2021-01 to 2024-06",
+    "by_path": {
+      "STFI": {
+        "n": 5006,
+        "share": 0.515,
+        "same_day_share": 0.292,
+        "wait_p10_p25_p50_p75_p90": [
+          0.0,
+          0.0,
+          1.0,
+          5.0,
+          16.0
+        ],
+        "median_rounds": 0.0,
+        "share_2plus_rounds": 0.002,
+        "median_initial_review_days": 14.0
+      },
+      "not stated": {
+        "n": 379,
+        "share": 0.039,
+        "same_day_share": 0.082,
+        "wait_p10_p25_p50_p75_p90": [
+          1.0,
+          12.0,
+          33.0,
+          70.0,
+          149.0
+        ],
+        "median_rounds": 2.0,
+        "share_2plus_rounds": 0.628,
+        "median_initial_review_days": 14.0
+      },
+      "plan review": {
+        "n": 4336,
+        "share": 0.446,
+        "same_day_share": 0.004,
+        "wait_p10_p25_p50_p75_p90": [
+          33.0,
+          54.0,
+          91.0,
+          174.0,
+          316.0
+        ],
+        "median_rounds": 3.0,
+        "share_2plus_rounds": 0.93,
+        "median_initial_review_days": 24.0
+      }
+    },
+    "plan_review_rounds_left_out": {
+      "zero": 110,
+      "missing": 6
+    },
+    "plan_review_by_rounds": {
+      "1": {
+        "n": 187,
+        "share": 0.044,
+        "median_wait": 23.0,
+        "median_city_days": 18.0,
+        "median_applicant_days": 35.0
+      },
+      "2": {
+        "n": 1581,
+        "share": 0.375,
+        "median_wait": 57.0,
+        "median_city_days": 33.0,
+        "median_applicant_days": 11.0
+      },
+      "3": {
+        "n": 1448,
+        "share": 0.343,
+        "median_wait": 104.0,
+        "median_city_days": 51.0,
+        "median_applicant_days": 39.0
+      },
+      "4+": {
+        "n": 1004,
+        "share": 0.238,
+        "median_wait": 222.0,
+        "median_city_days": 88.0,
+        "median_applicant_days": 105.5
+      }
+    },
+    "plan_review_share_of_total_wait": {
+      "n": 4034,
+      "city_review": 0.388,
+      "applicant_corrections": 0.521,
+      "ready_to_issued": 0.037
+    },
+    "plan_review_over_365_days": {
+      "n": 315,
+      "median_rounds": 4.0,
+      "median_applicant_days": 361.0,
+      "median_city_days": 92.0
+    }
+  },
+  "rounds_head": {
+    "train_rows": 19019,
+    "val_rows": 2895,
+    "val_class_shares": {
+      "2": 0.374,
+      "3": 0.28,
+      "4+": 0.266,
+      "1": 0.08
+    },
+    "accuracy": 0.497,
+    "accuracy_majority_class": 0.374,
+    "log_loss": 1.093,
+    "log_loss_class_prior": 1.288,
+    "auc_4plus_vs_rest": 0.794,
+    "spearman_expected_rounds_vs_wait": 0.45,
+    "spearman_true_rounds_vs_wait": 0.674,
+    "val_plan_review_mae": {
+      "current model (all issued training rows)": 88.42,
+      "same model, plan-review rows only": 89.19,
+      "stacked: + predicted round probabilities (out-of-fold)": 89.82,
+      "upper bound: + true rounds (leaky, not usable)": 76.33
+    }
+  }
+}

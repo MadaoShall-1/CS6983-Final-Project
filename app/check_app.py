@@ -4,7 +4,8 @@ Runs app/streamlit_app.py headless with Streamlit's AppTest, fills in the core c
 proposal ($30,000 single-family addition/alteration, ZIP 98122, accepted 2026-07-15) for each
 review path with the cost known and not known, and checks what the page shows against the
 example predictions saved with the deployed model (models/model_info.json, written by
-src/evaluate_test.py). It also renders the Explore tab and checks that nothing raises.
+src/evaluate_test.py). It also checks the review-rounds breakdown (shown for plan review only, with
+the same numbers as planner.round_scenarios), renders the Explore tab and checks that nothing raises.
 
 Run from the project folder:
     .venv\\Scripts\\python app\\check_app.py
@@ -48,14 +49,36 @@ def expected(path: str, cost_unknown: bool) -> list:
             ("Same-day issue", P.fmt_pct(e["p_same_day"]))]
 
 
+def expected_rounds() -> list:
+    """Round lines for the core case, computed straight from planner (not from the page)."""
+    s = P.similar_permits(P.load_history(), P.load_model(), "Addition/Alteration", "Single Family/Duplex",
+                          "plan review")
+    rs = P.round_scenarios(s["issued"])
+    shares = sum(r["Share"] for r in rs["rows"])
+    medians = [r["Median wait"] for r in rs["rows"] if r["Median wait"] == r["Median wait"]]
+    assert rs["enough"] and abs(shares - 1) < 1e-9 and medians == sorted(medians), rs
+    return P.round_lines(rs)
+
+
+def rounds_shown(at: AppTest, lines: list) -> int:
+    """How many times the page shows the full list of round lines."""
+    return sum(all(line in m.value for line in lines) for m in at.markdown)
+
+
 def main() -> int:
     sys.stdout.reconfigure(errors="replace")   # the en dash in "22–358" on consoles without it
     print(f"Python {platform.python_version()}; " + ", ".join(
         f"{p} {version(p)}" for p in ("streamlit", "scikit-learn", "pandas", "numpy", "joblib", "altair", "scipy")))
     failures = 0
+    lines = expected_rounds()
     for path in PATHS:
         for cost_unknown in (False, True):
             at = run(path, cost_unknown)
+            want_rounds = 0 if path == "STFI" else 1   # plan review card only (also under "not sure")
+            if rounds_shown(at, lines) != want_rounds:
+                failures += 1
+                print(f"FAIL {path:<11} review-rounds breakdown shown {rounds_shown(at, lines)} time(s), "
+                      f"expected {want_rounds}")
             shown = [(m.label, m.value) for m in at.metric]
             scenarios = ["STFI", "plan review"] if path == "not sure" else [path]
             want = [m for sc in scenarios for m in expected(sc, cost_unknown)]
@@ -67,6 +90,8 @@ def main() -> int:
                   + " | ".join(f"{label}: {value}" for label, value in shown[:len(want)]))
             if not ok:
                 print("     expected", want)
+    print("OK   review-rounds breakdown (plan review, core case): " + " | ".join(
+        line.replace("**", "") for line in lines))
     at = run("plan review", False)
     n_tabs, n_tables = len(at.tabs), len(at.dataframe)
     ok = n_tabs == 2 and n_tables >= 4   # Estimate: similar permits; Explore: bands, years, permits

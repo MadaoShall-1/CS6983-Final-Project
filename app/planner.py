@@ -8,6 +8,9 @@
 * The model gives no estimate when the training rows hold fewer than MIN_LEVEL (30) issued permits
   of the same type x use x review path (agent.md section 7).
 * Test-run numbers quoted in the app's notes are read from reports/ so they match the test run.
+* Review rounds (data/processed/review_rounds.csv.gz, src/build_review_rounds.py) only describe
+  similar past plan-review permits ("2 rounds ~2 months, 3 rounds ..."). They are filled after
+  review, so they are never a model input and the estimate does not use them.
 """
 import sys
 from datetime import date, timedelta
@@ -43,6 +46,10 @@ HISTORY_COLUMNS = ["PermitNum", "AppliedDate", "IssuedDate", "Outcome", "wait_da
                    "ProjectGroup", "PermitType", "PermitClass", "zip_raw", "CostStatus", "LogCost", "CostBand",
                    "AppliedYear", "kw_stfi", "kw_per_plan"]
 
+REVIEW_ROUNDS_PATH = C.PROCESSED_DIR / "review_rounds.csv.gz"   # written by src/build_review_rounds.py
+ROUND_CLASSES = [("1", "1 round"), ("2", "2 rounds"), ("3", "3 rounds"), ("4+", "4 or more rounds")]
+MIN_ROUND_N = 10    # projects needed before a round count gets its own median and range
+
 
 # ---------------------------------------------------------------- loading
 def load_model() -> dict:
@@ -69,6 +76,11 @@ def load_history() -> pd.DataFrame:
     df = df[(df["AppliedDate"] >= C.TIME_TRAIN_START) & (df["AppliedDate"] < C.LABEL_CUTOFF)]
     df = df[HISTORY_COLUMNS].copy()
     df["path"] = F.review_path(df)
+    if REVIEW_ROUNDS_PATH.exists():   # description only, never a model input
+        rounds = pd.read_csv(REVIEW_ROUNDS_PATH, dtype={"PermitNum": str})
+        df = df.merge(rounds, on="PermitNum", how="left")
+    else:
+        df["review_rounds"] = np.nan
     df["Cost"] = np.where(df["LogCost"].notna(), np.round(10 ** df["LogCost"]), np.nan)
     df["Cost"] = df["Cost"].where(df["CostStatus"].ne("zero"), 0.0)
     # Fixed order so "count each project once" keeps the same permit on every run.
@@ -193,6 +205,45 @@ def path_shares(history: pd.DataFrame, bundle: dict, permit_type: str, permit_cl
         return {"n": 0}
     vc = r["path"].value_counts(normalize=True)
     return {"n": int(len(r)), **{k: float(vc.get(k, 0.0)) for k in PATH_LABELS}}
+
+
+def round_scenarios(issued: pd.DataFrame) -> dict:
+    """How many review rounds similar plan-review projects needed, and how long each group waited.
+
+    `issued`: the similar issued projects of similar_permits(..., "plan review") (one row per project),
+    so the counts match the similar-permits section. Projects without a recorded round count are left
+    out. A round count with fewer than MIN_ROUND_N projects gets no median. Needs >= MIN_LEVEL projects.
+    """
+    rounds = pd.to_numeric(issued["review_rounds"], errors="coerce")
+    r = issued[rounds.ge(1)]
+    if len(r) < MIN_LEVEL:
+        return {"n": int(len(r)), "total": int(len(issued)), "enough": False, "rows": []}
+    rr = pd.to_numeric(r["review_rounds"])
+    cls = np.select([rr <= 1, rr == 2, rr == 3], ["1", "2", "3"], "4+")
+    rows = []
+    for key, label in ROUND_CLASSES:
+        w = r.loc[cls == key, "wait_days"].to_numpy(dtype=float)
+        row = {"key": key, "Rounds": label, "Projects": int(len(w)), "Share": len(w) / len(r),
+               "Median wait": np.nan, "25th pct": np.nan, "75th pct": np.nan}
+        if len(w) >= MIN_ROUND_N:
+            row["25th pct"], row["Median wait"], row["75th pct"] = np.percentile(w, [25, 50, 75])
+        rows.append(row)
+    return {"n": int(len(r)), "total": int(len(issued)), "covered": len(r) / max(len(issued), 1),
+            "enough": True, "rows": rows}
+
+
+def round_lines(rs: dict) -> list:
+    """One line per round count, as shown on the page (also used by app/check_app.py)."""
+    lines = []
+    for row in rs["rows"]:
+        line = f"**{row['Rounds']}** ({fmt_pct(row['Share'])} of projects)"
+        if np.isfinite(row["Median wait"]):
+            line += (f": typically {fmt_days(row['Median wait'])}; half took "
+                     f"{fmt_days(row['25th pct'])} to {fmt_days(row['75th pct'])}")
+        else:
+            line += ": too few projects for a typical wait"
+        lines.append(line)
+    return lines
 
 
 def example_rows(issued: pd.DataFrame, cost, zip_code: str, n: int = 20) -> pd.DataFrame:
