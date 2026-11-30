@@ -140,6 +140,8 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 
 ## 7. App 计划（阶段 5 重写）
 
+> 2026-11-29 已按这个计划写好：`app/streamlit_app.py`（页面）+ `app/planner.py`（辅助函数）。实际规则和与计划不同的地方（不列 Curb Cut 和 “其他 ZIP”；等待分布用标明范围的区间代替 log1p 轴直方图）见 `docs/data_investigation_log.md` 第 11 节。
+
 页面 / tab：
 1. **Estimate**：表单（项目类型、用途、费用或 “不知道”、ZIP、申请日期、审查路径：Plan review / STFI / 不确定，正好对应冻结的输入）→ 预测天数、80% 预测区间、当天签发概率（若用两阶段）、相似已签发项目（数量、中位数、IQR）
 2. **Explore historical permits**：按类型 / 用途 / 成本档 / ZIP / 申请时段筛选；等待分布直方图（log1p 轴）；年度中位数 + 数量（显示 2020 年后的变化）；按类型箱线图；当天签发比例；未签发比例；相似许可证表格（含 Description）
@@ -172,10 +174,11 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
     reports/model_selection/        # 阶段 3
     reports/final/                  # 阶段 4：验证集调参、冻结的设置、test 结果和 manifest、演练结果
     models/                         # 部署模型 permit_planner.joblib + model_info.json
+    app/   streamlit_app.py（页面）  planner.py（估计、相似许可证、历史表格、test 数字；不依赖 Streamlit）  check_app.py（核心案例检查）
     docs/  data_dictionary.md  lecture_methods_for_data_processing.md
            data_investigation_log.md  data_cleaning_record.md  project_schedule.md
   ```
-- 阶段 4 新增了 `src/final_models.py`、`validate_uncertainty.py`、`evaluate_test.py`、`analyze_test.py`，结果在 `reports/final/`，部署模型在 `models/`；阶段 5 会新增 `app/streamlit_app.py`
+- 阶段 4 新增了 `src/final_models.py`、`validate_uncertainty.py`、`evaluate_test.py`、`analyze_test.py`，结果在 `reports/final/`，部署模型在 `models/`；阶段 5 新增了 `app/streamlit_app.py` 和 `app/planner.py`（app 的逻辑都在 `planner.py`，可以不开浏览器直接测试）
 - Python 环境：**项目独立的 `Final Project/.venv`**（Python 3.12，`pip install -r requirements.txt`，版本已固定）。仓库根目录的 `.venv` 没有 pip/uv，所以不用它
 - 复现：
   ```
@@ -189,6 +192,8 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
   .venv/Scripts/python src/evaluate_test.py --dry-run   # 约 1 分钟，演练，不加载 test
   .venv/Scripts/python src/evaluate_test.py         # test 只跑一次（已跑过；manifest 存在时拒绝再跑）
   .venv/Scripts/python src/analyze_test.py          # 约 10 秒，test vs 验证集的分布和删失
+  .venv/Scripts/streamlit run app/streamlit_app.py  # app，http://localhost:8501
+  .venv/Scripts/python app/check_app.py             # 约 15 秒，不开浏览器跑 app，核心案例和 model_info.json 逐项比较
   ```
 - 读清洗后的数据一律用 `features.load_permits()`（CSV 不保存类型；直接 `read_csv` 会把 ZIP 读成浮点数）
 - 特征只在 `src/features.py` 里定义，训练和 app 共用，保证一致
@@ -231,11 +236,12 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 - **2026-11-18** **阶段 3 模型比较与调参完成**（`src/train.py`）：选定 HGB（绝对误差损失），验证集 MAE 65.2；配置冻结在 `reports/model_selection/selection.json`
 - **2026-11-19** 阶段 3 结果分析（`src/analyze_selection.py`，日志第 9.1 节）：模型的增益集中在审图类和新建项目，长等待几乎预测不到；结论用于阶段 4 的区间和 app 说明
 - **2026-11-19** **阶段 4 完成**（日志第 10 节）：80% 区间（jitter 分位数 HGB + 按审查路径的整天 CQR）、当天签发分类器；看 test 前写定方案并演练；test 只跑一次：HGB MAE 52.7（B3 55.4、B2 69.1），区间覆盖率 83.9%、平均宽 232 天，分类器 AUC 0.87；部署模型保存在 `models/`
+- **2026-11-29** **阶段 5 app 写好**（日志第 11 节）：`app/streamlit_app.py` + `app/planner.py`，三个 tab（估计 / 历史 / 模型说明）；核心案例和 `model_info.json` 一致；样本少于 30 条不给模型估计；相似许可证 = 近期窗口的 B3 查表、同一项目只算一次；说明里的数字从 `reports/final/` 读取。全新环境检查通过：全新克隆 + 新虚拟环境（`pip install -r requirements.txt`），`app/check_app.py` 全部通过
 
 ## 12. 下一步
 
 阶段和任务清单见 `docs/project_schedule.md`。
 
 1. **阶段 1 收尾**：组员 review `src/clean.py` 和 `src/features.py`
-2. **阶段 5 重写 app**：接入 `models/permit_planner.joblib`（`final_models.make_input()` / `predict()`）；区间和当天签发概率的说明见日志第 10.4、10.6 节（STFI 约 1/6 比上限慢、长等待常超出上限、test 数字因删失偏乐观）
-3. 阶段 6 冻结与展示准备 → 阶段 7 期末报告
+2. **阶段 5 收尾**：组员试用 app；可选 Dockerfile
+3. 阶段 6 冻结与展示准备（核对 app 里的数字、slides、彩排）→ 阶段 7 期末报告
