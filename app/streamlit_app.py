@@ -30,7 +30,7 @@ INK, MUTED, GRID = "#1f2933", "#6b7280", "#e1e5eb"
 
 CSS = """
 <style>
-.block-container {padding-top: 1.6rem; max-width: 1240px;}
+.block-container {padding-top: 4.5rem; max-width: 1240px;}
 .hero {background: linear-gradient(120deg, #0d366b 0%, #1c5cab 62%, #2a78d6 100%); color: #ffffff;
        border-radius: 1rem; padding: 1.5rem 1.8rem 1.3rem; margin-bottom: 0.25rem;}
 .hero .title {font-size: 2.1rem; font-weight: 750; line-height: 1.2; margin-bottom: 0.4rem;}
