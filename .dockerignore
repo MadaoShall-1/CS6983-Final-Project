@@ -1,0 +1,14 @@
+# Only what the app and the scripts in src/ need goes into the image (an allow-list, so new large
+# files such as the lecture PDFs or the slide template never end up in it by accident).
+*
+!requirements.txt
+!.streamlit/
+!app/
+!src/
+!data/
+!models/
+!reports/
+
+# Caches, even inside the folders above
+**/__pycache__
+**/*.pyc

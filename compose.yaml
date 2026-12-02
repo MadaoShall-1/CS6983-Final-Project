@@ -1,0 +1,9 @@
+# docker compose up --build   -> the app at http://localhost:8501 (Ctrl+C to stop)
+# docker compose run --rm app python app/check_app.py   -> the core-case check
+name: permit-planner   # fixed, so the container name does not depend on the folder name
+services:
+  app:
+    build: .
+    image: permit-planner
+    ports:
+      - "8501:8501"

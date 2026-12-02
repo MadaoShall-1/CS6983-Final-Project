@@ -776,7 +776,7 @@ q = 0.1 和 q = 0.9 各一个分位数 HGB（同样的 10 个输入、原生类�
 - **全新环境检查（2026-11-29）**：从本地仓库 `git clone` 一份（提交里的数据和模型文件逐字节相同：`permits.csv.gz` 的 SHA-256 和 `model_info.json` 记录的一致），再复制还没提交的 `app/` 和文档；用 Python 3.12.7 新建虚拟环境，`pip install --no-cache-dir -r requirements.txt` 从 PyPI 安装（1 分 25 秒，39 个包，`pip check` 无冲突，版本和 `requirements.txt` 一致）。在这个环境里 `app/check_app.py` 全部通过（7 项）；`streamlit run` 启动后在浏览器里打开，核心案例的数字一样，浏览器控制台和服务器日志都没有错误。
 - 用 `-W always` 打开全部警告时，`src/features.py` 第 122、169 行会出 `Pandas4Warning`：`make_input()` 生成的单行输入里，全为空的列是 float 类型，再用字符串 `fillna`，pandas 说以后的版本会报错。默认不显示，在固定的 pandas 3.1.1 下结果正确。要修需要改 `src/features.py` 或 `final_models.make_input()`，这两个文件的 SHA-256 记在 test manifest 里，所以先不改；以后如果升级 pandas，要先处理这一点。
 - 改版后（11.4、11.6）重跑 `app/check_app.py`：7 项全部通过，核心案例数字不变。关掉 “Match the project” 后筛选到 0 条、再放宽到全部 ZIP 和成本档，都正常；桌面和手机宽度下检查过页面。
-- **还没做**：Dockerfile（可选）。
+- Docker 镜像见 11.8。
 
 ### 11.6 页面样式
 
@@ -805,6 +805,20 @@ q = 0.1 和 q = 0.9 各一个分位数 HGB（同样的 10 个输入、原生类�
   模型的 80% 区间（22–358 天）大致从 1–2 轮的快项目一直到 4 轮以上的慢项目。
 - **其他例子**：New × Single Family/Duplex 的审图项目只有 62%（1,977 / 3,192）有轮次，页面会提示占比只能粗看；有轮次的里面 4 轮以上占 63%，典型 255 天。
 - **检查**：`app/check_app.py` 加了一项：用 `planner.round_scenarios` 直接算出核心案例的轮次行，确认占比加起来是 1、典型等待随轮次递增，并且这些行在 Plan review 和 Not sure 的页面上各出现一次、在 STFI 页面上不出现。原来的 7 项和这一项全部通过，核心案例的模型数字不变。浏览器里看过桌面和手机宽度（375 px），柱状图的标签没有被截断；Not sure 时只在审图情景里出现一次；浏览器控制台没有错误。
+
+### 11.8 Docker 镜像（2026-12-01）
+
+项目提交要求使用 Docker，所以原来 “可选” 的 Dockerfile 改成必须项。
+
+- **文件**：`Dockerfile`、`compose.yaml`、`.dockerignore`，都在项目根目录。用法写在 README 的 “Running with Docker”：`docker compose up --build` 后打开 http://localhost:8501；`docker compose run --rm app python app/check_app.py` 在容器里跑核心案例检查。
+- **镜像里有什么**：基础镜像 `python:3.12.7-slim-bookworm`（和本地 `.venv` 同一个 Python 版本，部署模型是用它保存的），按 `requirements.txt` 安装固定版本。`.dockerignore` 用白名单，只放进 `requirements.txt`、`.streamlit/`、`app/`、`src/`、`data/`（原始快照 + 处理后的数据）、`models/`、`reports/`；`.venv`、`.git`、lecture、presentation、proposal、docs 都不进镜像。放进原始快照，是为了让 `src/` 里的脚本在容器里也能重跑。镜像 1.15 GB，大部分是 Python 包。
+- **运行设置**：以普通用户 `planner` 运行，`/app` 归它所有（脚本可以写输出）。`.streamlit/config.toml` 绑定 localhost，容器里用命令行参数改成 `0.0.0.0`，端口 8501。另外三项：`browser.serverAddress=localhost`（这本来就是 Streamlit 的默认值；不设的话日志会去查并打印本机的公网 IP）；不监视文件改动（镜像里的代码不会变）；`TZ=America/Los_Angeles`（容器默认是 UTC，西雅图晚上 4 点以后表单的默认受理日期会变成第二天）。健康检查用 Streamlit 的 `/_stcore/health`（镜像里没有 curl，用 Python 请求）。
+- **检查**（Windows，Docker Desktop 28.5，linux/amd64）：
+  - 构建约 1 分钟（安装依赖 34 秒）；容器启动几秒后健康检查通过。
+  - 容器里 `app/check_app.py` 8 项全部通过（约 15 秒），数字和本地一样：审图 89 天、22–358 天；STFI 1.5 天、0–18 天。`docker run` 和 `docker compose run` 两种方式都试过。
+  - 镜像里原始快照、`permits.csv.gz`、部署模型的 SHA-256 和 `snapshot_info.json`、`model_info.json` 里记录的一致；`src/check_dataset.py` 在容器里正常跑完。
+  - 浏览器打开容器里的 app：核心案例数字一致，默认受理日期是西雅图当天，浏览器控制台没有错误。
+- **在 Linux 上重跑 `src/clean.py`**：计数检查都通过，得到的表和提交的一样（148,111 行 × 54 列），只有 5 个 `LogCost` 在最后一位不同（例：4.708318901195369 和 4.70831890119537，Windows 和 Linux 数学库的 `log10` 舍入不同）。但文件的 SHA-256 不同：提交的文件是在 Windows 上写的，pandas 的 `to_csv` 用系统换行符（CRLF），Linux 上是 LF。镜像用的是提交的文件，所以 app 和模型不受影响；要在别的系统上逐字节复现，需要写文件时固定换行符。`src/clean.py` 的 SHA-256 记在 test manifest 里，所以没有改。
 
 ## 12. 审查轮次：审图的时间花在哪里，能不能预测（2026-11-30）
 

@@ -22,7 +22,7 @@ Data: City of Seattle Building Permits (dataset `76t5-zqzr`), a frozen
 | 2 Feature selection | Which inputs the model may use (validation only) | Done: 10 inputs frozen |
 | 3 Model comparison and tuning | Baselines and five model families (validation only) | Done: gradient boosting chosen |
 | 4 Intervals, same-day probability, test | 80% interval, same-day classifier, single test run, deployed model | Done |
-| 5 App | Streamlit form, estimate, similar permits, historical views | Done: core case checked in a fresh environment |
+| 5 App | Streamlit form, estimate, similar permits, historical views, Docker image | Done: core case checked in a fresh environment and in Docker |
 | 6 Freeze and presentation | Code freeze, number checks, slides, rehearsal | Not started |
 | 7 Final report | Draft, peer review, AI-use disclosure | Not started |
 
@@ -279,6 +279,47 @@ ZIP 98122, applied in July:
   over the same-group share.** Among the 10% of permits with the highest
   predicted chance, about a third (33%) were actually issued the same day.
 
+## Running with Docker
+
+The image holds the app and everything the scripts in `src/` need: the frozen snapshot, the
+processed data, the deployed model and `reports/`. It uses Python 3.12.7 and the versions pinned in
+`requirements.txt`, so nothing needs to be installed except Docker (Docker Desktop must be running).
+The commands are the same in PowerShell, on macOS and on Linux.
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:8501. Ctrl+C stops the app; `docker compose down` removes the container.
+Without Compose:
+
+```bash
+docker build -t permit-planner .
+docker run --rm -p 8501:8501 permit-planner
+```
+
+To check the app in the container without a browser (about 15 s; exit code 0 means all checks
+passed):
+
+```bash
+docker compose run --rm app python app/check_app.py
+```
+
+Any script in `src/` runs the same way, e.g. `docker compose run --rm app python src/check_dataset.py`.
+What a script writes stays in that container, which `--rm` deletes afterwards. The image always
+keeps the committed files.
+
+- The container runs on Seattle time (`TZ=America/Los_Angeles`), so the form's default acceptance
+  date is today's date in Seattle.
+- Checked on 2026-12-01 (Windows, Docker Desktop 28.5, linux/amd64): the image builds in about a
+  minute and is 1.15 GB. `app/check_app.py` passes in the container with the same numbers as
+  outside it. The SHA-256 of the snapshot, `permits.csv.gz` and the model match the recorded values.
+- Re-running `src/clean.py` in the container gives the same table (148,111 rows × 54 columns), but
+  the new `permits.csv.gz` has a different SHA-256. The committed file was written on Windows, where
+  pandas ends lines with CRLF. Also, 5 `LogCost` values differ in the last digit (`log10` rounding in
+  a different math library). The image uses the committed file, so the app and the model are not
+  affected (log section 11.8).
+
 ## Running the app
 
 ```powershell
@@ -424,6 +465,7 @@ be run again (`clean.py` stops if the snapshot's SHA-256 changes).
 | `app/streamlit_app.py` | Phase 5 Streamlit app (page layout) |
 | `app/planner.py` | App helpers without Streamlit: estimate, similar permits, historical tables, test-run numbers |
 | `app/check_app.py` | Runs the app headless on the core case, compares it with `models/model_info.json` and checks the review-rounds breakdown |
+| `Dockerfile`, `compose.yaml`, `.dockerignore` | Docker image of the app and the scripts (see Running with Docker) |
 | `models/` | Deployed bundle `permit_planner.joblib` (point model, quantile models + CQR offsets, same-day classifier, fitted preprocessing) and `model_info.json` |
 | `docs/data_dictionary.md` | Field definitions, processed columns, model outputs |
 | `docs/lecture_methods_for_data_processing.md` | Course methods (lecture + page) for each processing step |
