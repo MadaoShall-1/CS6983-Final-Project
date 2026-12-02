@@ -285,6 +285,12 @@ ZIP 98122, applied in July:
 .venv\Scripts\streamlit run app\streamlit_app.py
 ```
 
+On macOS:
+
+```bash
+.venv/bin/streamlit run app/streamlit_app.py
+```
+
 It opens at http://localhost:8501 with two tabs:
 
 - **Estimate**: the form (permit type, building use, cost or "I don't know", ZIP, expected
@@ -314,6 +320,8 @@ To check the app without a browser (about 20 s):
 .venv\Scripts\python app\check_app.py
 ```
 
+On macOS: `.venv/bin/python app/check_app.py`.
+
 It fills in the core case ($30,000 single-family addition/alteration, ZIP 98122, accepted
 2026-07-15) for each review path, with the cost known and not known. It then compares what the
 page shows with the example predictions in `models/model_info.json`. It also checks the
@@ -341,6 +349,27 @@ F.predict(bundle, row)     # pred_days, lower_80, upper_80 (whole days), p_same_
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
+
+## Setup (macOS, Python 3.12)
+
+With Python 3.12 installed (for example `brew install python@3.12`):
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Without Python 3.12, [uv](https://docs.astral.sh/uv/) can fetch it:
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+```
+
+Use 3.12 rather than a newer Python: the pinned versions and the saved model in `models/` were made
+with it. On macOS the commands below are the same with `.venv/bin/python` and `/` in paths
+(e.g. `.venv/bin/python src/clean.py`). On 2026-12-01 `app/check_app.py` passed on macOS (Apple
+silicon) with the uv setup.
 
 ## Reproduce
 
