@@ -140,7 +140,7 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 
 ## 7. App 计划（阶段 5 重写）
 
-> 2026-11-29 已按这个计划写好：`app/streamlit_app.py`（页面）+ `app/planner.py`（辅助函数）。实际规则和与计划不同的地方（不列 Curb Cut 和 “其他 ZIP”；等待分布用标明范围的区间代替 log1p 轴直方图）见 `docs/data_investigation_log.md` 第 11 节。2026-11-29 组内决定删掉第 3 个 tab（Model & data notes），评估结果放进 slides 和报告，页面底部只留数据日期、样本量、来源和局限；Explore 默认跟随 Estimate 里的项目；加了主题、许可证时间线和相似许可证的分布图（日志 11.4、11.6）。2026-11-30 审图卡片加了 “按审查轮次拆开” 的一块（日志 11.7）。
+> 2026-11-29 已按这个计划写好：`app/streamlit_app.py`（页面）+ `app/planner.py`（辅助函数）。实际规则和与计划不同的地方（不列 Curb Cut 和 “其他 ZIP”；等待分布用标明范围的区间代替 log1p 轴直方图）见 `docs/data_investigation_log.md` 第 11 节。2026-11-29 组内决定删掉第 3 个 tab（Model & data notes），评估结果放进 slides 和报告，页面底部只留数据日期、样本量、来源和局限；Explore 默认跟随 Estimate 里的项目；加了主题、许可证时间线和相似许可证的分布图（日志 11.4、11.6）。2026-11-30 审图卡片加了 “按审查轮次拆开” 的一块（日志 11.7）。2026-12-01 加了 Docker 镜像（项目提交要求，日志 11.8）。
 
 页面 / tab：
 1. **Estimate**：表单（项目类型、用途、费用或 “不知道”、ZIP、申请日期、审查路径：Plan review / STFI / 不确定，正好对应冻结的输入）→ 预测天数、80% 预测区间、当天签发概率（若用两阶段）、相似已签发项目（数量、中位数、IQR）
@@ -157,6 +157,7 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 - 审图的区间按审查轮次拆开：相似项目里 1 / 2 / 3 / 4 轮以上各占多少、各自的典型等待和中间一半（核心案例 2 轮 57 天、3 轮 104 天、4 轮以上 213 天）。轮次是审查后才有的字段，只用来描述历史，不是模型输入；轮次预测头不降 MAE，所以模型不变（日志 11.7、第 12 节）
 - 图表不扭曲坐标轴，对数轴要标注；每张图有 tooltip，并在旁边附数据表
 - `.claude/launch.json` 和 `.streamlit/config.toml` 按 `app/streamlit_app.py` 配置
+- **提交要求使用 Docker**：`Dockerfile` + `compose.yaml` + `.dockerignore`（白名单）；`docker compose up --build` 启动 app，容器里能跑 `app/check_app.py` 和 `src/` 的脚本（日志 11.8）
 
 ## 8. 工程约定
 
@@ -164,6 +165,7 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
   ```
   Final Project/
     agent.md  README.md  requirements.txt
+    Dockerfile  compose.yaml  .dockerignore   # Docker 镜像（提交要求；日志 11.8）
     data/raw/snapshot_2026-11-18/   # 冻结快照 + snapshot_info.json
     data/processed/                 # permits.csv.gz、issuance_audit.csv、clean_summary.json；review_rounds.csv.gz（审查轮次，只给 app 描述用）
     src/   config.py  features.py  clean.py  check_dataset.py  evaluation.py
@@ -199,7 +201,10 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
   .venv/Scripts/python src/build_review_rounds.py   # 约 5 秒，写 data/processed/review_rounds.csv.gz（app 的轮次拆分）
   .venv/Scripts/streamlit run app/streamlit_app.py  # app，http://localhost:8501
   .venv/Scripts/python app/check_app.py             # 约 20 秒，不开浏览器跑 app，核心案例和 model_info.json 逐项比较，并检查轮次拆分
+  docker compose up --build                         # Docker：构建镜像并启动 app，http://localhost:8501（需要先开 Docker Desktop）
+  docker compose run --rm app python app/check_app.py   # Docker：在容器里跑核心案例检查（约 15 秒）；src/ 的脚本同样用法
   ```
+- 在 Linux（容器）里重跑 `src/clean.py` 得到的表一样，但 `permits.csv.gz` 的 SHA-256 不同（Windows 写的是 CRLF 换行；5 个 `LogCost` 最后一位舍入不同）。镜像用提交的文件（日志 11.8）
 - 读清洗后的数据一律用 `features.load_permits()`（CSV 不保存类型；直接 `read_csv` 会把 ZIP 读成浮点数）
 - 特征只在 `src/features.py` 里定义，训练和 app 共用，保证一致
 - 固定 `random_state=42`；切分以列（`split_time`、`split_random`）保存在处理后的数据里，组内共用
@@ -243,11 +248,13 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 - **2026-11-19** **阶段 4 完成**（日志第 10 节）：80% 区间（jitter 分位数 HGB + 按审查路径的整天 CQR）、当天签发分类器；看 test 前写定方案并演练；test 只跑一次：HGB MAE 52.7（B3 55.4、B2 69.1），区间覆盖率 83.9%、平均宽 232 天，分类器 AUC 0.87；部署模型保存在 `models/`
 - **2026-11-29** **阶段 5 app 写好**（日志第 11 节）：`app/streamlit_app.py` + `app/planner.py`，三个 tab（估计 / 历史 / 模型说明）；核心案例和 `model_info.json` 一致；样本少于 30 条不给模型估计；相似许可证 = 近期窗口的 B3 查表、同一项目只算一次；说明里的数字从 `reports/final/` 读取。全新环境检查通过：全新克隆 + 新虚拟环境（`pip install -r requirements.txt`），`app/check_app.py` 全部通过
 - **2026-11-30** 审查轮次（日志第 12 节，`src/analyze_review_cycles.py`）：核心场景审图的时间 52% 在申请人改图、39% 在 City 审查；轮次预测头（HGB classifier + stacking）比类别比例有信息，但不降 MAE（val 审图 89.8 vs 88.4），真实轮次（泄漏）能降到 76.3。模型不变；app 的审图卡片按轮次拆开区间（日志 11.7，`src/build_review_rounds.py` → `data/processed/review_rounds.csv.gz`），`app/check_app.py` 加了对应检查并通过
+- **2026-12-01** 拉取组员的 PR #3（横幅不被 Streamlit 工具栏挡住；README 加 macOS 安装说明）
+- **2026-12-01** **Docker 镜像**（提交要求；日志 11.8）：`Dockerfile`（`python:3.12.7-slim-bookworm`、普通用户、健康检查、西雅图时区）+ `compose.yaml` + `.dockerignore`（白名单：app、src、data、models、reports、`.streamlit`）。镜像 1.15 GB；容器里 `app/check_app.py` 8 项全部通过，快照、处理后数据和模型的 SHA-256 与记录一致，浏览器里核心案例数字一致
 
 ## 12. 下一步
 
 阶段和任务清单见 `docs/project_schedule.md`。
 
 1. **阶段 1 收尾**：组员 review `src/clean.py` 和 `src/features.py`
-2. **阶段 5 收尾**：组员试用 app；可选 Dockerfile
+2. **阶段 5 收尾**：组员试用 app（Docker 镜像已完成）；最好有一位组员在 macOS（Apple silicon）上跑一次 `docker compose up --build`
 3. 阶段 6 冻结与展示准备（核对 app 里的数字、slides、彩排）→ 阶段 7 期末报告

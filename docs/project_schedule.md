@@ -94,7 +94,7 @@
 - [x] 按 `requirements.txt` 在全新环境安装并跑通核心案例：$30,000 地下室卫生间、Residential、ZIP 98122、7 月申请。→ 全新克隆 + 新虚拟环境，`app/check_app.py` 全部通过（日志 11.5）。
 - [x] 审图的区间按审查轮次拆开：相似项目里 1 / 2 / 3 / 4 轮以上各自的占比、典型等待和中间一半；轮次只作描述，不是模型输入（日志 11.7）。轮次预测头试过，不降 MAE，模型不变（日志第 12 节）。`app/check_app.py` 加了对应检查。
 - [ ] 组员试用 app，收集文案和布局的反馈。
-- [ ] 可选：Dockerfile（Week 11 demo）。
+- [x] Dockerfile（项目提交要求使用 Docker，不再是可选项）：`Dockerfile` + `compose.yaml` + `.dockerignore`；容器里 `app/check_app.py` 全部通过（日志 11.8）。
 
 ### 阶段 6　冻结与展示准备
 
@@ -125,4 +125,4 @@
 
 **必须保留**：清洗、B0–B2 baselines、随机森林 + HGB、分位数 + CQR 区间、app 的估计 + 相似许可证、test 只跑一次。
 
-**按这个顺序砍**：Docker → stacking / hurdle → kNN → TF-IDF（保留审查路径标记）→ 分组校准的区间 → 关联规则和聚类的 EDA。
+**按这个顺序砍**：stacking / hurdle → kNN → TF-IDF（保留审查路径标记）→ 分组校准的区间 → 关联规则和聚类的 EDA。
