@@ -3,9 +3,9 @@
 gatherUsageStats = false
 
 [server]
-# Only reachable from this computer. For Docker or a shared demo, run with
-#   streamlit run app/streamlit_app.py --server.address 0.0.0.0
-address = "localhost"
+# server.address is deliberately not set: Streamlit Community Cloud reads this file, and an app bound
+# to localhost could not be reached there. To keep a local run reachable from this computer only:
+#   streamlit run app/streamlit_app.py --server.address localhost
 
 [client]
 # Hide the developer menu and the Deploy button (cleaner for users and the demo).
