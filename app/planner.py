@@ -140,6 +140,13 @@ def fmt_days(days: float) -> str:
     return f"{int(round(days)):,} days"
 
 
+def fmt_range(lo: float, hi: float) -> str:
+    """'16–34 days', '0–5 days', '0.5–3 days': both ends in fmt_days style, with one unit."""
+    def num(d):
+        return f"{round(d, 1):g}" if d < 10 else f"{int(round(d)):,}"
+    return f"{num(lo)}–{num(hi)} days"
+
+
 def fmt_pct(x: float) -> str:
     if x == 0:
         return "0%"
@@ -232,18 +239,15 @@ def round_scenarios(issued: pd.DataFrame) -> dict:
             "enough": True, "rows": rows}
 
 
-def round_lines(rs: dict) -> list:
-    """One line per round count, as shown on the page (also used by app/check_app.py)."""
-    lines = []
+def round_cells(rs: dict) -> list:
+    """Display text per round count, as shown in the page's table (also used by app/check_app.py)."""
+    cells = []
     for row in rs["rows"]:
-        line = f"**{row['Rounds']}** ({fmt_pct(row['Share'])} of projects)"
-        if np.isfinite(row["Median wait"]):
-            line += (f": typically {fmt_days(row['Median wait'])}; half took "
-                     f"{fmt_days(row['25th pct'])} to {fmt_days(row['75th pct'])}")
-        else:
-            line += ": too few projects for a typical wait"
-        lines.append(line)
-    return lines
+        known = np.isfinite(row["Median wait"])
+        cells.append({"rounds": row["Rounds"], "share": fmt_pct(row["Share"]), "share_value": float(row["Share"]),
+                      "typical": fmt_days(row["Median wait"]) if known else "Too few projects",
+                      "half": fmt_range(row["25th pct"], row["75th pct"]) if known else ""})
+    return cells
 
 
 def example_rows(issued: pd.DataFrame, cost, zip_code: str, n: int = 20) -> pd.DataFrame:

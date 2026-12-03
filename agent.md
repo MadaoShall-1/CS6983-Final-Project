@@ -140,7 +140,7 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 
 ## 7. App 计划（阶段 5 重写）
 
-> 2026-11-29 已按这个计划写好：`app/streamlit_app.py`（页面）+ `app/planner.py`（辅助函数）。实际规则和与计划不同的地方（不列 Curb Cut 和 “其他 ZIP”；等待分布用标明范围的区间代替 log1p 轴直方图）见 `docs/data_investigation_log.md` 第 11 节。2026-11-29 组内决定删掉第 3 个 tab（Model & data notes），评估结果放进 slides 和报告，页面底部只留数据日期、样本量、来源和局限；Explore 默认跟随 Estimate 里的项目；加了主题、许可证时间线和相似许可证的分布图（日志 11.4、11.6）。2026-11-30 审图卡片加了 “按审查轮次拆开” 的一块（日志 11.7）。2026-12-01 加了 Docker 镜像（项目提交要求，日志 11.8）。
+> 2026-11-29 已按这个计划写好：`app/streamlit_app.py`（页面）+ `app/planner.py`（辅助函数）。实际规则和与计划不同的地方（不列 Curb Cut 和 “其他 ZIP”；等待分布用标明范围的区间代替 log1p 轴直方图）见 `docs/data_investigation_log.md` 第 11 节。2026-11-29 组内决定删掉第 3 个 tab（Model & data notes），评估结果放进 slides 和报告，页面底部只留数据日期、样本量、来源和局限；Explore 默认跟随 Estimate 里的项目；加了主题、许可证时间线和相似许可证的分布图（日志 11.4、11.6）。2026-11-30 审图卡片加了 “按审查轮次拆开” 的一块（日志 11.7）。2026-12-01 加了 Docker 镜像（项目提交要求，日志 11.8）。2026-12-02 界面重新设计：衬线标题、估计做成结果顶部的标题、审查轮次改成带横条的表（日志 11.9）。
 
 页面 / tab：
 1. **Estimate**：表单（项目类型、用途、费用或 “不知道”、ZIP、申请日期、审查路径：Plan review / STFI / 不确定，正好对应冻结的输入）→ 预测天数、80% 预测区间、当天签发概率（若用两阶段）、相似已签发项目（数量、中位数、IQR）
@@ -250,6 +250,7 @@ Shuhuan Ye、Junzhe Xu、Qi Zhou、Songze Zhu。
 - **2026-11-30** 审查轮次（日志第 12 节，`src/analyze_review_cycles.py`）：核心场景审图的时间 52% 在申请人改图、39% 在 City 审查；轮次预测头（HGB classifier + stacking）比类别比例有信息，但不降 MAE（val 审图 89.8 vs 88.4），真实轮次（泄漏）能降到 76.3。模型不变；app 的审图卡片按轮次拆开区间（日志 11.7，`src/build_review_rounds.py` → `data/processed/review_rounds.csv.gz`），`app/check_app.py` 加了对应检查并通过
 - **2026-12-01** 拉取组员的 PR #3（横幅不被 Streamlit 工具栏挡住；README 加 macOS 安装说明）
 - **2026-12-01** **Docker 镜像**（提交要求；日志 11.8）：`Dockerfile`（`python:3.12.7-slim-bookworm`、普通用户、健康检查、西雅图时区）+ `compose.yaml` + `.dockerignore`（白名单：app、src、data、models、reports、`.streamlit`）。镜像 1.15 GB；容器里 `app/check_app.py` 8 项全部通过，快照、处理后数据和模型的 SHA-256 与记录一致，浏览器里核心案例数字一致
+- **2026-12-02** **界面重新设计**（日志 11.9）：只改外观，数字和规则不变。标题用 Source Serif（Streamlit 自带，离线可用），暖白底 + 白卡片；结果顶部直接写 “Typically issued around …”；审查轮次改成带行内横条的表（`planner.round_cells`、`fmt_range`）；相似许可证改成 “标签 — 数字” 行；说明文字去掉 Streamlit 默认的 60% 透明度；手机上数字块改成紧凑行。`app/check_app.py` 8 项通过；slides 里的 app 截图需要重截
 
 ## 12. 下一步
 
