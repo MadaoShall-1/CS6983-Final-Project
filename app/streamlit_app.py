@@ -13,8 +13,9 @@ Below both: data date, sample counts, source and limits. Model evaluation tables
 slides and the report, not in the app. Logic lives in app/planner.py; this file only lays out the
 page. Theme colors and fonts are in .streamlit/config.toml; the page's own styles are in CSS below.
 """
-from datetime import date
+from datetime import date, datetime
 from html import escape
+from zoneinfo import ZoneInfo
 
 import altair as alt
 import pandas as pd
@@ -438,7 +439,10 @@ with tab_est:
             cost = None if cost_unknown else float(cost_value)
             zip_code = st.selectbox("ZIP code", opts["zips"], index=opts["zips"].index("98122"),
                                     help="Seattle ZIP codes with at least 30 past permits in the training data.")
-            accepted = st.date_input("Expected acceptance date", value="today", min_value=date(2024, 1, 1),
+            # Today in Seattle, not in the server's time zone (hosted servers usually run on UTC, which is
+            # already tomorrow on a Seattle evening).
+            today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+            accepted = st.date_input("Expected acceptance date", value=today, min_value=date(2024, 1, 1),
                                      max_value=date(2028, 12, 31),
                                      help="The day SDCI accepts the application as complete. Pre-screening and "
                                           "fixing an incomplete submittal come before this and are not counted.")

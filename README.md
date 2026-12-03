@@ -332,6 +332,9 @@ On macOS:
 .venv/bin/streamlit run app/streamlit_app.py
 ```
 
+To keep it reachable from this computer only, add `--server.address localhost`. The address is not
+set in `.streamlit/config.toml`, because Streamlit Community Cloud reads that file too.
+
 It opens at http://localhost:8501 with two tabs:
 
 - **Estimate**: the form (permit type, building use, cost or "I don't know", ZIP, expected
