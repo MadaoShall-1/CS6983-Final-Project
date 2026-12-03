@@ -335,15 +335,16 @@ On macOS:
 It opens at http://localhost:8501 with two tabs:
 
 - **Estimate**: the form (permit type, building use, cost or "I don't know", ZIP, expected
-  acceptance date, review path: plan review / STFI / not sure). It shows a timeline of the likely
-  issue date (80% range and typical date), the model's typical wait, the 80% range and the chance
+  acceptance date, review path: plan review / STFI / not sure). The results open with the estimate
+  as a headline ("Typically issued around Mar 1, 2027", with the 80% range in dates) and a timeline
+  of the likely issue date. Below that come the model's typical wait, the 80% range and the chance
   of same-day issue.
   - Below that are similar past permits: the type × use × review path lookup on applications
     accepted 2021-01 to 2025-06, with each project counted once. They come with their wait
     distribution and the share of similar applications that were never issued or are still in review.
   - "Not sure" shows the STFI and plan-review cases on one timeline.
-  - Plan-review cards also split the wide range by rounds of review. For the similar projects,
-    they show the share that needed 1, 2, 3 or 4+ rounds and each group's typical wait. In the
+  - Plan-review cards also split the wide range by rounds of review. A table shows, for the
+    similar projects, the share that needed 1, 2, 3 or 4+ rounds and each group's typical wait. In the
     core case that is 2 rounds 57 days, 3 rounds 104 days and 4+ rounds 213 days. Rounds are known
     only after review, so they describe past permits and are not a model input (log sections 11.7, 12).
   - When the training data has fewer than 30 permits of the same type × use × review path, the

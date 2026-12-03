@@ -50,19 +50,24 @@ def expected(path: str, cost_unknown: bool) -> list:
 
 
 def expected_rounds() -> list:
-    """Round lines for the core case, computed straight from planner (not from the page)."""
+    """Table rows for the core case, computed straight from planner (not from the page):
+    one list of cell texts per round count (rounds, share, typical wait, middle half)."""
     s = P.similar_permits(P.load_history(), P.load_model(), "Addition/Alteration", "Single Family/Duplex",
                           "plan review")
     rs = P.round_scenarios(s["issued"])
     shares = sum(r["Share"] for r in rs["rows"])
     medians = [r["Median wait"] for r in rs["rows"] if r["Median wait"] == r["Median wait"]]
     assert rs["enough"] and abs(shares - 1) < 1e-9 and medians == sorted(medians), rs
-    return P.round_lines(rs)
+    return [[c["rounds"], c["share"], c["typical"], c["half"]] for c in P.round_cells(rs)]
 
 
-def rounds_shown(at: AppTest, lines: list) -> int:
-    """How many times the page shows the full list of round lines."""
-    return sum(all(line in m.value for line in lines) for m in at.markdown)
+def rounds_shown(at: AppTest, rows: list) -> int:
+    """How many times the page shows the review-rounds table with every expected cell, in row order."""
+    def has(text):
+        cells = [f">{cell}<" for row in rows for cell in row if cell]
+        pos = [text.find(cell) for cell in cells]
+        return all(p >= 0 for p in pos) and pos == sorted(pos)
+    return sum(has(m.value) for m in at.markdown)
 
 
 def main() -> int:
@@ -91,7 +96,7 @@ def main() -> int:
             if not ok:
                 print("     expected", want)
     print("OK   review-rounds breakdown (plan review, core case): " + " | ".join(
-        line.replace("**", "") for line in lines))
+        f"{rounds} {share}: typically {typical}, middle half {half}" for rounds, share, typical, half in lines))
     at = run("plan review", False)
     n_tabs, n_tables = len(at.tabs), len(at.dataframe)
     ok = n_tabs == 2 and n_tables >= 4   # Estimate: similar permits; Explore: bands, years, permits
