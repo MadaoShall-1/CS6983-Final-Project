@@ -1,0 +1,121 @@
+\section{Exploratory Analysis}
+\label{sec:eda}
+
+The numbers in this section are for all 139,178 issued permits unless stated
+otherwise. Each finding ends with what it meant for the model.
+
+\subsection{A skewed target with many same-day permits}
+
+The wait is extremely right-skewed (\cref{fig:wait-hist}): median 33 days, mean
+96.8, 90th percentile 254, 95th percentile 384 and maximum 6,226 days, with
+31.4\% of permits issued on the day of acceptance. The skewness is 6.95 on the
+raw scale and $-0.13$ after $\log(1+y)$.
+
+\emph{Consequence.} A model trained to minimise squared error would chase the
+few very long waits. We score models by MAE, which rewards predicting the
+conditional median, and train the tree models directly with absolute-error
+loss. Long waits are real and matter most to users, so we kept them.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{wait_distribution.pdf}
+  \caption{Wait from acceptance to issue, all 139,178 issued permits, in
+    labelled bands. Median 33 days; 31.4\% issued the same day.}
+  \label{fig:wait-hist}
+\end{figure}
+
+\subsection{Waits changed in 2020}
+
+Before 2020, about 37\% of permits were issued on the day of acceptance and the
+median wait was about 39 days. From 2021 on, the same-day share was about 10\%
+and the median 55 to 61 days (\cref{fig:by-year}). 2020 sits in between.
+
+\emph{Consequence.} We added an \code{Era} feature ($\le$2019 / 2020 / 2021+)
+and used a chronological split. We also tested the start of the training
+window (\cref{sec:methods}): models with the era feature do best when trained
+from 2015, while lookups that cannot separate eras do better on recent data
+only.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{by_year.pdf}
+  \caption{Median wait and same-day share by year of acceptance (issued
+    permits, 2015--2025). Recent years are partly censored
+    (\cref{sec:eda-censoring}).}
+  \label{fig:by-year}
+\end{figure}
+
+\subsection{Recent applications are not finished yet}
+\label{sec:eda-censoring}
+
+Of the permits accepted from 2018 to 2022 and eventually issued, 62.3\% were
+issued within 90 days, 77.0\% within 180 days, 91.1\% within a year, 95.4\%
+within 540 days and 98.9\% within three years. Recent years are therefore
+right-censored: in 2025, 89.0\% of accepted applications had been issued by the
+snapshot date, and in 2026 only 67.0\%.
+
+\emph{Consequence.} We only label applications with enough follow-up, which is
+why applications accepted after 2025-06 are excluded. The second half of the
+test year still has only 505 to 685 days of follow-up, which makes the test
+results somewhat optimistic (\cref{sec:results}).
+
+\subsection{A blank cost is not \$0}
+
+The estimated cost is missing for 8.3\% of applications and zero for 1.4\%.
+Missing costs disappear after 2019, so our first reading was that SDCI started
+to record uncollected costs as \$0. This was wrong. When we split by permit
+type and era (\cref{tab:cost}), the share of zeros stays about the same, and
+the old blanks turn into positive costs. A blank meant ``not recorded at the
+time''; zero is a separate code used in both eras. The two also behave
+differently: among demolition permits issued in 2015--2018, the median wait was
+112 days with a blank cost and 300 days with a zero cost.
+
+\emph{Consequence.} Cost enters the model as a three-state \code{CostStatus}
+(positive / zero / not recorded) plus $\log_{10}$ of the cost when it is
+positive. The lesson is general: a share that changes over time should be split
+by the key variables before drawing a conclusion about why data is missing.
+
+\begin{table}[ht]
+  \centering
+  \caption{Estimated cost by permit type and era (applications accepted from
+    2015). Blanks before 2019 became positive costs, not zeros.}
+  \label{tab:cost}
+  \small
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    Type & Era & Blank & Zero & Positive \\
+    \midrule
+    Demolition          & 2015--18 & 79.8\% & 18.4\% & 1.8\% \\
+                        & 2019+    & 0\%    & 20.8\% & 79.2\% \\
+    Tenant Improvement  & 2015--18 & 79.5\% & 2.3\%  & 18.2\% \\
+                        & 2019+    & 0\%    & 0.5\%  & 99.5\% \\
+    Addition/Alteration & 2015--18 & 0.9\%  & 0.1\%  & 99.0\% \\
+                        & 2019+    & 0\%    & 0.2\%  & 99.8\% \\
+    \bottomrule
+  \end{tabular}
+  % Source: docs/data_investigation_log.md section 2.3
+\end{table}
+
+\subsection{The description carries the review path}
+
+The description is a short free text (median 15 words). Two phrases stand out:
+52,894 rows mention STFI or ``subject to field inspection'' and 88,687 mention
+``per plan''. In the training data, permits whose description contains the STFI
+phrases had a median wait of 0 days, against 94 days for the rest.
+
+\emph{Consequence.} These two phrases give the review path, which became the
+most important input (\cref{sec:methods}). In the app, the homeowner chooses
+the review path directly instead of writing a description.
+
+\subsection{Several permits per project}
+
+The same address often has several permits accepted on the same day: 5,657
+address-and-day groups have two or more permits (12,484 rows, up to 35 permits
+in one group).
+They are different permits, so we kept them, and we linked them with a
+\code{ProjectGroup} key.
+
+\emph{Consequence.} A random split would put permits of one project in both
+training and test data. With the chronological split, a project falls on one
+side. Cross-validation and the bootstrap are grouped by project, and the app
+counts each project once among similar permits.

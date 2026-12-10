@@ -1,0 +1,41 @@
+\section{Background}
+\label{sec:background}
+
+\subsection{How a Seattle building permit is issued}
+
+For an addition or alteration, an applicant first completes an online
+pre-application, may attend a pre-submittal conference, and uploads the plans.
+SDCI may screen the application and then holds an electronic intake
+appointment, at which most of the fees are due \citep{sdci_addalt}. The
+dataset's \code{AppliedDate} is ``the date SDCI accepted the application as a
+complete submittal'' \citep{seattle_permits}; our wait starts on that date and
+ends on \code{IssuedDate}.
+
+After acceptance, a project follows one of two review paths.
+\begin{itemize}
+  \item \textbf{Subject-to-Field-Inspection (STFI).} Simple projects that do
+    not need extensive plan review, such as one-story ground-level additions
+    to a house of up to 750 square feet or non-structural interior tenant
+    improvements of up to 4,500 square feet, can apply for an STFI permit.
+    SDCI checks that the project qualifies and meets the land use code,
+    typically within a few working days, and the inspector checks the
+    building code on site \citep{sdci_tip316,sdci_stfi}.
+  \item \textbf{Plan review.} Reviewers check the plans and send corrections;
+    the applicant answers each comment and uploads a corrected plan set, and a
+    project may need several correction rounds
+    \citep{sdci_addalt,sdci_respond}.
+\end{itemize}
+In our data the two paths behave very differently: in the core case
+(\cref{sec:results}), the median STFI permit is issued 1 day after acceptance
+and the median plan-review permit after 91 days. The review path turns out to
+be the most important model input (\cref{sec:methods}).
+
+\subsection{What applicants can already find}
+
+SDCI publishes permit performance dashboards with the number of days from
+intake to issue and its goals for days in City control \citep{sdci_performance},
+and a timeline tool that shows, for an existing permit, when it was with the
+City and when it was with the applicant \citep{sdci_timeline}. These tools
+describe permits overall or permits that already exist. None of them gives an
+estimate for a specific project \emph{before} the application is filed, with a
+range and the history of similar permits. That gap is what our app fills.

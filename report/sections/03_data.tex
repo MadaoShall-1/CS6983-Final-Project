@@ -1,0 +1,90 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Source and snapshot}
+
+We use the City of Seattle's Building Permits dataset (\code{76t5-zqzr}),
+published by SDCI on the City's open data portal and updated daily
+\citep{seattle_permits}. Each row is one permit, with its type, use, address,
+ZIP code and coordinates, estimated cost, free-text description, dates and
+status. Because the live dataset changes every day, we froze a full snapshot on
+2026-11-18: 194,330 rows and 41 columns, with rows last updated on 2026-11-17.
+Its SHA-256 is recorded next to the file, and the cleaning script checks it on
+every run, so every number in this report comes from the same data.
+
+\subsection{Understanding the fields before using them}
+
+A first version of our model was trained before we had read the official field
+definitions. We withdrew it and started again from the definitions, which
+changed three things.
+\begin{itemize}
+  \item \code{AppliedDate} is the date SDCI accepted a \emph{complete}
+    application, not the date of first submission. This fixed the target.
+  \item The description and the estimated cost are, by the City's own
+    definition, the best information to date and subject to change before
+    issue. An issued permit shows their final version.
+  \item Many fields are filled in only during or after review: zoning,
+    standard plan, dwelling unit type, contractor, review durations, the
+    number of review cycles, the ready-to-issue date and the current status.
+\end{itemize}
+
+To check timing directly, we compared our snapshot with an earlier one taken 18
+days before (2026-10-31) and measured how often each field is filled at each
+review stage. Zoning, standard plan, dwelling unit type and parent permit
+number were 0\% filled for permits still in intake or review. Type, use, ZIP,
+coordinates, cost and description were filled at acceptance. Among the 8,998
+permits still in review on 10-31, only 13 (0.14\%) changed their review-path
+keywords in the description over the 18 days, and 1.9\% of newly accepted
+permits changed their cost, a few of them by a lot (for example from \$80,000
+to \$489,000). We therefore allowed only fields known at acceptance as model
+inputs, and used the review-duration fields only to explain where time goes
+(\cref{sec:results}).
+
+\subsection{Cleaning}
+
+Cleaning removed rows that cannot define a wait: 46,204 rows without a valid
+acceptance date (including 21 placeholder dates in 1900) and 15 rows issued
+before they were accepted. This left 148,111 applications: 139,178 issued, 4,310
+terminated (mostly canceled or withdrawn) and 4,623 still open. SDCI sometimes
+adds text to the description after the outcome, such as ``closed as
+incomplete''. We removed this text with fixed rules before building any text
+feature; it affected 8,871 issued rows. Other fixes were deterministic: a
+misspelled permit type (``Tenant Improvment'', 4,889 rows), missing or
+``NONE'' types filled from a mapped type column, and missing use and housing
+category recorded as their own levels. Steps that learn from data, such as
+filling missing ZIP codes and pooling rare categories, are left to training
+time and fitted on training rows only (\cref{sec:methods}).
+
+\subsection{Target and data splits}
+
+The target is \code{wait\_days}, the issue date minus the acceptance date, for
+issued permits. Applications that are still open are missing not at random:
+the longer an application takes, the more likely it is still open. We did not
+impute their waits. The model therefore covers permits that are eventually
+issued; the app shows separately how often similar applications were never
+issued (\cref{sec:app}).
+
+We split the data by acceptance date (\cref{tab:splits}), for two reasons. A
+random split would let permits from the same project fall on both sides
+(\cref{sec:eda}), and it would hide the change in waits over time. Recent
+applications have not all been issued yet, so we excluded applications
+accepted from 2025-07 on. Even so, permits accepted in the second half of the
+test year have only 505 to 685 days of follow-up, which matters for interpreting the test results
+(\cref{sec:results}).
+
+\begin{table}[ht]
+  \centering
+  \caption{Chronological split of issued permits by acceptance date.
+    Permits accepted before 2015 were not used for training (\cref{sec:methods}).}
+  \label{tab:splits}
+  \begin{tabular}{llr}
+    \toprule
+    Split & Accepted & Issued permits \\
+    \midrule
+    Train      & 2015-01 to 2023-06 & 60,922 \\
+    Validation & 2023-07 to 2024-06 & 5,162 \\
+    Test       & 2024-07 to 2025-06 & 5,585 \\
+    \bottomrule
+  \end{tabular}
+  % Source: README "Phase 1"; reports/final/test_results.json -> rows.
+\end{table}

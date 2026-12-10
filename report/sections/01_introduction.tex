@@ -1,0 +1,46 @@
+\section{Introduction}
+\label{sec:intro}
+
+A homeowner in Seattle who wants to add a bathroom, finish a basement or build
+an addition usually needs a building permit from the Seattle Department of
+Construction and Inspections (SDCI). Before signing with a contractor, the
+homeowner wants a simple answer: when will the permit be issued? The answer
+decides when work can start, how long a contractor has to be held and how much
+buffer to put in the budget.
+
+The answer is not simple. In the City's data, the median permit is issued 33
+days after SDCI accepts the application, but 31\% are issued on the same day
+and 5\% take more than 384 days (\cref{sec:eda}). Waits also changed sharply in
+2020. A single average would mislead almost everyone, so our tool reports
+three things for a described project: a typical wait (the conditional median),
+an 80\% range, and the chance that the permit is issued on the day of
+acceptance. It shows these next to the waits of similar past permits, so the
+homeowner can see the history behind the estimate.
+
+Throughout, the wait means \emph{calendar days from SDCI's acceptance of a
+complete application to issue}. This is how the City's data defines the start
+date (\cref{sec:data}). Time spent before acceptance, such as preparing plans,
+pre-application steps and screening, is not counted, so the wait a homeowner
+experiences from the first contact with SDCI is longer.
+
+The project makes the following contributions.
+\begin{itemize}
+  \item We checked when each field in the dataset is filled in, using the
+    official field definitions and two snapshots taken 18 days apart, and
+    allowed only fields known at acceptance as model inputs. A whitelist in
+    the code enforces this.
+  \item We compared baselines and five model families on a chronological
+    split, chose a model on one validation year, and evaluated it once on the
+    following year with an evaluation plan written down before the test set
+    was opened.
+  \item We added calibrated 80\% intervals and a same-day probability, and
+    reported where they work and where they do not.
+  \item We deployed the model in a Streamlit app, with a Docker image and a
+    check script that compares the page with stored predictions.
+\end{itemize}
+
+\Cref{sec:background} describes the permit process. \Cref{sec:data} covers the
+data and cleaning, and \cref{sec:eda} the findings that shaped the model.
+\Cref{sec:methods} describes the methods and \cref{sec:results} the results.
+\Cref{sec:app} presents the app, and \cref{sec:limitations,sec:conclusion}
+discuss limitations and future work.

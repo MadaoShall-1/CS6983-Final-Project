@@ -1,0 +1,289 @@
+\section{Results}
+\label{sec:results}
+
+% Numbers in this section come from reports/model_selection/ (validation) and
+% reports/final/ (test); see docs/data_investigation_log.md sections 9-12.
+
+\subsection{Model comparison on validation}
+
+\Cref{tab:val} shows the validation results. Every model beats the lookups, HGB
+with absolute-error loss is best, and every other model is significantly worse
+than it in the paired bootstrap (the random forest by 0.6 days, interval 0.1 to
+1.2). Absolute-error loss beat the $\log(1+y)$ target with squared error by
+about 0.6 days, which supports training directly for MAE. Ridge needed very
+strong regularization ($\alpha = 10{,}000$) and kNN many neighbours ($k=400$);
+both point to a noisy target for which smooth estimates work best. In the
+grouped 5-fold cross-validation inside the training years, the chosen HGB
+scored $67.0 \pm 1.0$ days.
+
+\begin{table}[ht]
+  \centering
+  \caption{Validation MAE (5,162 permits accepted 2023-07 to 2024-06). Models
+    with randomness are averaged over 3 seeds.}
+  \label{tab:val}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Model & MAE (days) & RMSE \\
+    \midrule
+    \textbf{HGB, absolute-error loss (chosen)} & \textbf{65.2} & 130.1 \\
+    Random forest                          & 65.6 & 131.5 \\
+    HGB, $\log(1+y)$ target                & 66.1 & 131.2 \\
+    Ridge                                  & 66.7 & 134.1 \\
+    kNN ($k=400$)                          & 66.7 & 131.9 \\
+    Decision tree                          & 66.9 & 131.4 \\
+    B3 type $\times$ use $\times$ review path median & 68.5 & 132.9 \\
+    B2 type $\times$ use median            & 81.1 & 145.0 \\
+    B1 training median                     & 94.0 & 168.7 \\
+    B0 training mean                       & 109.7 & 157.0 \\
+    \bottomrule
+  \end{tabular}
+  % Source: reports/model_selection/score_table.csv; log section 9
+\end{table}
+
+The analysis of the chosen model on validation (single seed, MAE 64.91) gives
+four observations.
+\begin{itemize}
+  \item \textbf{No overfitting.} Training MAE is 65.05 and validation MAE
+    64.91. With at least 400 permits per leaf, the model learns coarse
+    patterns, which suits a noisy target.
+  \item \textbf{Long waits drive the error.} Permits that waited more than a
+    year are 7\% of validation permits but 41.5\% of the total absolute
+    error; 99.7\% of them were underestimated. Same-day permits contribute only
+    1.9\%. The 15 largest errors are ordinary plan-review alterations or new
+    buildings that waited 850 to 1,130 days and were predicted 50 to 220 days.
+  \item \textbf{The gain over B3 comes from plan review.} HGB saves 3.6 days
+    per permit over B3 on average. Plan-review permits account for 97\% of the
+    savings and new construction for 59\%; for STFI permits the two are equal
+    (11.7 days each), and for waits of 181 to 365 days the lookup is better.
+  \item \textbf{The review path is the most important input}
+    (\cref{tab:importance}). The year and era show no effect here only because
+    the validation year lies entirely in the 2021+ era; removing them during
+    feature selection cost 2.0 days.
+\end{itemize}
+
+\begin{table}[ht]
+  \centering
+  \caption{Permutation importance\oc{} on validation: increase in MAE (days)
+    when one input is shuffled, mean $\pm$ s.d.\ over 5 shuffles.}
+  \label{tab:importance}
+  \small
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Input & MAE increase \\
+    \midrule
+    \code{kw\_per\_plan} (plan review) & $13.3 \pm 0.4$ \\
+    \code{PermitType}                  & $10.3 \pm 0.3$ \\
+    \code{LogCost}                     & $5.4 \pm 0.4$ \\
+    \code{kw\_stfi}                    & $4.0 \pm 0.2$ \\
+    \code{Zip}                         & $2.0 \pm 0.1$ \\
+    \code{PermitClass}                 & $0.9 \pm 0.2$ \\
+    \code{AppliedYear}, \code{Era}, \code{CostStatus}, \code{ZipImputed} & $\approx 0$ \\
+    \bottomrule
+  \end{tabular}
+  % Source: reports/model_selection/analysis.json; log section 9.1
+\end{table}
+
+\subsection{Test set: point estimate}
+
+On the test year the deployed HGB has an MAE of 52.7 days
+(\cref{tab:test}). It is 2.7 days better than B3 (paired 95\% interval 1.9 to
+3.6) and 16.4 days better than B2 (15.4 to 17.7), and 44\% below the mean
+baseline. Our proposal had expected a reduction of 20--35\% against the mean
+baseline. Refitting on training plus validation data helped by 0.55 days
+(0.07 to 0.98), and three seeds gave $52.76 \pm 0.08$.
+
+\begin{table}[ht]
+  \centering
+  \caption{Test results, point estimate (5,585 permits accepted 2024-07 to
+    2025-06; run once). 95\% intervals from a project-grouped bootstrap.}
+  \label{tab:test}
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Model & MAE (95\% CI) & RMSE & MAE, $\log(1+y)$ & Median AE \\
+    \midrule
+    \textbf{HGB (deployed, train + val)} & \textbf{52.7} (50.5--55.1) & 96.2 & 0.76 & 24.7 \\
+    HGB (train only)                   & 53.2 (51.1--55.6) & 94.7 & 0.76 & 26.0 \\
+    B3 type $\times$ use $\times$ review path & 55.4 (53.1--58.0) & 97.2 & 0.79 & 29.0 \\
+    B2 type $\times$ use median        & 69.1 (66.6--71.8) & 111.6 & 1.35 & 36.0 \\
+    B1 training median                 & 82.9 (79.8--86.2) & 131.1 & 1.53 & 44.0 \\
+    B0 training mean                   & 94.0 (91.9--96.4) & 121.1 & 1.64 & 89.8 \\
+    \bottomrule
+  \end{tabular}
+  % Source: reports/final/test_results.json -> point
+\end{table}
+
+The segments (\cref{tab:segments,fig:errors}) repeat the validation picture.
+The model's advantage is in plan review and new construction (10.7 days better
+than B3 for new buildings). For STFI permits and for the core case, a
+residential addition or alteration, the lookup is almost as good: in the core
+case HGB is 0.7 days better (0.1 to 1.4), barely significant. For waits of 181
+to 365 days the lookup is better, and waits over a year are underestimated by
+about 300 days by every method.
+
+\begin{table}[ht]
+  \centering
+  \caption{Test MAE (days) by segment.}
+  \label{tab:segments}
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Segment & Permits & HGB & B3 & B2 \\
+    \midrule
+    Core case: residential addition/alteration & 2,890 & 37.3 & 38.0 & 59.0 \\
+    New construction                   & 926   & 85.4  & 96.0  & 99.5 \\
+    Demolition                         & 384   & 77.8  & 80.8  & 84.5 \\
+    STFI review path                   & 1,706 & 10.5  & 10.4  & 29.4 \\
+    Plan review                        & 3,697 & 72.5  & 76.6  & 88.2 \\
+    Test first half (2024-07 to 12)    & 2,816 & 57.0  & 59.9  & 74.7 \\
+    Test second half (2025-01 to 06)   & 2,769 & 48.2  & 50.8  & 63.4 \\
+    \bottomrule
+  \end{tabular}
+  % Source: reports/final/test_segments.csv
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{test_mae_by_wait.pdf}
+  \caption{Test MAE by actual wait. The model beats the lookups for waits up
+    to 180 days; for longer waits no method does well.}
+  \label{fig:errors}
+\end{figure}
+
+\paragraph{Why the test MAE is lower than validation (52.7 vs.\ 65.2).} MAE is
+driven by long waits, and the test year has fewer of them: among issued
+permits, 7.0\% of validation permits waited more than a year, against 5.7\% in
+the first half of the test year and 3.2\% in the second half. Part of this is a
+real speed-up: among all accepted applications, whose follow-up is at least 505
+days, 85.2\% of validation applications were issued within a year, against
+86.0\% and 87.8\% in the two test halves. Part is censoring: the slowest test
+applications were not yet issued and are missing from the test set; 479 test
+applications (7.8\%) were still in review at the snapshot date. The absolute
+test numbers are therefore optimistic and should not be compared directly with
+validation. Model-versus-baseline comparisons are paired on the same permits
+and are not affected.
+
+\subsection{Test set: the 80\% interval}
+
+The deployed intervals covered 83.9\% of test permits (95\% interval 83--85\%),
+with a mean width of 232 days (\cref{tab:intervals}). Every cost band and every
+permit type with at least 100 test permits was covered at 80\% or more.
+Coverage is above target for the same reason the MAE is low: few long waits.
+If all 479 still-open test applications are eventually issued after their
+upper bound, coverage falls to 77.3\%, so the true coverage for issued permits
+is likely between 77\% and 84\%.
+
+\begin{table}[ht]
+  \centering
+  \caption{80\% interval on the test set. Widths in days.}
+  \label{tab:intervals}
+  \small
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & Permits & Coverage & Below & Above & Mean & Median \\
+    & & & lower & upper & width & width \\
+    \midrule
+    All test permits        & 5,585 & \textbf{83.9\%} & 6.7\% & 9.4\%  & 232 & 231 \\
+    STFI                    & 1,706 & 80.9\% & 1.4\% & 17.8\% & 15  & 10 \\
+    Plan review             & 3,697 & 85.1\% & 9.2\% & 5.7\%  & 335 & 311 \\
+    Core case               & 2,890 & 85.6\% & 3.6\% & 10.8\% & 151 & 135 \\
+    New construction        & 926   & 86.6\% & 10.8\% & 2.6\% & 472 & 448 \\
+    Actual wait $>$ 365 days & 248  & 53.2\% & 0\%  & 46.8\% & 462 & 448 \\
+    \bottomrule
+  \end{tabular}
+  % Source: reports/final/test_results.json -> intervals; test_intervals.csv
+\end{table}
+
+Two patterns matter for users. STFI intervals are narrow (median 0 to 10
+days), but almost all STFI misses are above the upper bound: about 1 in 6 STFI
+permits took longer. Because the lower bound is already 0, calibration could
+only shrink the upper bound to reach 80\%. Plan-review intervals are wide, on
+average 335 days, which reflects real uncertainty that we examine in
+\cref{sec:rounds}. Of the permits that waited more than a year, only half fell
+inside their interval.
+
+In hindsight, a variant that refitted the quantile models on training plus
+validation data did slightly better on test (85.1\% coverage, 223 days mean
+width), although the rehearsal had suggested the opposite. Following our rule,
+we did not change the deployed models after seeing the test results.
+
+\subsection{Test set: chance of same-day issue}
+
+The classifier ranks permits well (ROC-AUC 0.870) and is much better than a
+constant rate, but it adds almost nothing over the same-day share of similar
+permits (\cref{tab:sameday}). Its mean prediction was 8.9\% against an observed
+9.5\%. Among the 5\% and 10\% of permits with the highest predicted chance,
+32.6\% were issued the same day. Even the most likely permits have a chance of
+only 30--45\%: what is known at acceptance shows that same-day issue is quite
+possible, not which permit will get it. A rule ``point estimate under one day''
+would find only 19.1\% of same-day permits, so the probability is the more
+useful output.
+
+\begin{table}[ht]
+  \centering
+  \caption{Same-day probability on the test set (observed rate 9.5\%).}
+  \label{tab:sameday}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    & ROC-AUC & Avg.\ precision & Brier \\
+    \midrule
+    HGB classifier (deployed)             & 0.870 & 0.311 & 0.0698 \\
+    Same-group share lookup (2021 on)     & 0.866 & 0.300 & 0.0692 \\
+    Constant rate (2021 on)               & 0.5   & 0.095 & 0.0858 \\
+    \bottomrule
+  \end{tabular}
+  % Source: reports/final/test_results.json -> same_day
+\end{table}
+
+\subsection{Why plan-review intervals are wide}
+\label{sec:rounds}
+
+To understand the wide plan-review intervals, we used two fields that are only
+filled during review, the number of review cycles and the days spent in City
+review and in applicant corrections. They explain the waits but cannot be
+model inputs. For the core case (9,721 issued residential additions and
+alterations accepted from 2021-01 to 2024-06), the review path splits the
+permits cleanly. STFI permits (51.5\%) have a median wait of 1 day and almost
+never more than one review round. Plan-review permits (44.6\%) have a median of
+91 days and a median of three rounds, and 93\% have two or more.
+
+Within plan review, the number of rounds explains most of the spread
+(\cref{tab:rounds}). Each extra round roughly doubles the median wait, and both
+City review time and applicant correction time grow. Summed over the 4,034
+plan-review permits with all three duration fields, City review accounts for
+38.8\% of the time, applicant corrections for 52.1\%, and the step from ready
+to issue for 3.7\%. More than half of plan-review time is on the applicant's
+side, and for the 315 permits that took more than a year, the median applicant
+correction time was 361 days.
+
+\begin{table}[ht]
+  \centering
+  \caption{Core-case plan-review permits by number of review rounds
+    (accepted 2021-01 to 2024-06; 4,220 permits with at least one round).
+    Days are medians.}
+  \label{tab:rounds}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Rounds & Permits & Share & Wait & City review & Applicant corrections \\
+    \midrule
+    1          & 187   & 4.4\%  & 23  & 18 & 35 \\
+    2          & 1,581 & 37.5\% & 57  & 33 & 11 \\
+    3          & 1,448 & 34.3\% & 104 & 51 & 39 \\
+    4 or more  & 1,004 & 23.8\% & 222 & 88 & 105.5 \\
+    \bottomrule
+  \end{tabular}
+  % Source: reports/review_cycles/analysis.json; log section 12.1
+\end{table}
+
+Could the model predict the number of rounds? We trained a four-class HGB
+classifier for rounds on plan-review permits and stacked its out-of-fold
+probabilities onto the 10 inputs. The classifier carries some information
+(log-loss 1.09 against 1.29 for the class shares; accuracy 0.50 against 0.37),
+but the stacked model was worse on validation plan-review permits (MAE 89.8
+against 88.4 days). The predicted rounds are just another combination of the
+same inputs. By contrast, the true number of rounds, which is not known at
+application, would lower the MAE to 76.3 days. The spread comes from what
+happens after acceptance, such as the quality of the plans and how quickly the
+applicant responds. We therefore kept the model unchanged and used the rounds
+to explain the range in the app (\cref{sec:app}).

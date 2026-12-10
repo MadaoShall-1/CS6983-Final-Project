@@ -1,0 +1,37 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{Only permits that are eventually issued.} Terminated and
+    still-open applications have no wait, and the open ones are missing not
+    at random. The model and the interval describe permits that are issued.
+    The app shows the share of similar applications that were never issued,
+    but does not correct for it.
+  \item \textbf{Censoring makes the test optimistic.} Permits accepted in the
+    second half of the test year had only 505 to 685 days of follow-up. The
+    test MAE (52.7 days) and interval coverage (83.9\%) are therefore
+    optimistic; in the worst case coverage would be 77.3\%. The validation
+    year used for calibration also lacked its slowest permits (7.3\% of its
+    applications were still in review), so upper bounds may be short for the
+    slowest permits.
+  \item \textbf{Long waits are not predictable at acceptance.} Waits over a
+    year are almost always underestimated, and only half fall inside the
+    interval. The spread comes from what happens after acceptance, which the
+    inputs cannot see.
+  \item \textbf{STFI misses are one-sided.} About 1 in 6 STFI permits takes
+    longer than the upper bound.
+  \item \textbf{One validation year and one test year.} The test year was
+    slightly faster than the validation year, and future years may differ
+    again; SDCI widened the scope of STFI in late 2026 \citep{sdci_tip316}.
+    The calibration offsets come from a single year and should be renewed as
+    new data arrive.
+  \item \textbf{The wait starts at acceptance.} Time before acceptance
+    (preparing plans, pre-application, screening) is not counted, although
+    it matters to the homeowner.
+  \item \textbf{The review path must be known.} It is the strongest input,
+    but a homeowner may not know it in advance; the app then shows both
+    cases.
+  \item \textbf{The same-day classifier adds little} over the share of
+    similar permits, and slightly underestimates probabilities between 5\%
+    and 20\%.
+\end{itemize}

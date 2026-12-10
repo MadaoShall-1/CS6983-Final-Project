@@ -1,0 +1,85 @@
+\section{Raw Fields and How They Are Used}
+\label{app:dictionary}
+
+The feature rules read only the 11 whitelisted raw columns marked ``input''
+below. Fields filled during or after review are used only for the target, for
+the outcome, or to explain waits. The full data dictionary is
+\code{docs/data\_dictionary.md}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lXl@{}}
+    \toprule
+    Raw field(s) & Becomes & Role \\
+    \midrule
+    \code{PermitTypeDesc}, \code{PermitTypeMapped} & \code{PermitType} (spelling fixed, gaps filled) & input \\
+    \code{PermitClass} & \code{PermitClass} (blank $\rightarrow$ Unknown) & input \\
+    \code{OriginalZip}, \code{Latitude}, \code{Longitude} & \code{Zip}, \code{ZipImputed}; coordinates only to fix ZIPs & input \\
+    \code{EstProjectCost} & \code{CostStatus}, \code{LogCost} & input \\
+    \code{AppliedDate} & start of the wait; \code{AppliedYear}, \code{Era} & input \\
+    \code{Description} & \code{kw\_stfi}, \code{kw\_per\_plan} (after removing post-outcome text) & input \\
+    \code{HousingCategory}, \code{DependentBuilding} & read, but dropped in feature selection & input (unused) \\
+    \code{IssuedDate} & end of the wait & target \\
+    \code{StatusCurrent} & issued / terminated / open & outcome only \\
+    \code{NumberReviewCycles}, review-duration fields & rounds and time split (\cref{sec:rounds}) & explanation only \\
+    Zoning, contractor, dwelling unit type, \ldots & --- & never used \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Reproducing the Results}
+\label{app:reproduce}
+
+The code, frozen data, results and deployed model are in the project
+repository (\url{https://github.com/MadaoShall-1/CS6983-Final-Project})
+\todo{make sure the graders can open it}. With Python 3.12 and the pinned
+\code{requirements.txt}, or in the Docker image, the scripts run in this order
+(all from the project folder):
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Script & What it produces (report section) \\
+    \midrule
+    \code{src/check\_dataset.py} & read-only checks of the snapshot (\cref{sec:data,sec:eda}) \\
+    \code{src/clean.py} & cleaned data \code{data/processed/permits.csv.gz} (\cref{sec:data}) \\
+    \code{src/window\_experiment.py} & training-window comparison (\cref{tab:window}) \\
+    \code{src/feature\_experiment.py} & feature selection (\cref{tab:ablation}) \\
+    \code{src/train.py}, \code{src/analyze\_selection.py} & model comparison and analysis (\cref{tab:val,tab:importance}) \\
+    \code{src/validate\_uncertainty.py} & interval and classifier settings on validation (\cref{tab:cqr}) \\
+    \code{src/evaluate\_test.py} & the single test run and the deployed model (\cref{tab:test,tab:segments,tab:intervals,tab:sameday}); refuses to run twice \\
+    \code{src/analyze\_test.py} & test versus validation waits and censoring \\
+    \code{src/analyze\_review\_cycles.py} & review rounds (\cref{tab:rounds}) \\
+    \code{report/make\_figures.py} & \cref{fig:wait-hist,fig:by-year,fig:errors} (needs matplotlib) \\
+    \code{app/check\_app.py} & checks the app against the stored predictions \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Tuning Grids}
+\label{app:tuning}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lXl@{}}
+    \toprule
+    Model & Grid & Best setting \\
+    \midrule
+    B2 / B3 & training start 2015 / 2019 / 2021 & B2: 2021; B3: 2019 \\
+    Ridge & with / without interactions $\times$ $\alpha$ from 0.1 to 30,000 & interactions, $\alpha = 10{,}000$ \\
+    kNN & $k$ from 10 to 800 $\times$ uniform / distance weights & $k = 400$, uniform \\
+    Decision tree & min.\ leaf size 20 to 500 & 100 \\
+    Random forest & min.\ leaf size 5 / 20 / 50 $\times$ max.\ features 0.33 / 1.0 & 20, 0.33 \\
+    HGB (point) & max.\ leaf nodes 15 to 127 $\times$ min.\ leaf size 20 to 800 $\times$ L2 0 / 1 & 127, 400, 1.0 \\
+    HGB ($q = 0.1$) & leaf nodes 31 / 63 / 127 $\times$ min.\ leaf 100 to 800 (pinball loss) & 31, 200 \\
+    HGB ($q = 0.9$) & same grid & 31, 800 \\
+    HGB classifier & leaf nodes 15 to 127 $\times$ min.\ leaf 50 to 400 (Brier score) & 31, 100 \\
+    \bottomrule
+  \end{tabularx}
+  % Source: log sections 9 and 10.2; reports/model_selection/tuning.csv,
+  % reports/final/validation_tuning.csv
+\end{table}
