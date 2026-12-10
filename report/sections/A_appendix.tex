@@ -22,7 +22,7 @@ the outcome, or to explain waits. The full data dictionary is
     \code{HousingCategory}, \code{DependentBuilding} & read, but dropped in feature selection & input (unused) \\
     \code{IssuedDate} & end of the wait & target \\
     \code{StatusCurrent} & issued / terminated / open & outcome only \\
-    \code{NumberReviewCycles}, review-duration fields & rounds and time split (\cref{sec:rounds}) & explanation only \\
+    \code{NumberReviewCycles}, review-duration fields & rounds and time split (\cref{sec:why-uneven}) & explanation only \\
     Zoning, contractor, dwelling unit type, \ldots & --- & never used \\
     \bottomrule
   \end{tabularx}
@@ -44,16 +44,16 @@ repository (\url{https://github.com/MadaoShall-1/CS6983-Final-Project})
     \toprule
     Script & What it produces (report section) \\
     \midrule
-    \code{src/check\_dataset.py} & read-only checks of the snapshot (\cref{sec:data,sec:eda}) \\
+    \code{src/check\_dataset.py} & read-only checks of the snapshot (\cref{sec:data}) \\
     \code{src/clean.py} & cleaned data \code{data/processed/permits.csv.gz} (\cref{sec:data}) \\
-    \code{src/window\_experiment.py} & training-window comparison (\cref{tab:window}) \\
+    \code{src/window\_experiment.py} & training-window comparison (\cref{sec:inputs}) \\
     \code{src/feature\_experiment.py} & feature selection (\cref{tab:ablation}) \\
-    \code{src/train.py}, \code{src/analyze\_selection.py} & model comparison and analysis (\cref{tab:val,tab:importance}) \\
-    \code{src/validate\_uncertainty.py} & interval and classifier settings on validation (\cref{tab:cqr}) \\
-    \code{src/evaluate\_test.py} & the single test run and the deployed model (\cref{tab:test,tab:segments,tab:intervals,tab:sameday}); refuses to run twice \\
+    \code{src/train.py}, \code{src/analyze\_selection.py} & model comparison and analysis (\cref{tab:val}) \\
+    \code{src/validate\_uncertainty.py} & interval and classifier settings on validation (\cref{sec:interval}) \\
+    \code{src/evaluate\_test.py} & the single test run and the deployed model (\cref{tab:test,tab:segments,tab:intervals}); refuses to run twice \\
     \code{src/analyze\_test.py} & test versus validation waits and censoring \\
-    \code{src/analyze\_review\_cycles.py} & review rounds (\cref{tab:rounds}) \\
-    \code{report/make\_figures.py} & \cref{fig:wait-hist,fig:by-year,fig:errors} (needs matplotlib) \\
+    \code{src/analyze\_review\_cycles.py} & review rounds and the rounds classifier (\cref{tab:rounds}, \cref{sec:similar}) \\
+    \code{report/make\_figures.py} & \cref{fig:wait-path,fig:errors} and \cref{tab:era} (needs matplotlib) \\
     \code{app/check\_app.py} & checks the app against the stored predictions \\
     \bottomrule
   \end{tabularx}

@@ -1,0 +1,104 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why do all the models score about the same?}
+\label{sec:similar}
+
+On validation, five quite different model families, from a linear model to
+boosted trees, lie within 1.7 days of each other (65.2 to 66.9 days), and the
+best is only 3.3 days better than a three-way lookup table. We see four
+reasons. Together they say that the limit is the information in the inputs,
+not the flexibility of the model.
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{A few coarse inputs carry most of the signal, and every model
+    captures them.} The 10 inputs are mostly categorical. Permutation
+    importance is dominated by the review path and the permit type, which the
+    B3 lookup already uses; cost and ZIP add a few days. Once a model has the
+    main effects of these few variables, little is left for extra flexibility
+    to find. Even a TF-IDF representation of the whole description improved
+    MAE by only 0.7 days over the two path flags.
+  \item \textbf{Most of the spread is decided after acceptance.} Plan-review
+    waits depend on the number of correction rounds and on how long the
+    applicant takes to answer (\cref{sec:why-uneven}), and neither is known
+    at acceptance. Permits that look identical on the form still differ
+    widely: for the core case on plan review, the middle half of similar
+    permits waited between 54 and 167 days. Knowing the true number of rounds
+    would lower the validation MAE for plan-review permits from 88.4 to 76.3
+    days. A classifier that predicts the rounds from the 10 inputs carried
+    some information (accuracy 0.50 against 0.37 for the class shares), but
+    stacking its probabilities onto the model made it worse (89.8 days),
+    because predicted rounds are just another combination of the same inputs.
+  \item \textbf{Long waits dominate the error, and all models miss them in the
+    same way.} Waits over a year are 7\% of validation permits but 41.5\% of
+    the total absolute error, and 99.7\% of them were underestimated. On test,
+    every method is off by about 300 days for these permits
+    (\cref{fig:errors}). This shared error is added to every model's MAE and
+    hides the differences: for waits of 1 to 90 days the model's error is
+    19--22\% below B3's, against 5\% overall.
+  \item \textbf{The tuning results point to noise, not missing capacity.} The
+    best settings were heavily smoothed (ridge with $\alpha = 10{,}000$, kNN
+    with $k = 400$, boosting with at least 400 permits per leaf), and the
+    training and validation errors are equal. A more flexible model would
+    only fit more noise.
+\end{enumerate}
+
+\subsection{Would the tool be useful in practice?}
+\label{sec:practice}
+
+Looking back at the data, we think the tool is useful, but less because of
+the model than because of what it puts in front of the homeowner. Simpler
+ways to get a sense of the wait exist, and they do most of the work.
+\begin{itemize}
+  \item \textbf{Knowing the review path.} One question, whether the project
+    qualifies for STFI, separates waits of a few days from waits of about
+    three months. SDCI publishes the criteria \citep{sdci_tip316}, and the
+    applicant's designer or contractor is likely to know the answer. On test,
+    adding the path to a type $\times$ use lookup lowered the MAE from 69.1 to
+    55.4 days, five times the further gain from our model.
+  \item \textbf{The median of similar permits.} The B3 lookup is a table of
+    medians by type, use and path that the City could publish and refresh
+    each year. It is within 2.7 days of the model on average and within 0.7
+    days for the core case; a homeowner would make the same plans with either
+    number.
+  \item \textbf{SDCI's own dashboards} report typical days from intake to
+    issue \citep{sdci_performance}. They are not specific to a project, but
+    they give the right order of magnitude.
+\end{itemize}
+The model adds a real but modest gain where several inputs interact: 10.7 days
+for new construction and 4.1 for plan review, and nothing for STFI. The
+same-day classifier adds almost nothing over the share of similar permits. The
+calibrated 80\% range is the most useful part of the model output for
+planning, because it tells the homeowner how much buffer to keep; we did not
+test whether the 10\% and 90\% quantiles of similar permits, a simpler range,
+would be as well calibrated, and for large groups they may be. The most
+actionable content may not be a prediction at all: the rounds table shows
+that more than half of plan-review time is spent on the applicant's
+corrections, which is partly in the homeowner's hands.
+
+If we started again, we would build the simple tool first (the review-path
+question, the lookup with its quantiles and the rounds table) and add the
+model only where it measurably helps. In a real deployment both would need to
+be refreshed every year, since waits changed in 2020 and SDCI widened the
+scope of STFI in late 2026 \citep{sdci_tip316}.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{Only issued permits.} Terminated and still-open applications
+    have no wait, and the open ones are missing not at random. The app shows
+    the share never issued but does not correct for it.
+  \item \textbf{Optimistic test numbers.} The second half of the test year had
+    only 505 to 685 days of follow-up, so the test MAE and coverage are
+    optimistic (coverage 77.3\% in the worst case), and the calibration year
+    also lacked its slowest permits.
+  \item \textbf{Long waits and STFI misses.} Waits over a year are almost
+    always underestimated, and about 1 in 6 STFI permits takes longer than
+    its upper bound.
+  \item \textbf{One validation and one test year.} Future years may differ
+    again, and the calibration offsets come from a single year.
+  \item \textbf{The wait starts at acceptance, and the review path must be
+    known.} Time before acceptance is not counted, and a homeowner who is
+    unsure of the path gets two estimates.
+\end{itemize}

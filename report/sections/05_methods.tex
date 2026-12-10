@@ -2,277 +2,135 @@
 \label{sec:methods}
 
 We kept a fixed order: clean the data, decide the inputs, then train. Tuning
-and model selection used the validation year only. The test year was used once,
-after the model was frozen, and every decision rule was written down before the
-run it governed. Where the course covered a method we used it first; methods
-from outside the course are marked with \oc. All models were built with
-scikit-learn \citep{pedregosa2011scikit}.
+and model selection used the validation year only. The test year was used
+once, after the model was frozen, and every decision rule was written down
+before the run it governed. Methods from outside the course are marked with
+\oc. All models were built with scikit-learn \citep{pedregosa2011scikit}.
 
-\subsection{Features and the leakage whitelist}
+\subsection{Features and leakage control}
 
-Deterministic rules (\code{src/features.py}) turn raw fields into features:
-the three-state \code{CostStatus} and $\log_{10}$ cost, the \code{Era}, the
-acceptance year, two review-path flags from the cleaned description
-(\code{kw\_stfi} for STFI or ``subject to field inspection'',
-\code{kw\_per\_plan} for ``per plan''), and the \code{ProjectGroup} key.
-Three steps learn from data and are fitted on training rows only:
-\begin{itemize}
-  \item a ZIP fixer: a missing ZIP, or a ZIP more than 5\,km from its training
-    centre, is replaced by the ZIP of the nearest training permit by
-    coordinates (hot-deck imputation), with a flag \code{ZipImputed};
-  \item a rare-level pooler: categories with fewer than 30 training rows
-    become ``Other'';
-  \item a group-median cost imputer, used by the linear and kNN models and by
-    the app when the user does not know the cost. The gradient boosting models
-    handle a missing cost natively.
-\end{itemize}
-The rules read only 11 whitelisted raw columns, and \code{check\_features()}
-raises an error if any model input is outside the allowed list; it rejects, for
-example, the current status and the review-duration fields.
+Deterministic rules turn raw fields into features: the three-state
+\code{CostStatus} and $\log_{10}$ cost, the \code{Era}, the acceptance year,
+two review-path flags from the cleaned description (\code{kw\_stfi} for STFI,
+\code{kw\_per\_plan} for ``per plan'') and the \code{ProjectGroup} key. Three
+steps learn from data and are fitted on training rows only: a ZIP fixer that
+replaces a missing or inconsistent ZIP with that of the nearest training
+permit by coordinates (hot-deck imputation, flagged by \code{ZipImputed}), a
+pooler that turns categories with fewer than 30 training rows into ``Other'',
+and a group-median cost imputer for the models that cannot handle a missing
+cost. The rules read only 11 whitelisted raw columns (\cref{app:dictionary}),
+and a check raises an error if any model input is outside the allowed list.
 
-\subsection{Where training starts}
+\subsection{Training window and inputs}
+\label{sec:inputs}
 
-Because of the 2020 change, we treated the start of the training window as a
-choice to test. With training data ending in 2023-06 and the validation year
-fixed, we compared starts in 2015, 2019 and 2021 for a type $\times$ use median
-lookup and for a gradient boosting model with fixed parameters
-(\cref{tab:window}). Differences were tested with a bootstrap over project
-groups (1,000 resamples), paired on the same permits.
+Because of the 2020 change, we tested the start of the training window (2015,
+2019 or 2021) with the validation year fixed, using a bootstrap over project
+groups (1,000 resamples) paired on the same permits. A gradient boosting model
+with the era feature was best when trained from 2015 (validation MAE 65.3,
+against 65.9 and 66.9), while a type $\times$ use median lookup, which cannot
+separate the eras, was best on recent data (81.1 from 2021, against 82.0 from
+2015). We therefore train models from 2015 and compute lookups on recent
+years.
 
-\begin{table}[ht]
-  \centering
-  \caption{Validation MAE (days) by start of the training window. The
-    difference to the 2015 start is shown in brackets; * marks a 95\% interval
-    that excludes zero. HGB is averaged over 3 seeds.}
-  \label{tab:window}
-  \small
-  \begin{tabular}{@{}lrrr@{}}
-    \toprule
-    Model & From 2015 & From 2019 & From 2021 \\
-    \midrule
-    Type $\times$ use median   & 82.0 & 81.2 ($-0.8$*) & 81.1 ($-0.9$*) \\
-    HGB, structured features   & 72.4 & 73.6 ($+1.2$*) & 73.8 ($+1.2$*) \\
-    HGB, + review path         & 65.3 & 65.9 ($+0.4$)  & 66.9 ($+1.3$*) \\
-    \bottomrule
-  \end{tabular}
-  % Source: docs/data_investigation_log.md section 4; reports/experiments/window_start.json
-\end{table}
+We chose inputs by backward elimination of feature groups with a fixed
+gradient boosting model. Each configuration was compared with a reference R
+(all structured features plus the review-path flags) by the paired, grouped
+bootstrap (\cref{tab:ablation}). The rules, set in advance, were: an input
+must be known at acceptance, stable afterwards and something a homeowner can
+fill in; a group whose removal makes MAE significantly worse is kept; a group
+that does not help significantly is dropped if it costs the user a question
+or carries a leakage risk. The review path matters most (7.0 days), cost
+helps (1.5 days), and coordinates add nothing beyond ZIP. Richer text
+features (30 keywords or TF-IDF) were 0.5--0.7 days better than the two path
+flags, but a homeowner cannot write an SDCI-style description, so we left
+them out. The frozen set has 10
+inputs, all from the app form: permit type, building use
+(\code{PermitClass}), ZIP and \code{ZipImputed}, acceptance year, era, cost
+status, log cost and the two review-path flags.
 
-The model with an era feature is never worse with more years and is sometimes
-clearly better, while the lookup, which cannot separate the eras, does better
-on recent data only. We therefore train models from 2015 and compute lookups
-(baseline B2 and the app's similar permits) on recent years. The rule we had
-set in advance (``choose 2019 if the difference is below 2\%'') gave
-inconsistent answers for the two HGB variants, so we decided on the paired
-bootstrap instead and recorded the change.
-
-\subsection{Choosing the inputs}
-
-We chose inputs with a wrapper method and backward elimination. A gradient
-boosting model with fixed parameters stayed the same, and only feature groups
-were removed. Each configuration was compared with a reference R (all
-structured features plus the review-path flags) using the paired, grouped
-bootstrap. The rules, set before the run, were: an input must be known at
-acceptance, must not change much after acceptance, and must be something a
-homeowner can fill in; a group whose removal makes MAE significantly worse is
-kept; a group that does not help significantly is dropped if it costs the user
-a question or carries a leakage or revision risk; and the core case (residential
-addition/alteration) must not get clearly worse. \Cref{tab:ablation} shows the
-main results.
-
-\begin{table}[ht]
+\begin{table}[t]
   \centering
   \caption{Feature selection on validation (MAE in days, mean of 3 seeds).
     $\Delta$ is the difference to the reference R with a 95\% bootstrap
-    interval; positive means worse. F1 = R without dependent-building flag,
-    application month and coordinates.}
+    interval; positive means worse.}
   \label{tab:ablation}
   \small
   \begin{tabular}{@{}lrl@{}}
     \toprule
     Configuration & MAE & $\Delta$ (95\% CI) \\
     \midrule
-    R: structured features + review path      & 65.28 & --- \\
-    No text at all (drop review path)          & 72.38 & $+6.96$ ($6.08$ to $7.90$) \\
-    30 description keywords                    & 64.82 & $-0.49$ ($-0.95$ to $-0.06$) \\
-    TF-IDF, 100 SVD components                 & 64.83 & $-0.68$ ($-1.30$ to $-0.14$) \\
+    R: structured features + 2 review-path flags & 65.28 & --- \\
+    Text: none (no review path)                & 72.38 & $+6.96$ ($6.08$ to $7.90$) \\
+    Text: 30 description keywords              & 64.82 & $-0.49$ ($-0.95$ to $-0.06$) \\
+    Text: TF-IDF, 100 SVD components           & 64.83 & $-0.68$ ($-1.30$ to $-0.14$) \\
     No cost                                    & 66.83 & $+1.47$ ($0.80$ to $2.15$) \\
     ZIP only (no coordinates)                  & 65.38 & $-0.04$ ($-0.35$ to $0.27$) \\
-    Drop dependent-building flag               & 65.18 & $-0.45$ ($-0.69$ to $-0.19$) \\
-    Drop application month                     & 64.90 & $-0.39$ ($-0.69$ to $-0.08$) \\
-    \midrule
-    F1                                         & 65.00 & $-0.46$ ($-0.82$ to $-0.10$) \\
-    F1 without housing category (frozen set)   & 65.25 & $-0.27$ ($-0.64$ to $0.13$) \\
-    F1 without use (vs.\ F1)                   & 65.33 & $+0.43$ ($0.09$ to $0.78$) \\
-    F1 without use, housing, era, year (vs.\ F1) & 66.96 & $+2.04$ ($1.39$ to $2.75$) \\
+    Frozen set (10 inputs)                     & 65.25 & $-0.27$ ($-0.64$ to $0.13$) \\
     \bottomrule
   \end{tabular}
   % Source: docs/data_investigation_log.md section 8; reports/experiments/feature_selection.json
 \end{table}
 
-The review path matters most: without it MAE is 7.0 days worse. Cost helps
-(1.5 days). Exact coordinates add nothing beyond ZIP, so they are used only to
-fill missing ZIPs. Dropping the dependent-building flag and the application
-month made the model better; the flag has almost disappeared since 2021 (108
-rows). Use and the era features matter once overlapping groups are removed,
-and the housing category does not, while it would cost the user an unfamiliar
-question. Description keywords and TF-IDF features were 0.5--0.7 days better
-than R, which is significant, but we left them out: a homeowner cannot write
-an SDCI-style description, and descriptions may change before issue. The
-frozen set has the 10 inputs in \cref{tab:inputs}; its validation MAE (65.25)
-is not significantly different from R, and every input comes from the app
-form.
-
-\begin{table}[ht]
-  \centering
-  \caption{The 10 frozen model inputs.}
-  \label{tab:inputs}
-  \small
-  \begin{tabularx}{\linewidth}{@{}lX@{}}
-    \toprule
-    Input & Meaning \\
-    \midrule
-    \code{PermitType}  & Kind of work, e.g.\ addition/alteration, new, demolition \\
-    \code{PermitClass} & Building use, e.g.\ single family/duplex, commercial \\
-    \code{Zip}         & ZIP code of the project address \\
-    \code{ZipImputed}  & The ZIP was missing or inconsistent and was filled from
-                         the nearest training permit \\
-    \code{AppliedYear} & Year of acceptance \\
-    \code{Era}         & $\le$2019 / 2020 / 2021+ \\
-    \code{CostStatus}  & Estimated cost positive / zero / not recorded \\
-    \code{LogCost}     & $\log_{10}$ of the estimated cost when positive \\
-    \code{kw\_stfi}    & Review path: STFI \\
-    \code{kw\_per\_plan} & Review path: plan review (``per plan'') \\
-    \bottomrule
-  \end{tabularx}
-  % Source: docs/data_dictionary.md; features.SELECTED_CATS / SELECTED_NUMS.
-\end{table}
-
 \subsection{Baselines and models}
 
-We compared four baselines (\cref{tab:baselines}) with five model families,
-all on the 10 frozen inputs. B3 is exactly what the app's ``similar permits''
-shows, so it is the bar a model has to clear to be worth deploying.
-\begin{itemize}
-  \item Ridge regression\oc{} on $\log(1+y)$, with one-hot encoding,
-    z-scores and optional interactions of type with cost, review path and cost
-    status;
-  \item k-nearest neighbours on $\log(1+y)$;
-  \item a decision tree on $\log(1+y)$, pre-pruned by the minimum leaf size;
-  \item a random forest (200 trees) on $\log(1+y)$;
-  \item histogram gradient boosting (HGB)\oc{} with absolute-error loss and
-    native categorical features, so that it predicts the conditional median
-    that MAE rewards \citep{friedman2001greedy,ke2017lightgbm}; we also tried
-    $\log(1+y)$ with squared error.
-\end{itemize}
-Each family was tuned on the validation year (grids in \cref{app:tuning}).
-Grids were widened when the best value sat on an edge, and stochastic models
-were averaged over three seeds. The selection rule was the lowest validation
-MAE. A grouped, stratified 5-fold cross-validation\oc{} inside the training
-years was used only to see the spread.
-
-\begin{table}[ht]
-  \centering
-  \caption{Baselines. Lookups fall back to a coarser group when a group has
-    fewer than 30 training permits.}
-  \label{tab:baselines}
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-    Baseline & Prediction & Training years \\
-    \midrule
-    B0 & Training mean & 2015 on \\
-    B1 & Training median & 2015 on \\
-    B2 & Median of permit type $\times$ use & 2021 on \\
-    B3 & Median of type $\times$ use $\times$ review path & 2019 on \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-The chosen model is HGB with absolute-error loss, \code{max\_leaf\_nodes=127},
-\code{min\_samples\_leaf=400} and \code{l2\_regularization=1.0}. The top
-settings differed by less than 0.1 days, less than the variation between
-seeds, so we did not widen the grid further. With the chosen model we checked
-two earlier decisions again: training from 2015 was still best (64.91 against
-65.52 and 65.58 for 2019 and 2021), and the frozen inputs were still better
-than all structured features plus the review path (64.91 against 65.87).
+Four baselines set the bar: the training mean (B0) and median (B1) from 2015
+on, the median of permit type $\times$ use from 2021 on (B2), and the median of
+type $\times$ use $\times$ review path from 2019 on (B3). Lookups fall back to
+a coarser group when a group has fewer than 30 training permits. B3 is exactly
+what the app shows as ``similar permits'', so a model must beat it to be worth
+deploying. We compared five model families on the 10 inputs: ridge
+regression\oc{} with interactions, k-nearest neighbours, a decision tree and a
+random forest (200 trees), all on $\log(1+y)$, and histogram gradient
+boosting (HGB)\oc{} with absolute-error loss and native categorical features,
+which predicts the conditional median that MAE rewards
+\citep{friedman2001greedy,ke2017lightgbm}. Each family was tuned on the
+validation year (grids in \cref{app:tuning}); stochastic models were averaged
+over three seeds, and the rule was the lowest validation MAE. The chosen model
+is HGB with \code{max\_leaf\_nodes=127}, \code{min\_samples\_leaf=400} and
+\code{l2\_regularization=1.0}; its top settings differed by less than the
+variation between seeds.
 
 \subsection{The 80\% interval}
+\label{sec:interval}
 
-For the interval we fitted two quantile HGB models\oc{} \citep{koenker1978regression},
-for $q = 0.1$ and $q = 0.9$, with the same 10 inputs, on the training years
-only. Two problems appeared in the first run.
-\begin{itemize}
-  \item \textbf{The lower quantile could not learn.} On raw days the $q=0.1$
-    model predicted 0 for every permit. With 28\% of training waits equal to
-    zero, its starting value was already the minimum, every gradient was
-    the same, and the trees found no useful split. We therefore fitted the
-    quantile models on $z = y + U$ with $U \sim \mathrm{Uniform}[0,1)$, a
-    standard device for count data, and read the quantiles back as whole days.
-  \item \textbf{Conformal calibration on continuous bounds excluded every
-    same-day permit.} A negative offset lifted a lower bound of 0 to a fraction
-    of a day. We therefore applied conformalized quantile regression
-    (CQR)\oc{} \citep{romano2019conformalized} on the $\log(1+y)$ scale to
-    the \emph{whole-day} bounds that the app shows: the lower bound is
-    $\lfloor \exp(\log(1+\ell) - c) - 1 \rfloor$ and the upper bound
-    $\lceil \exp(\log(1+u) + c) - 1 \rceil$, where the offset $c$ is
-    calibrated on the validation year. The conformity score is the smallest
-    $c$ that puts a permit inside its whole-day interval, so the split-conformal
-    coverage guarantee holds for the displayed interval.
-\end{itemize}
-
-A rule set in advance decided between one global offset and one offset per
-review path: use the global offset unless, in a split-half check inside the
-validation year, a review-path group of at least 1,000 permits fell outside
-75--85\% coverage and separate offsets brought it back. The global offset gave
-88.5\% for STFI and 76.1\% for plan review; separate offsets gave 81.1\% and
-80.1\% (\cref{tab:cqr}). We therefore calibrate per review path. Finally, the
-interval is widened if needed to contain the point estimate, which affected
-0.8\% of validation permits.
-
-\begin{table}[ht]
-  \centering
-  \caption{Global versus per-path calibration in the split-half check on the
-    validation year (mean of 100 half splits).}
-  \label{tab:cqr}
-  \small
-  \begin{tabular}{@{}lrrrrr@{}}
-    \toprule
-    Calibration & Coverage & Mean width & STFI & Plan review & Not stated \\
-    & & (days) & (1,695) & (3,306) & (161) \\
-    \midrule
-    One global offset     & 80.0\% & 206.6 & 88.5\% & 76.1\% & 73.0\% \\
-    One offset per path   & 80.4\% & 223.2 & 81.1\% & 80.1\% & 81.3\% \\
-    \bottomrule
-  \end{tabular}
-  % Source: docs/data_investigation_log.md section 10.2; reports/final/validation.json
-\end{table}
+Two quantile HGB models\oc{} \citep{koenker1978regression}, for $q = 0.1$ and
+$q = 0.9$, use the same 10 inputs and are fitted on the training years. Two
+problems appeared. First, with 28\% of training waits equal to zero, the
+$q=0.1$ model predicted 0 for every permit: its starting value was already the
+minimum, and the trees found no useful split. We therefore fitted the quantile
+models on $y + U$ with $U \sim \mathrm{Uniform}[0,1)$, a standard device for
+count data, and read the quantiles back as whole days. Second, conformal
+calibration on continuous bounds lifted lower bounds of 0 to a fraction of a
+day and so excluded every same-day permit. We therefore apply conformalized
+quantile regression (CQR)\oc{} \citep{romano2019conformalized} on the
+$\log(1+y)$ scale to the \emph{whole-day} bounds that the app shows,
+$\lfloor \exp(\log(1+\ell) - c) - 1 \rfloor$ and
+$\lceil \exp(\log(1+u) + c) - 1 \rceil$, with the offset $c$ calibrated on the
+validation year, so that the split-conformal coverage guarantee holds for the
+displayed interval. A rule set in advance chose one offset per review path:
+in a split-half check, one global offset gave 88.5\% coverage for STFI and
+76.1\% for plan review, against 81.1\% and 80.1\% with separate offsets.
 
 \subsection{Chance of same-day issue}
 
-A point estimate near zero does not mean a permit will be issued the same day:
-on validation, only 32\% of permits with a predicted wait under one day were.
-We therefore trained an HGB classifier for same-day issue, with the same 10
-inputs and log-loss and no resampling (28\% of training permits were issued
-the same day, about 10\% since 2021), so that its probabilities stay
-interpretable. Its settings were chosen by the validation Brier
-score\oc{} \citep{brier1950verification}, and it is evaluated with ROC-AUC,
-average precision and a reliability table. On validation its mean predicted
-probability was within 0.7 percentage points of the observed rate, inside the
-2-point threshold we had set, so we did not recalibrate it.
+A point estimate near zero does not mean same-day issue: on validation, only
+32\% of permits predicted under one day were issued the same day. We
+therefore trained an HGB classifier for same-day issue on the same inputs,
+with log-loss and no resampling so that its probabilities stay interpretable,
+tuned by the Brier score\oc{} \citep{brier1950verification}. Its mean
+validation prediction was within 0.7 points of the observed rate, so it was
+not recalibrated.
 
-\subsection{Evaluation protocol and the single test run}
+\subsection{Evaluation protocol}
 
-Before opening the test set we wrote down which models to deploy, the metrics,
+Before opening the test set we wrote down the models to deploy, the metrics,
 the segments and the uncertainty method. The point model and the classifier
-were refitted on training plus validation data (2015-01 to 2024-06, 66,084
-permits). The quantile models stayed fitted on the training years, because CQR
-needs calibration data that the models have not seen; a rehearsal that used
-only training and validation data supported this choice (keeping the
-calibration year separate gave 80.2\% coverage, refitting on it gave 78.1\%,
-while refitting improved the point MAE from 68.7 to 65.5 days). The test script
-ran once, on 2026-11-19. It stores the SHA-256 of every script, input and
-output, and the text of the pre-registered plan, in a manifest, and refuses to
-run again. Nothing was changed after the results were seen. All 5,585 test
-permits were kept. Uncertainty comes from a bootstrap over project groups
+were refitted on training plus validation data (66,084 permits). The quantile
+models stayed on the training years so that the validation year could
+calibrate them, a choice that a rehearsal on earlier years supported. The test
+script ran once, on 2026-11-19; it stores the SHA-256 of every script, input
+and output in a manifest and refuses to run again. Nothing was changed after
+the results were seen. Uncertainty comes from a bootstrap over project groups
 \citep{efron1993introduction} with 1,000 resamples, with paired differences
 against the baselines.

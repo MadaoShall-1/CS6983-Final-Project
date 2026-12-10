@@ -1,86 +1,50 @@
 \section{The App}
 \label{sec:app}
 
-\subsection{What the homeowner sees}
-
 The Seattle Permit Planner is a Streamlit app \citep{streamlit} with two tabs.
 On the \emph{Estimate} tab (\cref{fig:app}) the homeowner fills in a short
 form that matches the 10 model inputs: permit type, building use, estimated
 cost (or ``I don't know the cost yet''), ZIP code, expected acceptance date and
-review path (plan review, STFI or not sure). The form lists only categories and
-ZIP codes that kept at least 30 training permits, which leaves six permit types
-and 28 ZIP codes.
+review path (plan review, STFI or not sure). The result opens with the
+estimate as a date and the 80\% range as dates on a timeline, followed by the
+typical wait, the range in days and the chance of same-day issue. For the core
+case, a \$30,000 single-family addition in ZIP 98122, the model gives 1.5 days
+(range 0--18, same-day chance 36\%) on STFI and 89 days (range 22--358, under
+1\%) on plan review. When the homeowner is not sure of the review path, the
+app shows both cases side by side, with the share of similar recent projects
+that took each path. When the cost is unknown, it uses the median cost of the
+same type and use and says that the estimate is rougher. When fewer than 30
+training permits share the type, use and path, it shows only similar permits.
 
-The result opens with the estimate as a date, for example ``Typically issued
-around Mar 7, 2027'', with the 80\% range in dates and a timeline. Below are the
-model's typical wait, the 80\% range in days and the chance of same-day issue.
-When the cost is unknown, the app uses the median cost of the same type and use
-and says the estimate is rougher. When the homeowner is not sure of the review
-path, the app shows the STFI and plan-review cases side by side, with the share
-of similar recent projects that took each path. When the training data has
-fewer than 30 permits with the same type, use and review path, the app gives
-no model estimate and shows only the similar permits.
-
-\begin{figure}[ht]
+\begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{app_estimate.jpg}
-  \caption{The Estimate tab for the core case: a \$30,000 single-family
-    addition/alteration in ZIP 98122 on the plan-review path, with an expected
-    acceptance date of 2026-12-08.}
+  \includegraphics[width=0.9\linewidth]{app_estimate.jpg}
+  \caption{The Estimate tab for the core case on the plan-review path, with an
+    expected acceptance date of 2026-12-08.}
   \label{fig:app}
 \end{figure}
 
-\begin{table}[ht]
-  \centering
-  \caption{Model output for the core case (\$30,000 single-family
-    addition/alteration, ZIP 98122).}
-  \label{tab:core-case}
-  \begin{tabular}{@{}lrrr@{}}
-    \toprule
-    Review path & Typical wait & 80\% range & Same-day chance \\
-    \midrule
-    STFI        & 1.5 days & 0--18 days   & 36\% \\
-    Plan review & 89 days  & 22--358 days & 0.5\% \\
-    \bottomrule
-  \end{tabular}
-  % Source: models/model_info.json; log section 10.5
-\end{table}
-
 Below the estimate, the app shows \emph{similar past permits}: the B3 lookup on
-applications accepted from 2021-01 to 2025-06, with each project counted once
-(28,546 applications, 27,972 projects). For the core case on plan review these
-are 5,530 projects with a median wait of 91 days (middle half 54--167 days);
-on STFI, 6,287 projects with a median of 1 day. The app also shows how many
-similar applications were never issued or are still in review (4.4\% and 5.0\%
-for the core case on plan review), because the model covers only permits that
-are eventually issued.
+applications accepted from 2021-01 to 2025-06, with each project counted once.
+For the core case on plan review these are 5,530 projects with a median wait
+of 91 days (middle half 54--167). The app also shows the share that was never
+issued or is still in review (4.4\% and 5.0\%), because the model covers only
+issued permits. Plan-review results add the rounds table of
+\cref{sec:why-uneven} for the similar projects: 4\% needed one round (typical
+wait 23 days), 38\% two (57 days), 36\% three (104 days) and 23\% four or more
+(213 days). This shows the homeowner that the wide range spans fast and slow
+rounds, and that complete plans and quick answers to corrections can save a
+round. Short notes read from the test results warn that about 1 in 6 STFI
+permits takes longer than the range, and that only half of very long waits
+fall inside it. The \emph{Explore past permits} tab filters past permits by
+type, use, path, cost band, ZIP and year.
 
-Plan-review results add a table that explains the wide range by rounds of
-review (\cref{sec:rounds}). Among the core case's similar plan-review projects,
-4\% needed one round (typical wait 23 days), 38\% two rounds (57 days), 36\%
-three rounds (104 days) and 23\% four or more (213 days). The model's range of
-22 to 358 days spans roughly from the fast one- and two-round projects to the
-slow ones with four or more rounds. The text notes that the number of rounds is
-not known when applying, and that complete plans and quick responses to
-corrections can save a round. Short notes, with numbers read from the test
-results, warn that about 1 in 6 STFI permits takes longer than the upper bound
-and that only about half of very long waits fall inside the range.
-
-The \emph{Explore past permits} tab lets the homeowner filter past permits by
-type, use, review path, cost band, ZIP and year, and shows the waits in bands,
-the yearly medians with counts, and the permits themselves. The bottom of the
-page states the data date, sample sizes, source and limits.
-
-\subsection{Deployment and checks}
-
-The app loads the deployed model through the same code as the test run, so the
-page shows exactly the evaluated predictions. It runs locally, in a Docker
-image that contains the app, the frozen data, the model and every script, and
-the repository is set up for Streamlit Community Cloud \todo{add the public
-URL once it is deployed, or delete this clause}. A check script,
-\code{app/check\_app.py}, fills in the core case for each review path, with and
-without a known cost, and compares the page with the example predictions stored
-next to the model; it also checks the review-rounds table and renders both
-tabs. It passed in a fresh clone with a new virtual environment (2026-11-29)
-and inside the Docker container (2026-12-01), where the SHA-256 of the
-snapshot, the processed data and the model matched the recorded values.
+The app loads the deployed model through the same code as the test run, so
+the page shows exactly the evaluated predictions. It runs locally and in a
+Docker image with the frozen data, the model and every script, and the
+repository is set up for Streamlit Community Cloud \todo{add the public URL
+once it is deployed, or delete this clause}. A check script fills in the core
+case for each review path, with and without a known cost, and compares the
+page with predictions stored next to the model. It passed in a fresh clone and
+inside the Docker container, where the SHA-256 of the snapshot, the processed
+data and the model matched the recorded values.

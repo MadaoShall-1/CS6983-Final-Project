@@ -1,90 +1,160 @@
 \section{Data}
 \label{sec:data}
 
-\subsection{Source and snapshot}
+\subsection{Source, field timing and cleaning}
 
 We use the City of Seattle's Building Permits dataset (\code{76t5-zqzr}),
-published by SDCI on the City's open data portal and updated daily
-\citep{seattle_permits}. Each row is one permit, with its type, use, address,
-ZIP code and coordinates, estimated cost, free-text description, dates and
-status. Because the live dataset changes every day, we froze a full snapshot on
-2026-11-18: 194,330 rows and 41 columns, with rows last updated on 2026-11-17.
-Its SHA-256 is recorded next to the file, and the cleaning script checks it on
-every run, so every number in this report comes from the same data.
+published by SDCI and updated daily \citep{seattle_permits}. Each row is one
+permit, with its type, use, address, ZIP code, estimated cost, free-text
+description, dates and status. We froze a full snapshot on 2026-11-18 (194,330
+rows, 41 columns); its SHA-256 is checked on every run, so every number in
+this report comes from the same data.
 
-\subsection{Understanding the fields before using them}
+A first model, trained before we had read the official field definitions, was
+withdrawn. The definitions showed that \code{AppliedDate} is the acceptance of
+a \emph{complete} application, that the description and cost are the best
+information to date and may change before issue, and that many fields
+(zoning, contractor, review durations, number of review cycles, current
+status) are filled only during or after review. A second snapshot taken 18
+days earlier confirmed this: zoning, standard plan and dwelling unit type were
+0\% filled for permits still in intake or review, while type, use, ZIP, cost
+and description were filled at acceptance
+and rarely changed (0.14\% of permits in review changed their review-path
+phrases, 1.9\% of new permits their cost). Only fields known at acceptance are
+model inputs; the review-duration fields are used only to explain waits.
 
-A first version of our model was trained before we had read the official field
-definitions. We withdrew it and started again from the definitions, which
-changed three things.
+Cleaning removed 46,204 rows without a valid acceptance date and 15 rows
+issued before acceptance, leaving 148,111 applications: 139,178 issued, 4,310
+terminated (mostly canceled or withdrawn) and 4,623 still open. Text that SDCI
+adds to the description after the outcome, such as ``closed as incomplete'',
+was removed by fixed rules (8,871 issued rows), and a misspelled permit type
+and missing categories were fixed deterministically. Steps that learn from
+data, such as filling missing ZIP codes, are fitted on training rows only.
+
+\subsection{Why some permits take a day and others a year}
+\label{sec:why-uneven}
+
+The wait is extremely right-skewed (\cref{fig:wait-path}): median 33 days,
+mean 96.8, 95th percentile 384 and maximum 6,226 days, with 31.4\% of permits
+issued on the day of acceptance. This is not noise around one process but a
+mix of different processes. Three facts explain most of it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{wait_by_path.pdf}
+  \caption{Wait from acceptance to issue for all 139,178 issued permits, by
+    review path as named in the description. Same-day issue is almost all
+    STFI; the long waits are almost all plan review.}
+  \label{fig:wait-path}
+\end{figure}
+
+\paragraph{The review path.} The description names the path: 37.5\% of issued
+permits mention STFI and 55.8\% ``per plan'' (plan review); 6.7\% name
+neither. STFI permits have a median wait of 0 days, and 73.5\% are issued the
+same day. Plan-review permits have a median of 86 days, and 8.7\% take more
+than a year. Of all same-day permits, 87.8\% are STFI. Of all waits longer
+than a year, 89.5\% are plan review, and 57.3\% are new buildings, which make
+up only 17.1\% of permits.
+
+\paragraph{Rounds of corrections.} Within plan review, the number of review
+rounds explains most of the spread. Two fields filled during review, the
+number of review cycles and the days spent in City review and in applicant
+corrections, show this for the core case of residential additions and
+alterations (\cref{tab:rounds}). Each extra round roughly doubles the median
+wait, from 23 days for one round to 222 days for four or more. Summed over the
+4,034 plan-review permits with all duration fields, City review accounts for
+38.8\% of the time, applicant corrections for 52.1\% and the step from ready
+to issue for 3.7\%. For the 315 permits that took more than a year, the median
+applicant correction time was 361 days. A permit that takes a year is usually
+one whose plans went back and forth several times.
+
+\begin{table}[t]
+  \centering
+  \caption{Core-case plan-review permits (residential additions and
+    alterations accepted 2021-01 to 2024-06, at least one round) by number
+    of review rounds. Days are medians.}
+  \label{tab:rounds}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Rounds & Permits & Share & Wait & City review & Applicant corrections \\
+    \midrule
+    1          & 187   & 4.4\%  & 23  & 18 & 35 \\
+    2          & 1,581 & 37.5\% & 57  & 33 & 11 \\
+    3          & 1,448 & 34.3\% & 104 & 51 & 39 \\
+    4 or more  & 1,004 & 23.8\% & 222 & 88 & 105.5 \\
+    \bottomrule
+  \end{tabular}
+  % Source: reports/review_cycles/analysis.json; log section 12.1
+\end{table}
+
+\paragraph{The 2020 change.} Same-day issue fell from 36.9\% of permits
+accepted in 2015--2019 to 10.1\% from 2021 on, and the median wait rose from
+38 to 52 days (\cref{tab:era}). The plan-review median hardly moved, and the
+STFI share fell only from 41\% to 35\%. What changed is that STFI permits
+stopped being issued at once: 83.7\% were issued the same day before, 27.1\%
+after. We found no SDCI statement of the cause; the change coincides with the
+first year of the COVID-19 pandemic.
+
+\begin{table}[t]
+  \centering
+  \caption{Same-day share and median wait (days) of issued permits by era of
+    acceptance and review path, applications accepted from 2015.}
+  \label{tab:era}
+  \small
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    & & & \multicolumn{3}{c}{Same day} & \multicolumn{3}{c}{Median wait} \\
+    \cmidrule(lr){4-6}\cmidrule(l){7-9}
+    Accepted & Permits & STFI share & All & STFI & Plan review & All & STFI & Plan review \\
+    \midrule
+    2015--2019 & 39,437 & 41.3\% & 36.9\% & 83.7\% & 1.0\% & 38 & 0 & 101 \\
+    2020       & 6,085  & 36.2\% & 19.7\% & 50.7\% & 0.7\% & 48 & 0 & 116 \\
+    2021 on    & 32,687 & 34.6\% & 10.1\% & 27.1\% & 0.8\% & 52 & 2 & 106 \\
+    \bottomrule
+  \end{tabular}
+  % Source: report/make_figures.py (printed "Era x review path" table)
+\end{table}
+
+\paragraph{What this meant for the model.} The review path is the input that
+matters most (\cref{sec:inputs}). The app asks for it directly, because a
+homeowner cannot write an SDCI-style description. The number of rounds and
+the correction times are not known at acceptance, so they cannot be inputs,
+and this limits how well any model can do (\cref{sec:similar}). Because the
+target is skewed, we score models by MAE, which rewards the conditional
+median, and train the tree models with absolute-error loss. Long waits are
+real and matter to users, so we kept them. The 2020 change is handled with an
+\code{Era} feature ($\le$2019 / 2020 / 2021+) and a chronological split.
+
+\subsection{Other findings that shaped the model}
+
 \begin{itemize}
-  \item \code{AppliedDate} is the date SDCI accepted a \emph{complete}
-    application, not the date of first submission. This fixed the target.
-  \item The description and the estimated cost are, by the City's own
-    definition, the best information to date and subject to change before
-    issue. An issued permit shows their final version.
-  \item Many fields are filled in only during or after review: zoning,
-    standard plan, dwelling unit type, contractor, review durations, the
-    number of review cycles, the ready-to-issue date and the current status.
+  \item \textbf{A blank cost is not \$0.} Blank costs disappear after 2019,
+    which first looked like a switch to recording them as \$0. Split by
+    permit type and era, the share of zeros stays the same and the old blanks
+    become positive costs: a blank meant ``not recorded'', zero is a separate
+    code, and the two behave differently (median waits of 112 and 300 days
+    for demolitions of 2015--2018). Cost enters the model as a three-state
+    \code{CostStatus} plus $\log_{10}$ of the cost.
+  \item \textbf{Several permits per project.} 5,657 address-and-day groups
+    have two or more permits (12,484 rows). We keep them, link them with a
+    \code{ProjectGroup} key, and group cross-validation and the bootstrap by
+    it.
+  \item \textbf{Recent applications are unfinished.} Of the permits accepted
+    in 2018--2022 and eventually issued, 95.4\% were issued within 540 days,
+    while only 67.0\% of 2026 applications have been issued so far.
+    Still-open applications are missing not at random, so we do not impute
+    their waits. The model covers permits that are eventually issued, and the
+    app shows separately how often similar applications were never issued.
 \end{itemize}
-
-To check timing directly, we compared our snapshot with an earlier one taken 18
-days before (2026-10-31) and measured how often each field is filled at each
-review stage. Zoning, standard plan, dwelling unit type and parent permit
-number were 0\% filled for permits still in intake or review. Type, use, ZIP,
-coordinates, cost and description were filled at acceptance. Among the 8,998
-permits still in review on 10-31, only 13 (0.14\%) changed their review-path
-keywords in the description over the 18 days, and 1.9\% of newly accepted
-permits changed their cost, a few of them by a lot (for example from \$80,000
-to \$489,000). We therefore allowed only fields known at acceptance as model
-inputs, and used the review-duration fields only to explain where time goes
-(\cref{sec:results}).
-
-\subsection{Cleaning}
-
-Cleaning removed rows that cannot define a wait: 46,204 rows without a valid
-acceptance date (including 21 placeholder dates in 1900) and 15 rows issued
-before they were accepted. This left 148,111 applications: 139,178 issued, 4,310
-terminated (mostly canceled or withdrawn) and 4,623 still open. SDCI sometimes
-adds text to the description after the outcome, such as ``closed as
-incomplete''. We removed this text with fixed rules before building any text
-feature; it affected 8,871 issued rows. Other fixes were deterministic: a
-misspelled permit type (``Tenant Improvment'', 4,889 rows), missing or
-``NONE'' types filled from a mapped type column, and missing use and housing
-category recorded as their own levels. Steps that learn from data, such as
-filling missing ZIP codes and pooling rare categories, are left to training
-time and fitted on training rows only (\cref{sec:methods}).
 
 \subsection{Target and data splits}
 
-The target is \code{wait\_days}, the issue date minus the acceptance date, for
-issued permits. Applications that are still open are missing not at random:
-the longer an application takes, the more likely it is still open. We did not
-impute their waits. The model therefore covers permits that are eventually
-issued; the app shows separately how often similar applications were never
-issued (\cref{sec:app}).
-
-We split the data by acceptance date (\cref{tab:splits}), for two reasons. A
-random split would let permits from the same project fall on both sides
-(\cref{sec:eda}), and it would hide the change in waits over time. Recent
-applications have not all been issued yet, so we excluded applications
-accepted from 2025-07 on. Even so, permits accepted in the second half of the
-test year have only 505 to 685 days of follow-up, which matters for interpreting the test results
-(\cref{sec:results}).
-
-\begin{table}[ht]
-  \centering
-  \caption{Chronological split of issued permits by acceptance date.
-    Permits accepted before 2015 were not used for training (\cref{sec:methods}).}
-  \label{tab:splits}
-  \begin{tabular}{llr}
-    \toprule
-    Split & Accepted & Issued permits \\
-    \midrule
-    Train      & 2015-01 to 2023-06 & 60,922 \\
-    Validation & 2023-07 to 2024-06 & 5,162 \\
-    Test       & 2024-07 to 2025-06 & 5,585 \\
-    \bottomrule
-  \end{tabular}
-  % Source: README "Phase 1"; reports/final/test_results.json -> rows.
-\end{table}
+The target is the issue date minus the acceptance date, for issued permits. We
+split by acceptance date, because a random split would put permits of one
+project on both sides and hide the change over time: training 2015-01 to
+2023-06 (60,922 issued permits), validation 2023-07 to 2024-06 (5,162) and
+test 2024-07 to 2025-06 (5,585). Applications accepted from 2025-07 on are
+excluded because their follow-up is too short. Even so, the second half of
+the test year has only 505 to 685 days of follow-up, which makes the test
+results somewhat optimistic (\cref{sec:test-point}).
