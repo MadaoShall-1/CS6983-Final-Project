@@ -15,8 +15,8 @@ Data: City of Seattle Building Permits (dataset `76t5-zqzr`), a frozen
 
 - **App:** https://seattle-permit-planner.streamlit.app/ (or run it locally
   or with Docker, see below)
-- **Final report:** [`report/main.pdf`](report/main.pdf) (LaTeX sources in
-  `report/`); one-page AI-use statement:
+- **Final report:** [`Final Report.pdf`](Final%20Report.pdf) (LaTeX sources
+  and build in `report/`); one-page AI-use statement:
   [`report/ai_use_statement.md`](report/ai_use_statement.md)
 - **Slides:** [`presentation/Seattle_Permit_Planner.pptx`](presentation/Seattle_Permit_Planner.pptx)
 
