@@ -1,0 +1,29 @@
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We built a tool that tells a Seattle homeowner how long a building permit may
+take from acceptance to issue, with a typical wait, an 80\% range, the chance
+of same-day issue and the history of similar permits. The waits are uneven
+for a clear reason: STFI permits are mostly issued within days, while
+plan-review permits go through rounds of corrections whose number is not known
+at acceptance. On a test year used once, the deployed gradient boosting model
+had an MAE of 52.7 days, 2.7 days better than the lookup of similar permits,
+and its 80\% intervals covered 83.9\% of permits. All models scored alike
+because the facts known at acceptance leave most of the spread unexplained. In
+practice, the review path and the history of similar permits give a homeowner
+most of the value, and the model refines them for plan review and new
+construction.
+
+Much of the work went into the data rather than the model. Reading the field
+definitions changed the target, comparing two snapshots showed which fields
+could be used, and splitting the missing costs by type and era corrected a
+wrong first reading. Writing down the evaluation plan before the single test
+run kept us from tuning on the test set, even when a variant looked better in
+hindsight.
+
+Future work could use still-open applications as censored observations in a
+survival model; look for facts recorded at intake that predict the number of
+correction rounds; estimate the time before acceptance; recalibrate the
+intervals each year and monitor drift after SDCI's 2026 change to STFI; and
+test with homeowners whether the date-based estimate and the rounds table help
+them plan.

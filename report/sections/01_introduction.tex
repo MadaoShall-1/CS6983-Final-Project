@@ -1,0 +1,38 @@
+\section{Introduction}
+\label{sec:intro}
+
+A homeowner in Seattle who wants to add a bathroom, finish a basement or build
+an addition usually needs a building permit from the Seattle Department of
+Construction and Inspections (SDCI). Before signing with a contractor, the
+homeowner wants a simple answer: when will the permit be issued? The answer
+decides when work can start, how long a contractor has to be held and how much
+buffer to put in the budget.
+
+The answer is not simple. In the City's data, the median permit is issued 33
+days after SDCI accepts the application, but 31\% are issued on the same day
+and 5\% take more than 384 days. A single average would mislead almost
+everyone, so our tool reports three things for a described project: a typical
+wait (the conditional median), an 80\% range, and the chance of same-day
+issue, next to the waits of similar past permits. Throughout, the wait means
+\emph{calendar days from SDCI's acceptance of a complete application to
+issue}, the start date the City's data records; time spent preparing plans
+before acceptance is not counted.
+
+Our contributions are:
+\begin{itemize}
+  \item an explanation of the uneven waits from the permit process: the
+    review path and the number of correction rounds (\cref{sec:why-uneven});
+  \item a leakage check of every field, using the official definitions and
+    two snapshots 18 days apart, enforced by a whitelist in the code;
+  \item a comparison of baselines and five model families on a chronological
+    split, with one validation year for every choice and one test year used
+    once under a plan written down in advance, plus calibrated 80\% intervals
+    and a same-day probability;
+  \item a deployed Streamlit app, and an assessment of how much the model adds
+    over simpler sources of the same information (\cref{sec:discussion}).
+\end{itemize}
+
+\Cref{sec:background} describes the permit process, \cref{sec:data} the data
+and what drives the waits, and \cref{sec:methods,sec:results} the methods and
+results. \Cref{sec:app} presents the app. \Cref{sec:discussion} discusses whether
+the tool is useful in practice and its limitations; \cref{sec:conclusion} concludes.

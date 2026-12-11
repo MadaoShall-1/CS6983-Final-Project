@@ -1,0 +1,121 @@
+% Seattle Permit Planner -- CS 6983 final report
+%
+% Layout follows the example report from Lecture 01 ("ProjectUnknown's
+% Battlegrounds", CS 6220): Palatino, a running header with course, title and
+% authors, and Roman-numeral small-caps section headings. Unlike that example,
+% numbering is kept consistent (III.2, not "I.2" inside section IV), figures and
+% tables are referenced with \cref, and references go in references.bib.
+%
+% Build (from this folder):   latexmk -pdf main.tex
+% Remove build files:         latexmk -c
+% Overleaf: zip main.tex, references.bib, sections/ and figures/, then
+%           New Project > Upload Project (compiler: pdfLaTeX).
+%
+% Each section is its own file in sections/, so teammates can edit in parallel
+% without merge conflicts. Red TODO notes say what to write and where each
+% number comes from; set \showtodosfalse below to hide them in the final PDF.
+
+\documentclass[11pt,letterpaper]{article}
+
+% ---------- Fonts and page ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage[sc]{mathpazo}       % Palatino text and math, with real small caps
+\renewcommand{\ttdefault}{lmtt} % Latin Modern mono for code, as in the example
+\linespread{1.05}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+
+% ---------- Section headings: "III. Data" (small caps, centred) ----------
+\usepackage{titlesec}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\titleformat{\section}[block]{\large\scshape\centering}{\thesection.}{0.5em}{}
+\titleformat{\subsection}[hang]{\bfseries}{\thesubsection}{0.75em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus 1ex minus .2ex}{1.2ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .8ex minus .2ex}{0.8ex plus .2ex}
+
+% ---------- Running header: course * title * authors ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small CS 6983 $\bullet$ Seattle Permit Planner $\bullet$
+  Shuhuan Ye, Junzhe Xu, Qi Zhou, Songze Zhu}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Tables, figures, lists ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}              % [H]: appendix tables stay under their headings
+\graphicspath{{figures/}}      % keep every image inside report/ (Overleaf upload)
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{xcolor}
+\usepackage{environ}
+
+% ---------- References and links ----------
+\usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibfont}{\raggedright}   % long URLs: no stretched lines
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+  urlcolor=blue!45!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---------- Drafting helpers ----------
+\newif\ifshowtodos
+\showtodostrue                  % \showtodosfalse hides every TODO note
+
+% Inline note: \todo{check this number}
+\newcommand{\todo}[1]{\ifshowtodos{\color{red!65!black}\small[TODO: #1]}\fi}
+
+% Block of things to write, one \item each
+\NewEnviron{todolist}{\ifshowtodos\par
+  \begingroup\color{red!65!black}\small\raggedright\noindent\textbf{TODO}
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]\BODY\end{itemize}
+  \endgroup\par\fi}
+
+% Frame for a figure that has not been made yet
+\newcommand{\figplaceholder}[2][1.8in]{\fbox{\parbox[c][#1][c]{0.92\linewidth}%
+  {\centering\small\color{red!65!black}Figure to make: #2}}}
+
+% Methods from outside the course are marked with a dagger (as in the README)
+\newcommand{\oc}{\textsuperscript{\dag}}
+
+% Code-like names (features, scripts, files)
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+% ---------- Title ----------
+\title{Seattle Permit Planner:\\[4pt]
+  \large Estimating How Long a Seattle Building Permit Takes\\
+  from Acceptance to Issue}
+\author{\scshape Shuhuan Ye, Junzhe Xu, Qi Zhou, Songze Zhu}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}           % keep the running header on page 1
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_data}          % data and exploratory analysis
+\input{sections/05_methods}
+\input{sections/06_results}
+\input{sections/07_app}
+\input{sections/08_discussion}    % usefulness in practice, limitations
+\input{sections/09_conclusion}
+\input{sections/10_contributions}
+\input{sections/11_ai_use}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/A_appendix}
+
+\end{document}

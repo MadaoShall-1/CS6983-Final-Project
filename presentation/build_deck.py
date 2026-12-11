@@ -17,6 +17,7 @@ segment results quoted in README.md (Results) and reports/final/test_segments.cs
 The template's "Thanks!" slide is kept: Slidesgo requires it for free users.
 """
 import json
+import sys
 from copy import deepcopy
 from pathlib import Path
 
@@ -33,7 +34,7 @@ from pptx.util import Emu, Inches, Pt
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "presentation/template/Architecture and Urban Planning by Slidesgo.pptx"
 SCREENSHOT = ROOT / "presentation/assets/app_estimate_not_sure.jpg"
-OUT = ROOT / "presentation/Seattle_Permit_Planner.pptx"
+OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "presentation/Seattle_Permit_Planner.pptx"
 
 # Template palette (theme accent2 / accent1 / accent3) and text colors.
 BLUE = RGBColor(0x27, 0x41, 0xCC)
@@ -49,7 +50,7 @@ MODEL_BLUE = RGBColor(0x93, 0xA0, 0xE6)
 BODY, HEAD = "Cantarell", "Basic"      # the template's fonts
 
 # Template slides used, in talk order (1-based numbers in the template).
-ORDER = [1, 8, 7, 23, 30, 21, 9, 36, 37]
+ORDER = [1, 8, 7, 23, 30, 21, 9, 36, 20, 37]
 
 
 # ---------------------------------------------------------------- numbers
@@ -231,8 +232,40 @@ def notes(slide, text):
     slide.notes_slide.notes_text_frame.text = text
 
 
+def paste_icon(slide, src, cx, cy, size, color, name):
+    """Copy a template icon (a freeform or group) onto slide, recoloured, scaled to `size` in, centred."""
+    el = deepcopy(src)
+    for clr in el.iter(qn("a:srgbClr")):
+        clr.set("val", str(color))
+    used = [int(e.get("id")) for e in slide.shapes._spTree.iter(qn("p:cNvPr"))]
+    nxt = max(used) + 1
+    for e in el.iter(qn("p:cNvPr")):          # fresh ids; drop the copied creation ids
+        e.set("id", str(nxt))
+        nxt += 1
+        for ext in e.findall(qn("a:extLst")):
+            e.remove(ext)
+    el.find(qn("p:nvGrpSpPr") if el.tag == qn("p:grpSp") else qn("p:nvSpPr")).find(qn("p:cNvPr")).set("name", name)
+    sp_pr = el.find(qn("p:grpSpPr") if el.tag == qn("p:grpSp") else qn("p:spPr"))
+    xfrm = sp_pr.find(qn("a:xfrm"))
+    off, ext = xfrm.find(qn("a:off")), xfrm.find(qn("a:ext"))
+    w, h = int(ext.get("cx")), int(ext.get("cy"))
+    k = Inches(size) / max(w, h)
+    nw, nh = int(w * k), int(h * k)
+    off.set("x", str(int(Inches(cx) - nw / 2)))
+    off.set("y", str(int(Inches(cy) - nh / 2)))
+    ext.set("cx", str(nw))
+    ext.set("cy", str(nh))
+    slide.shapes._spTree.append(el)
+
+
 # ---------------------------------------------------------------- deck
 prs = Presentation(TEMPLATE)
+
+# Icons from the template's own icon library (slides 50-56, Flaticon, credited on the Thanks slide),
+# copied before those slides are dropped: (template slide, shape id).
+ICON_SRC = {"clean": (51, 9757), "target": (52, 10283), "features": (50, 9478), "select": (56, 11296)}
+_tpl = list(prs.slides)
+ICONS = {k: deepcopy(shape_by_id(_tpl[n - 1], sid)._element) for k, (n, sid) in ICON_SRC.items()}
 
 # Keep and reorder slides; everything else is dropped (and not written on save).
 id_list = prs.slides._sldIdLst
@@ -250,7 +283,7 @@ S = list(prs.slides)
 s = S[0]
 title, sub = shape_by_id(s, 342), shape_by_id(s, 343)
 set_paras(title, ["Seattle Permit Planner"])
-set_paras(sub, ["How long will my building permit take?"])
+set_paras(sub, ["How long will my building permit take?"], italic=True)
 title.top, sub.top = Inches(1.8), Inches(2.95)
 add_text(s, 3.08, 3.6, 6.2, 0.6,
          ["Shuhuan Ye · Junzhe Xu · Qi Zhou · Songze Zhu", "CS 6983 Practical AI · Final project"],
@@ -260,10 +293,19 @@ notes(s, "(0:10) Hi, we are Shuhuan, Junzhe, Qi and Songze. Our project is the S
 
 # ---- 1 Problem + why it matters + why it's hard
 s = S[1]
-set_paras(shape_by_id(s, 419), ["How long will my permit take?"])
+TOP_LEFT_TITLE = (Emu(226025), Emu(395630), Emu(5473845), Emu(572700))   # set by hand in PowerPoint (slides 2-3)
+
+
+def place(shape, box):
+    shape.left, shape.top, shape.width, shape.height = box
+
+
+t = shape_by_id(s, 419)
+set_paras(t, ["How long will my permit take?"])
+place(t, TOP_LEFT_TITLE)
 for sid in (420, 421, 422, 423):
     remove(shape_by_id(s, sid))
-add_text(s, 0.55, 1.3, 3.85, 0.35, ["The question"], size=15, bold=True, color=BLUE, font=HEAD)
+add_text(s, 0.537, 1.3, 3.85, 0.35, ["Problem we met"], size=15, bold=True, color=BLUE, font=HEAD)
 add_text(s, 0.55, 1.65, 3.85, 0.85,
          ["A Seattle homeowner plans a renovation. How many calendar days from SDCI accepting the "
           "complete application to the permit being issued?"], size=12)
@@ -272,9 +314,9 @@ add_text(s, 0.55, 2.9, 3.85, 1.0,
          ["Contractors, financing and move-out dates are planned around that day",
           "We give a typical wait, an 80% range, the same-day chance and similar past permits"],
          size=12, bullets=True, bullet_color=BLUE, space_after=4)
-card(s, 5.1, 1.45, 4.3, 3.05, fill=WHITE)    # white card: the ochre shape and circle sit behind it
-add_text(s, 5.35, 1.6, 3.85, 0.4, ["Why it's hard"], size=15, bold=True, color=OCHRE, font=HEAD)
-add_text(s, 5.35, 2.0, 3.85, 2.4,
+card(s, 5.6, 1.109, 4.3, 3.05, fill=WHITE)    # white card: the ochre shape and circle sit behind it
+add_text(s, 5.85, 1.259, 3.85, 0.4, ["Why it's hard"], size=15, bold=True, color=OCHRE, font=HEAD)
+add_text(s, 5.85, 1.659, 3.85, 2.4,
          [f"Very skewed: median {Q50:.0f} days, 95th percentile {Q95:.0f}; {SAME_DAY_ALL}% issued the same day",
           "Waits shifted in 2020, so older years are a different regime",
           "Recent applications are still open (right-censored)",
@@ -289,7 +331,9 @@ notes(s, "(1:20) The user is a homeowner planning a renovation. The question is 
 
 # ---- 2 Data and findings
 s = S[2]
-set_paras(shape_by_id(s, 400), ["Data: Seattle building permits"])
+t = shape_by_id(s, 400)
+set_paras(t, ["Data: Seattle building permits"])
+place(t, TOP_LEFT_TITLE)
 for sid in (401, 402, 405, 408, 411, 414):
     remove(shape_by_id(s, sid))
 
@@ -369,12 +413,17 @@ set_paras(shape_by_id(s, 803), ["Preprocessing: no leakage"])
 for sid in (828, 831, 832, 833):          # template icons; replaced by step numbers
     remove(shape_by_id(s, sid))
 grp = shape_by_id(s, 804)
+# Each node has text on one side; its icon fills the empty side (above for 1 and 3, below for 2 and 4).
+node_icons = [("clean", 1.8), ("target", 4.55), ("features", 1.8), ("select", 4.55)]
 for k, gid in enumerate((812, 814, 816, 818)):
     node = [g for g in grp.shapes if g.shape_id == gid][0]
     cx = Emu(node.left + node.width // 2).inches
     cy = Emu(node.top + node.height // 2).inches
     add_text(s, cx - 0.5, cy - 0.3, 1.0, 0.6, [str(k + 1)], size=24, bold=True, color=WHITE, font=HEAD,
              align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    icon, iy = node_icons[k]
+    add_circle(s, cx - 0.48, iy - 0.48, 0.96, fill=CREAM)
+    paste_icon(s, ICONS[icon], cx, iy, 0.52, BLUE, f"Icon {icon}")
 steps = {   # (title box, text box): title, text
     (826, 827): ("Clean", "Check the snapshot hash, drop invalid dates, strip text SDCI adds after the outcome"),
     (820, 821): ("Target", "Days from acceptance to issue, for issued permits; split by date"),
@@ -430,12 +479,19 @@ add_text(s, 5.2, 3.5, 4.2, 1.3,
           [("B2  ", {"bold": True, "color": OCHRE}), ("median by permit type × use", {})],
           [("B3  ", {"bold": True, "color": OCHRE}), ("B2 × review path, the app's “similar permits”", {})]],
          size=12, space_after=4)
-notes(s, "(0:50) It is a regression on calendar days, scored by mean absolute error. We also give an 80% "
-         "interval and a same-day probability. The split is by acceptance date: train to June 2023, one "
-         "validation year for every choice, and one test year that we ran exactly once. Applications from July "
-         "2025 on are left out because their follow-up is too short. The baselines are lookups; the strongest, "
-         "B3, is the median of permits with the same type, use and review path, which is what the app shows as "
-         "similar permits.")
+notes(s, "(1:20) Now the model. It's a regression: it predicts how many calendar days pass from acceptance to "
+         "issue. We score it by mean absolute error, which just means how many days we're off on average.\n"
+         "The user answers six questions: permit type, building use, cost, ZIP, acceptance date and review path. "
+         "We turn those into ten inputs, all known on the day the city accepts the application.\n"
+         f"We trained on about {round(N_TRAIN, -3):,} past permits from 2015 to mid-2023, using gradient-boosted "
+         "trees. When you hit predict, one model gives the typical wait, two more give an 80% range, and a "
+         "classifier gives the chance it's issued the same day.\n"
+         "Why split by date? Because in real life you predict the future from the past, and waits changed a lot "
+         "after 2020. A random split would leak the future and make us look better than we are. So we tuned on "
+         "one validation year, ran the test year just once, and dropped anything after June 2025, since those "
+         "permits haven't finished yet. The app itself is retrained on train plus validation.\n"
+         "The baselines are simple lookups. The best one, B3, is the median wait of similar permits: same type, "
+         "use and review path.")
 
 # ---- 5 Models (validation) + test results
 s = S[5]
@@ -500,12 +556,14 @@ cap.left, cap.width = Inches(0.8), Inches(8.6)
 lo, hi = sorted(-x for x in DIFF_B3["95ci"])
 set_paras(cap, [f"On {N_TEST:,} test permits, HGB beats the B3 lookup by {fmt1(-DIFF_B3['mean'])} days "
                 f"(95% CI {fmt1(lo)}–{fmt1(hi)}, paired bootstrap)"], size=13)
-notes(s, "(1:40) We tried ridge, kNN, a decision tree, random forest and histogram gradient boosting with an "
-         "absolute-error loss, all tuned on the validation year. Every model beats every lookup, and HGB is "
-         "best; the gap to random forest is small but significant. The test year was run once with everything "
-         "fixed in advance: MAE 52.7 days against 55.4 for the B3 lookup and 94 for the mean, 44% lower. The "
-         "80% interval covers 83.9% of test permits, and the same-day classifier reaches an AUC of 0.87. The test "
-         "MAE is lower than validation because the test year has fewer very long waits.")
+notes(s, "(0:50) We tried ridge, kNN, a decision tree, random forest and boosting, all tuned on the validation "
+         "year. Every model beats every lookup. Boosting is best, a small but real step ahead of random forest.\n"
+         f"Then we ran the test year once, with everything fixed: boosting is off by {fmt1(PT['HGB']['mae'])} days "
+         f"on average, against {fmt1(PT['B3 type x use x review path median']['mae'])} for B3 and "
+         f"{PT['B0 training mean']['mae']:.0f} for the mean. So the gain over B3 is small, "
+         f"{fmt1(-DIFF_B3['mean'])} days, but the bootstrap says it's real. The 80% range covers "
+         f"{100 * IV['coverage']:.0f}% of test permits, and same-day AUC is {SD['roc_auc']:.2f}.\n"
+         "Test error is lower than validation because the test year has fewer very long waits.")
 
 # ---- 6 Limits
 s = S[6]
@@ -548,13 +606,49 @@ set_paras(d, ["1  Enter the project: $30,000 single-family addition, ZIP 98122",
               "3  Check similar past permits and the history tab"], size=12)
 for para in d.text_frame.paragraphs:
     para.space_after = Pt(6)
-notes(s, "(2:30) Demo, core case: a $30,000 single-family addition in ZIP 98122. Choose 'Not sure' for the "
+notes(s, "(2:15) Demo, core case: a $30,000 single-family addition in ZIP 98122. Choose 'Not sure' for the "
          "review path: the timeline shows STFI at about a day and a half and plan review at about 89 days with a "
          "wide range. Scroll to similar past permits, then open 'Explore past permits'. "
          "Run: .venv\\Scripts\\streamlit run app\\streamlit_app.py")
 
-# ---- 8 Thanks (kept for Slidesgo attribution; credits text is in its layout)
+# ---- 8 Summary
 s = S[8]
+set_paras(shape_by_id(s, 752), ["Summary"])
+for sid in (765, 769, 773):               # template finance icons; replaced by numbers
+    remove(shape_by_id(s, sid))
+for k, sid in enumerate((762, 763, 764)):
+    c = shape_by_id(s, sid)
+    add_text(s, Emu(c.left).inches, Emu(c.top).inches, Emu(c.width).inches, Emu(c.height).inches,
+             [str(k + 1)], size=24, bold=True, color=WHITE, font=HEAD, align=PP_ALIGN.CENTER,
+             anchor=MSO_ANCHOR.MIDDLE)
+columns = [   # (heading, text, big number, caption) per column
+    ((756, 753, 761), "Data", "Only facts known at acceptance; an era feature for the 2020 break; "
+                              "blank cost ≠ $0",
+     "10 inputs", "all known at acceptance"),
+    ((754, 755, 760), "Model", "Gradient boosting with absolute-error loss beats every model and lookup; "
+                               "test run once",
+     f"{fmt1(PT['HGB']['mae'])} days", f"test MAE (B3 lookup {fmt1(PT['B3 type x use x review path median']['mae'])})"),
+    ((757, 758, 759), "App", "Typical wait, 80% range, same-day chance and similar permits; "
+                             "helps most for plan review",
+     f"{fmt1(100 * IV['coverage'])}%", "test permits inside the 80% range"),
+]
+for (hid, did, nid), head, text, big, small in columns:
+    for sid in (hid, did, nid):           # widen each column a little, keeping its centre
+        sh = shape_by_id(s, sid)
+        sh.left, sh.width = sh.left - Inches(0.1), sh.width + Inches(0.2)
+    set_paras(shape_by_id(s, hid), [head], size=16, bold=True)
+    set_paras(shape_by_id(s, did), [text], size=11)
+    num = shape_by_id(s, nid)
+    set_paras(num, [big], size=22)
+    add_text(s, Emu(num.left).inches, Emu(num.top + num.height).inches, Emu(num.width).inches, 0.4,
+             [small], size=10, color=MUTED, align=PP_ALIGN.CENTER)
+notes(s, "(0:20) To sum up. Data: we only use what is known when SDCI accepts the application, handle the "
+         "2020 break with an era feature, and treat a blank cost as not recorded. Model: gradient boosting beats "
+         "every model and lookup, with a test MAE of 52.7 days. App: a homeowner gets a typical wait, an 80% "
+         "range that held for 84% of test permits, the same-day chance and similar past permits.")
+
+# ---- 9 Thanks (kept for Slidesgo attribution; credits text is in its layout)
+s = S[9]
 set_paras(shape_by_id(s, 1091), ["Questions?",
                                  [("Shuhuan Ye · Junzhe Xu · Qi Zhou · Songze Zhu",
                                    {"size": 14, "bold": False, "color": DARK})]])
@@ -563,4 +657,4 @@ for sid in (1092, 1093, 1094, 1095, 1096, 1097, 1102):
 notes(s, "Thank you. Happy to take questions.")
 
 prs.save(OUT)
-print(f"saved {OUT.relative_to(ROOT)} ({len(prs.slides)} slides)")
+print(f"saved {OUT} ({len(prs.slides)} slides)")

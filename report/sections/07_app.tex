@@ -1,0 +1,50 @@
+\section{The App}
+\label{sec:app}
+
+The Seattle Permit Planner is a Streamlit app \citep{streamlit} with two tabs.
+On the \emph{Estimate} tab (\cref{fig:app}) the homeowner fills in a short
+form that matches the 10 model inputs: permit type, building use, estimated
+cost (or ``I don't know the cost yet''), ZIP code, expected acceptance date and
+review path (plan review, STFI or not sure). The result opens with the
+estimate as a date and the 80\% range as dates on a timeline, followed by the
+typical wait, the range in days and the chance of same-day issue. For the core
+case, a \$30,000 single-family addition in ZIP 98122, the model gives 1.5 days
+(range 0--18, same-day chance 36\%) on STFI and 89 days (range 22--358, under
+1\%) on plan review. When the homeowner is not sure of the review path, the
+app shows both cases side by side, with the share of similar recent projects
+that took each path. When the cost is unknown, it uses the median cost of the
+same type and use and says that the estimate is rougher. When fewer than 30
+training permits share the type, use and path, it shows only similar permits.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{app_estimate.jpg}
+  \caption{The Estimate tab for the core case on the plan-review path, with an
+    expected acceptance date of 2026-12-08.}
+  \label{fig:app}
+\end{figure}
+
+Below the estimate, the app shows \emph{similar past permits}: the B3 lookup on
+applications accepted from 2021-01 to 2025-06, with each project counted once.
+For the core case on plan review these are 5,530 projects with a median wait
+of 91 days (middle half 54--167). The app also shows the share that was never
+issued or is still in review (4.4\% and 5.0\%), because the model covers only
+issued permits. Plan-review results add the rounds table of
+\cref{sec:why-uneven} for the similar projects: 4\% needed one round (typical
+wait 23 days), 38\% two (57 days), 36\% three (104 days) and 23\% four or more
+(213 days). This shows the homeowner that the wide range spans fast and slow
+rounds, and that complete plans and quick answers to corrections can save a
+round. Short notes read from the test results warn that about 1 in 6 STFI
+permits takes longer than the range, and that only half of very long waits
+fall inside it. The \emph{Explore past permits} tab filters past permits by
+type, use, path, cost band, ZIP and year.
+
+The app loads the deployed model through the same code as the test run, so
+the page shows exactly the evaluated predictions. It is deployed on Streamlit
+Community Cloud at \url{https://seattle-permit-planner.streamlit.app/}, and it
+also runs locally and in a Docker image with the frozen data, the model and
+every script. A check script fills in the core
+case for each review path, with and without a known cost, and compares the
+page with predictions stored next to the model. It passed in a fresh clone and
+inside the Docker container, where the SHA-256 of the snapshot, the processed
+data and the model matched the recorded values.

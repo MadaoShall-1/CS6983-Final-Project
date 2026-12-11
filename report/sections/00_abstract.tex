@@ -1,0 +1,24 @@
+\begin{abstract}
+\noindent
+A Seattle homeowner planning a renovation needs to know when the building
+permit will be issued, but the wait ranges from the same day to several years.
+We built the Seattle Permit Planner
+(\url{https://seattle-permit-planner.streamlit.app/}), a Streamlit app that
+estimates the calendar days from the day the Seattle Department of Construction and
+Inspections (SDCI) accepts a complete application to the day the permit is
+issued. It gives a typical wait, an 80\% range and the chance of same-day
+issue, next to the waits of similar past permits. We used a frozen snapshot of
+the City's Building Permits data (148,111 applications after cleaning) and
+only inputs known at acceptance. The uneven waits have a clear cause: simple
+projects on the subject-to-field-inspection (STFI) path are mostly issued
+within days, while plan-review projects go through rounds of corrections whose
+number is not known in advance. A gradient boosting model chosen on a
+validation year had a mean absolute error of 52.7 days on a test year used
+once (95\% CI 50.5--55.1), against 55.4 days for the median of similar permits
+by type, use and review path and 94.0 days for the mean; its 80\% intervals
+covered 83.9\% of test permits. On validation, all five model families scored
+within 1.7 days of each other, because the facts known at acceptance leave
+most of the spread unexplained. In hindsight, the review path and the history
+of similar permits give a homeowner most of the value; the model adds a
+modest gain, mainly for plan review and new construction.
+\end{abstract}
