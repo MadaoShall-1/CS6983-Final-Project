@@ -18,7 +18,7 @@ replaces a missing or inconsistent ZIP with that of the nearest training
 permit by coordinates (hot-deck imputation, flagged by \code{ZipImputed}), a
 pooler that turns categories with fewer than 30 training rows into ``Other'',
 and a group-median cost imputer for the models that cannot handle a missing
-cost. The rules read only 11 whitelisted raw columns (\cref{app:dictionary}),
+cost. The rules read only 11 whitelisted raw columns (Appendix~\ref{app:dictionary}),
 and a check raises an error if any model input is outside the allowed list.
 
 \subsection{Training window and inputs}
@@ -85,7 +85,7 @@ random forest (200 trees), all on $\log(1+y)$, and histogram gradient
 boosting (HGB)\oc{} with absolute-error loss and native categorical features,
 which predicts the conditional median that MAE rewards
 \citep{friedman2001greedy,ke2017lightgbm}. Each family was tuned on the
-validation year (grids in \cref{app:tuning}); stochastic models were averaged
+validation year (grids in Appendix~\ref{app:tuning}); stochastic models were averaged
 over three seeds, and the rule was the lowest validation MAE. The chosen model
 is HGB with \code{max\_leaf\_nodes=127}, \code{min\_samples\_leaf=400} and
 \code{l2\_regularization=1.0}; its top settings differed by less than the

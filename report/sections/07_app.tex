@@ -40,9 +40,10 @@ fall inside it. The \emph{Explore past permits} tab filters past permits by
 type, use, path, cost band, ZIP and year.
 
 The app loads the deployed model through the same code as the test run, so
-the page shows exactly the evaluated predictions. It runs locally and in a
-Docker image with the frozen data, the model and every script, and the
-repository is set up for Streamlit Community Cloud https://seattle-permit-planner.streamlit.app/. A check script fills in the core
+the page shows exactly the evaluated predictions. It is deployed on Streamlit
+Community Cloud at \url{https://seattle-permit-planner.streamlit.app/}, and it
+also runs locally and in a Docker image with the frozen data, the model and
+every script. A check script fills in the core
 case for each review path, with and without a known cost, and compares the
 page with predictions stored next to the model. It passed in a fresh clone and
 inside the Docker container, where the SHA-256 of the snapshot, the processed

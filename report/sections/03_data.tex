@@ -57,9 +57,9 @@ than a year, 89.5\% are plan review, and 57.3\% are new buildings, which make
 up only 17.1\% of permits.
 
 \paragraph{Rounds of corrections.} Within plan review, the number of review
-rounds explains most of the spread. Two fields filled during review, the
-number of review cycles and the days spent in City review and in applicant
-corrections, show this for the core case of residential additions and
+rounds explains most of the spread. Fields filled during review (the number
+of review cycles and the days spent in City review and in applicant
+corrections) show this for the core case of residential additions and
 alterations (\cref{tab:rounds}). Each extra round roughly doubles the median
 wait, from 23 days for one round to 222 days for four or more. Summed over the
 4,034 plan-review permits with all duration fields, City review accounts for
@@ -120,7 +120,7 @@ first year of the COVID-19 pandemic.
 matters most (\cref{sec:inputs}). The app asks for it directly, because a
 homeowner cannot write an SDCI-style description. The number of rounds and
 the correction times are not known at acceptance, so they cannot be inputs,
-and this limits how well any model can do (\cref{sec:similar}). Because the
+and this limits how well any model can do. Because the
 target is skewed, we score models by MAE, which rewards the conditional
 median, and train the tree models with absolute-error loss. Long waits are
 real and matter to users, so we kept them. The 2020 change is handled with an
