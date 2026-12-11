@@ -13,6 +13,13 @@ before acceptance are not included.
 Data: City of Seattle Building Permits (dataset `76t5-zqzr`), a frozen
 41-column snapshot (194,330 rows; rows last updated 2026-11-17).
 
+- **App:** https://seattle-permit-planner.streamlit.app/ (or run it locally
+  or with Docker, see below)
+- **Final report:** [`report/main.pdf`](report/main.pdf) (LaTeX sources in
+  `report/`); one-page AI-use statement:
+  [`report/ai_use_statement.md`](report/ai_use_statement.md)
+- **Slides:** [`presentation/Seattle_Permit_Planner.pptx`](presentation/Seattle_Permit_Planner.pptx)
+
 ## Project phases
 
 | Phase | Content | Status |
@@ -23,8 +30,8 @@ Data: City of Seattle Building Permits (dataset `76t5-zqzr`), a frozen
 | 3 Model comparison and tuning | Baselines and five model families (validation only) | Done: gradient boosting chosen |
 | 4 Intervals, same-day probability, test | 80% interval, same-day classifier, single test run, deployed model | Done |
 | 5 App | Streamlit form, estimate, similar permits, historical views, Docker image | Done: core case checked in a fresh environment and in Docker |
-| 6 Freeze and presentation | Code freeze, number checks, slides, rehearsal | Not started |
-| 7 Final report | Draft, peer review, AI-use disclosure | Not started |
+| 6 Freeze and presentation | Code freeze, number checks, slides, rehearsal | Done: presented in class; app deployed on Streamlit Community Cloud |
+| 7 Final report | Draft, peer review, AI-use disclosure | Done: `report/main.pdf`, revised after the presentation feedback |
 
 Task lists: `docs/project_schedule.md`. Everything checked, found and decided,
 with the evidence: `docs/data_investigation_log.md` (sections in brackets
@@ -471,6 +478,8 @@ be run again (`clean.py` stops if the snapshot's SHA-256 changes).
 | `app/check_app.py` | Runs the app headless on the core case, compares it with `models/model_info.json` and checks the review-rounds breakdown |
 | `Dockerfile`, `compose.yaml`, `.dockerignore` | Docker image of the app and the scripts (see Running with Docker) |
 | `models/` | Deployed bundle `permit_planner.joblib` (point model, quantile models + CQR offsets, same-day classifier, fitted preprocessing) and `model_info.json` |
+| `report/` | Final report: `main.pdf`, LaTeX sources (`main.tex`, `sections/`, `references.bib`), figures and `make_figures.py`, `ai_use_statement.md` |
+| `presentation/` | Slides (`Seattle_Permit_Planner.pptx`) and the script that builds them (`build_deck.py`) |
 | `docs/data_dictionary.md` | Field definitions, processed columns, model outputs |
 | `docs/lecture_methods_for_data_processing.md` | Course methods (lecture + page) for each processing step |
 | `docs/data_investigation_log.md` | What was checked, found and decided (report draft) |
