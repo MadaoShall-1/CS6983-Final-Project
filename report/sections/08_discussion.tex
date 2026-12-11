@@ -1,47 +1,6 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{Why do all the models score about the same?}
-\label{sec:similar}
-
-On validation, five quite different model families, from a linear model to
-boosted trees, lie within 1.7 days of each other (65.2 to 66.9 days), and the
-best is only 3.3 days better than a three-way lookup table. We see four
-reasons. Together they say that the limit is the information in the inputs,
-not the flexibility of the model.
-
-\begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{A few coarse inputs carry most of the signal, and every model
-    captures them.} The 10 inputs are mostly categorical. Permutation
-    importance is dominated by the review path and the permit type, which the
-    B3 lookup already uses; cost and ZIP add a few days. Once a model has the
-    main effects of these few variables, little is left for extra flexibility
-    to find. Even a TF-IDF representation of the whole description improved
-    MAE by only 0.7 days over the two path flags.
-  \item \textbf{Most of the spread is decided after acceptance.} Plan-review
-    waits depend on the number of correction rounds and on how long the
-    applicant takes to answer (\cref{sec:why-uneven}), and neither is known
-    at acceptance. Permits that look identical on the form still differ
-    widely: for the core case on plan review, the middle half of similar
-    permits waited between 54 and 167 days. Knowing the true number of rounds
-    would lower the validation MAE for plan-review permits from 88.4 to 76.3
-    days. A classifier that predicts the rounds from the 10 inputs carried
-    some information (accuracy 0.50 against 0.37 for the class shares), but
-    stacking its probabilities onto the model made it worse (89.8 days),
-    because predicted rounds are just another combination of the same inputs.
-  \item \textbf{Long waits dominate the error, and all models miss them in the
-    same way.} Waits over a year are 7\% of validation permits but 41.5\% of
-    the total absolute error, and 99.7\% of them were underestimated. On test,
-    every method is off by about 300 days for these permits
-    (\cref{fig:errors}). This shared error is added to every model's MAE and
-    hides the differences: for waits of 1 to 90 days the model's error is
-    19--22\% below B3's, against 5\% overall.
-  \item \textbf{The tuning results point to noise, not missing capacity.} The
-    best settings were heavily smoothed (ridge with $\alpha = 10{,}000$, kNN
-    with $k = 400$, boosting with at least 400 permits per leaf), and the
-    training and validation errors are equal. A more flexible model would
-    only fit more noise.
-\end{enumerate}
 
 \subsection{Would the tool be useful in practice?}
 \label{sec:practice}
